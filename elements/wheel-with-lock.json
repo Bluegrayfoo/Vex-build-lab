@@ -1,0 +1,112 @@
+{
+  "format": "FGF",
+  "version": 1,
+  "generator": "VEX Build Lab",
+  "project": "Untitled Robot",
+  "units": "millimeters",
+  "grid": 10,
+  "parts": [
+    {
+      "id": "75a8e4a5-3503-482f-a320-2935aba49eae",
+      "part": "/models/catalog/assembled-200-mm-travel-wheel.stl",
+      "category": "Motion",
+      "label": "200 mm Travel Wheel",
+      "color": "#5574dd",
+      "position": [
+        -91,
+        31.830362319946303,
+        -48.00000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "id": "ca716f51-965b-4ca5-9b84-2c736bc4c007",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        -87.88485,
+        34.960362319946306,
+        -39.59
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "34eabdbf-6ea1-4f9c-a383-a0caa4073ae4",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        -87.90484999999998,
+        40.250362319946305,
+        -51.510000000000005
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "94f3520c-4b0f-40cf-8a02-f5714c2dccc4",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        -87.88485,
+        28.3203623199463,
+        -56.420000000000016
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "6e917eb1-6878-4239-ab1e-121093547631",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        -87.86484999999999,
+        23.4203623199463,
+        -44.49000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "e2e5a852-befa-471d-935b-d6356edb261e",
+      "part": "/models/catalog/rotation-round-lock-beam-1.stl",
+      "category": "Motion",
+      "label": "2×2 Center Offset Round Lock Beam",
+      "color": "#5574dd",
+      "position": [
+        -94.69969999999996,
+        31.945933111975222,
+        -48.310413225149745
+      ],
+      "rotation": [
+        26.8,
+        0,
+        90
+      ]
+    }
+  ]
+}

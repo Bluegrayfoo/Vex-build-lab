@@ -1,0 +1,206 @@
+/* Theme colors do not change control dimensions inside the existing tools. */
+.testers-content {
+  min-width: 0;
+  container: tester-view / inline-size;
+  --red: #a4b6ff;
+  --cream: #0c0e13;
+  --line: #343b49;
+}
+.testers-main { min-width: 0; }
+.testers-sidebar nav a > .testers-nav-name { width: auto; font-size: inherit; text-align: left; }
+.testers-terminal-icon { width: 18px; height: 18px; vertical-align: middle; flex: none; }
+.testers-chat-empty > div:first-child { display: grid; place-items: center; padding: 0; }
+.testers-chat-empty .testers-terminal-icon { width: 32px; height: 32px; }
+.testers-content :is(.studio,.workspace,.build-code-page,.chat-page,.meeting-page,.meeting-start-page,.whiteboard-page,.exomake-page) {
+  background: var(--t-bg); color: var(--t-text); min-width: 0;
+}
+.testers-content :is(.workspace,.build-code-page,.chat-page,.meeting-page,.whiteboard-page,.studio-fullscreen-tab) {
+  height: calc(100dvh - 66px); min-height: 560px;
+}
+.testers-content .studio-header,.testers-content .studio-tab-sidebar { display: none; }
+.testers-content .studio-shell { display: block; min-height: 0; border: 0; }
+.testers-content .studio-inner { width: 100%; max-width: none; padding: 28px; background: var(--t-bg); }
+.testers-content .studio-fullscreen-tab .studio-inner { height: 100%; padding: 16px; }
+.testers-content :is(.work-header,.build-code-header,.chat-header,.meeting-header,.whiteboard-header,.exomake-header) {
+  flex-shrink: 0; background: #101218; border-color: var(--t-line); gap: 16px; padding-inline: 18px;
+}
+.testers-content .brand { color: var(--t-text); }
+.testers-content :is(.studio-empty,.eyebrow) { color: var(--t-muted); }
+.testers-content :is(.new-project input,.changelog-admin input,.changelog-admin textarea,.exomake-card input,.exomake-card textarea,.store-toolbar input,.store-admin input,.plan-quick-add input,.plan-inspector input,.build-code-projects input,.build-code-title,.build-code-device input,.chat-compose input,.meeting-chat input,.work-note textarea,.whiteboard-inspector textarea) {
+  background: #0f1219; color: var(--t-text); border-color: var(--t-line);
+}
+.testers-content :is(.project-grid > article,.project-open,.organization-list > article,.organization-dialog,.changelog-admin,.exercise-card,.exomake-card,.store-hero,.store-toolbar,.store-card,.store-product-dialog,.store-buy-dialog,.planner-workspace,.plan-inspector,.build-code-projects,.build-code-palette,.build-code-output,.build-code-empty,.build-code-device,.chat-main,.chat-main > header,.meeting-chat,.meeting-chat article,.parts-panel,.steps-panel,.whiteboard-tools,.whiteboard-inspector) {
+  background: var(--t-panel); color: var(--t-text); border-color: var(--t-line);
+}
+.testers-content :is(.project-open strong,.store-card strong,.store-product-detail h2,.planner-top h2,.plan-row-info b,.chat-empty h2) { color: var(--t-text); }
+.testers-content :is(.store-hero p,.store-toolbar span,.store-card small,.store-card label,.store-product-detail p,.exercise-limits,.exercise-card small,.exercise-columns h3,.exomake-inner > p,.exomake-card label,.issue-inbox article span,.issue-inbox article small,.planner-top p,.plan-zoom,.plan-row-info span,.plan-inspector label,.build-code-projects small,.build-code-projects p,.build-code-device label,.chat-main > header p,.chat-empty,.meeting-start > p,.meeting-chat article strong,.parts-count,.whiteboard-tools p,.whiteboard-tools small) { color: #aab4c7; }
+.testers-content :is(.project-delete,.organization-new,.organization-join,.issue-actions button,.exomake-card .secondary,.exomake-limits button,.build-code-projects > button,.build-code-palette > div button,.build-code-projects > article,.build-code-stack-block menu button,.whiteboard-toolset button,.whiteboard-delete) {
+  background: #202631; color: var(--t-text); border-color: #3b4557;
+}
+.testers-content :is(.custom-dropdown .dropdown-trigger,.custom-dropdown .dropdown-menu) { background: #1c222d; color: var(--t-text); border-color: #414b60; }
+.testers-content .custom-dropdown .dropdown-menu > button { color: var(--t-text); }
+.testers-content .custom-dropdown .dropdown-menu > button:hover { background: #2a3345; color: #fff; }
+.testers-content .custom-dropdown .dropdown-menu > button.selected { background: #354265; color: #fff; }
+.testers-content :is(.custom-dropdown .dropdown-trigger > i,.primary,.share,.add-step) { color: #101727; }
+.testers-content :is(input,textarea,select,button):focus-visible { outline: 2px solid #b3c0ff; outline-offset: 3px; }
+.testers-content input::placeholder,.testers-content textarea::placeholder { color: #9ba6ba; opacity: 1; }
+
+/* Plan: retain the chart's horizontal scroll and all row/button geometry. */
+.testers-content .planning-studio { min-height: 0; gap: 14px; }
+.testers-content .planner-workspace { min-width: 0; box-shadow: none; }
+.testers-content .planner-top { flex-wrap: wrap; border-color: var(--t-line); }
+.testers-content .plan-quick-add { background: #191e28; border-color: var(--t-line); grid-template-columns: minmax(180px,1.3fr) minmax(130px,1fr) 140px 140px auto; }
+.testers-content .plan-quick-add > * { min-width: 0; }
+.testers-content .plan-chart-wrap { background: #131820; border-color: var(--t-line); min-height: 240px; }
+.testers-content .plan-row { border-color: #303846; }
+.testers-content .plan-row-info { background: #1b212d; border-color: #343d4d; }
+.testers-content .plan-row.selected .plan-row-info { background: #303c5b; }
+.testers-content .plan-row-lane { background: repeating-linear-gradient(90deg,#131820 0,#131820 calc(var(--plan-day) - 1px),#303846 calc(var(--plan-day) - 1px),#303846 var(--plan-day)); }
+.testers-content .plan-inspector { position: static; box-shadow: none; }
+.testers-content :is(.planner-top button,.plan-quick-add button,.plan-inspector button) { background: #34415e; color: #f1f4ff; }
+
+/* Code: never compress four fixed panels into the space beside the tester rail. */
+.testers-content .build-code-layout { grid-template-columns: 180px 200px minmax(320px,1fr) 280px; overflow: auto; }
+.testers-content :is(.build-code-projects,.build-code-palette,.build-code-output) { min-width: 0; padding: 20px 14px; }
+.testers-content .build-code-projects form { grid-template-columns: minmax(0,1fr) auto; }
+.testers-content .build-code-projects input { min-width: 0; width: 100%; }
+.testers-content .build-code-workspace { padding: 20px; background-color: #10141c; background-image: linear-gradient(#242c3a 1px,transparent 1px),linear-gradient(90deg,#242c3a 1px,transparent 1px); }
+.testers-content .build-code-stack-block input { width: auto; }
+.testers-content .build-code-stack-block menu { flex-shrink: 0; }
+.testers-content .build-code-output { grid-column: auto; max-height: none; }
+.testers-content .build-code-output pre { background: #090c12; color: #e0e7f5; font-size: 12px; }
+.testers-content .build-code-tabs button { background: #202631!important; color: #dce4f5!important; border-color: #3b4557!important; }
+.testers-content .build-code-tabs button.active { background: #354265!important; border-color: #8099d7!important; color: #fff!important; }
+.testers-content .build-code-empty { box-shadow: none; }
+
+/* Builder: keep the canvas usable and preserve the tool-specific sizing. */
+.testers-content .work-layout { grid-template-columns: 250px minmax(360px,1fr) 230px; overflow: auto; }
+.testers-content .work-layout > * { min-height: 0; }
+.testers-content :is(.panel-title,.parts-panel,.steps-panel) { border-color: var(--t-line); }
+.testers-content :is(.part-card,.parts-grid > button,.step-card,.parts-search) { background: #202631; color: var(--t-text); border-color: #343d4c; }
+.testers-content :is(.part-card.selected,.step-card.active) { background: #303b55; border-color: #94abed; }
+.testers-content :is(.part-select,.parts-search input) { color: var(--t-text); }
+.testers-content .parts-search input { background: transparent; }
+.testers-content :is(.parts-grid > button > span:last-child,.step-card small,.categories button,.canvas-status) { color: #b1baca; }
+.testers-content .canvas-wrap { min-height: 420px; }
+.testers-content .build-canvas { background-color: #161c27; background-image: radial-gradient(#384456 1px,transparent 1px); }
+.testers-content .three-empty { background: #171d29ee; color: #e9ecf3; }
+.testers-content .three-empty p { color: #b1baca; }
+.testers-content .fusion-toolbar { background: #141923; border-color: #455371; }
+.testers-content .fusion-command { background: #252e3e; }
+.testers-content .fusion-command:hover,.testers-content .fusion-command.active { background: #415681; border-color: #91a9e9; }
+.testers-content .add-step { color: #c7d5f7; border-color: #586781; }
+
+/* Chat and Call: theme every surface paired with light text. */
+.testers-content .chat-layout { grid-template-columns: 240px minmax(0,1fr); }
+.testers-content .chat-sidebar { background: #171c26; border-color: var(--t-line); }
+.testers-content .chat-message-list { padding-inline: 24px; }
+.testers-content .chat-message-list article p { overflow-wrap: anywhere; }
+.testers-content .chat-compose { background: #0f1219; border-color: #414b60; margin-inline: 24px; }
+.testers-content .chat-compose .primary { background: #b3c0ff; color: #101727; }
+.testers-content .chat-main > header { border-color: var(--t-line); }
+.testers-content .meeting-start-page { height: auto; min-height: calc(100dvh - 66px); overflow: visible; }
+.testers-content .meeting-start { padding-block: 36px; }
+.testers-content .meeting-layout { grid-template-columns: minmax(360px,1fr) 300px; min-height: 0; }
+.testers-content .meeting-chat { position: static; width: auto; min-width: 0; box-shadow: none; }
+.testers-content .meeting-chat :is(h2,form) { border-color: var(--t-line); }
+.testers-content .meeting-chat article p { overflow-wrap: anywhere; }
+.testers-content .meeting-controls { background: #1a2230; max-width: calc(100% - 32px); flex-wrap: wrap; justify-content: center; }
+.testers-content .meeting-controls button { white-space: nowrap; }
+.testers-content .whiteboard-canvas { background: #10151e; }
+
+/* Use the width of the tool, not the window (which includes our navigation). */
+@container tester-view (max-width: 1250px) {
+  .testers-content .planning-studio.has-inspector { grid-template-columns: minmax(0,1fr) 240px; }
+  .testers-content .plan-quick-add { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .testers-content .build-code-layout { grid-template-columns: 180px 200px minmax(320px,1fr); grid-template-rows: minmax(440px,1fr) 280px; }
+  .testers-content .build-code-output { grid-column: 1/-1; border-top: 1px solid var(--t-line); }
+  .testers-content .build-code-output pre { min-height: 140px; max-height: 180px; }
+  .testers-content .studio-create-row { flex-wrap: wrap; }
+  .testers-content .work-layout { grid-template-columns: 230px minmax(360px,1fr); grid-template-rows: minmax(480px,1fr) 220px; }
+  .testers-content .steps-panel { display: block; grid-column: 1/-1; border-top: 1px solid var(--t-line); }
+  .testers-content .whiteboard-shell { grid-template-columns: 220px minmax(360px,1fr); overflow: auto; }
+  .testers-content .whiteboard-inspector { position: static; width: auto; grid-column: 1/-1; }
+}
+@container tester-view (max-width: 900px) {
+  .testers-content .studio-fullscreen-tab { height: auto; overflow: visible; }
+  .testers-content .studio-fullscreen-tab .studio-inner { overflow: visible; }
+  .testers-content .planning-studio.has-inspector { grid-template-columns: minmax(0,1fr); }
+  .testers-content .planner-workspace { min-height: 540px; height: auto; }
+  .testers-content .plan-chart-wrap { max-height: 60dvh; }
+  .testers-content .build-code-layout { grid-template-columns: 210px minmax(330px,1fr); grid-template-rows: 180px minmax(450px,1fr) 280px; }
+  .testers-content .build-code-projects { grid-column: 1/-1; max-height: 180px; }
+  .testers-content .build-code-palette,.testers-content .build-code-workspace { max-height: none; }
+  .testers-content .chat-layout { grid-template-columns: 185px minmax(0,1fr); }
+  .testers-content .meeting-page { height: auto; overflow: visible; }
+  .testers-content .meeting-layout { grid-template-columns: minmax(0,1fr); }
+  .testers-content .meeting-stage { min-height: 480px; }
+  .testers-content .meeting-chat { height: 340px; }
+  .testers-content :is(.work-header,.build-code-header,.chat-header,.meeting-header) { flex-wrap: wrap; height: auto; min-height: 68px; flex-basis: auto; padding-block: 12px; }
+  .testers-content .issue-inbox > article { grid-template-columns: 1fr; }
+  .testers-content .store-saved-price-header,.testers-content .store-admin article.store-pricing-request { grid-template-columns: 1fr; }
+  .testers-content .store-saved-price-list { overflow: auto; }
+}
+@container tester-view (max-width: 580px) {
+  .testers-content .studio-inner { padding: 18px 12px; }
+  .testers-content .plan-quick-add { grid-template-columns: minmax(0,1fr); }
+  .testers-content .build-code-layout { grid-template-columns: minmax(0,1fr); grid-template-rows: 180px 240px minmax(420px,1fr) 280px; }
+  .testers-content .build-code-palette { max-height: 240px; }
+  .testers-content .build-code-stack-block { flex-wrap: wrap; }
+  .testers-content .work-layout { grid-template-columns: 170px minmax(360px,1fr); }
+  .testers-content .parts-grid { grid-template-columns: 1fr; }
+  .testers-content .chat-layout { grid-template-columns: minmax(0,1fr); grid-template-rows: 170px minmax(360px,1fr); overflow: auto; }
+  .testers-content .chat-sidebar { padding: 12px 16px; }
+  .testers-content .chat-sidebar-section { margin-top: 14px; }
+  .testers-content .chat-sidebar-label,.testers-content .chat-sidebar-section button > span { display: block; }
+  .testers-content .chat-sidebar-section > button { justify-content: flex-start; }
+  .testers-content .chat-sidebar .dropdown-trigger > span { display: block; }
+  .testers-content .chat-sidebar .dropdown-menu { position: absolute; left: 0; top: 100%; width: 100%; }
+  .testers-content .chat-main > header,.testers-content .chat-message-list { padding-inline: 16px; }
+  .testers-content .chat-compose { margin-inline: 12px; }
+  .testers-content .exercise-columns,.testers-content .exomake-two { grid-template-columns: 1fr; }
+  .testers-content .meeting-start h1 { font-size: 36px; }
+}
+@media (min-width: 701px) and (max-width: 1550px) {
+  .testers-tool-shell { grid-template-columns: 88px minmax(0,1fr); }
+  .testers-tool-shell .testers-sidebar { padding-inline: 6px; }
+  .testers-tool-shell .testers-brand { justify-content: center; padding-inline: 0; }
+  .testers-tool-shell :is(.testers-brand > div,.testers-nav-label,.testers-profile) { display: none; }
+  .testers-tool-shell .testers-sidebar nav a { flex-direction: column; gap: 5px; padding: 9px 2px; font-size: 10px; }
+  .testers-tool-shell .testers-sidebar nav i { display: none; }
+}
+@media (max-width: 700px) {
+  .testers-content :is(.workspace,.build-code-page,.chat-page,.whiteboard-page) { height: calc(100dvh - 50px); }
+  .testers-topbar { gap: 12px; padding-inline: 16px; }
+  .testers-badge { white-space: nowrap; }
+}
+/* Builder attachment forms must fit the canvas between its side panels. */
+.testers-content .canvas-wrap { container: tester-canvas / inline-size; }
+@container tester-canvas (max-width: 1050px) {
+  .testers-content .toolbar-command-panel,
+  .testers-content .toolbar-command-panel.plain-beam-command-panel {
+    grid-template-columns: minmax(0,1fr); left: 12px; right: 12px;
+    padding: 18px; padding-top: 58px; gap: 14px;
+    max-height: calc(100% - 150px); overflow: auto;
+  }
+  .testers-content .toolbar-command-fields { grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); }
+  .testers-content .toolbar-command-fields .custom-dropdown { min-width: 0; }
+  .testers-content .toolbar-command-fields .dropdown-menu { width: 100%; min-width: 0; }
+  .testers-content .toolbar-command-run { justify-self: start; }
+}
+.testers-content .meeting-member-grid > button { background: #1b222e; color: #e9ecf3; border-color: #3a4558; box-shadow: none; }
+.testers-content .meeting-member-grid > button.selected { background: #303e5d; border-color: #9aafea; }
+.testers-content .meeting-member-grid > button span { color: #bac5d9; }
+.testers-content .meeting-grid { padding-bottom: 90px; overflow: auto; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+@container tester-view (max-width: 900px) {
+  .testers-content .meeting-header .custom-dropdown { display: block; min-width: 0; max-width: 100%; }
+}
+.testers-content .canvas-status { background: #141a25e6; color: #c9d3e6; padding: 6px 8px; border-radius: 4px; }
+.testers-content :is(.studio,.meeting-start,.exomake-inner) :is(h1,h2,h3) { color: var(--t-text); }
+.testers-content .store-message { background: #332b1c; color: #f5dfad; }
+.testers-content .store-product-preview,.testers-content .store-card img { background: #222936; border-color: var(--t-line); }
+.testers-content .chat-sidebar-label { display: block; }
+.testers-content .chat-sidebar-section button > span { display: grid; }
+.testers-content .chat-sidebar-section > button { justify-content: flex-start; }
+.testers-content .chat-sidebar .dropdown-trigger > span { display: block; }
+.testers-content .chat-sidebar .dropdown-menu { position: absolute; left: 0; top: 100%; width: 100%; }

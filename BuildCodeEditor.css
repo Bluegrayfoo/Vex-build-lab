@@ -1,0 +1,2804 @@
+.granola-editor * {
+  box-sizing: border-box;
+}
+
+.granola-editor .hiddenFileInput {
+  display: none;
+}
+
+.granola-editor .memberCheckboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.granola-editor .memberCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.granola-editor .memberCheckbox input {
+  width: 18px;
+  height: 18px;
+}
+
+.granola-editor .chatPage {
+  height: calc(100vh - 60px);
+  display: flex;
+  padding: 0;
+}
+
+.granola-editor .threadSidebar {
+  width: 260px;
+  padding: 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.granola-editor .threadSidebar h2 {
+  margin: 0;
+}
+
+.granola-editor .threadList {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.granola-editor .threadButton {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.granola-editor .threadButton.selected {
+  background: #0a84ff;
+  color: white;
+}
+
+.granola-editor .newThreadBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.granola-editor .newThreadBox input,
+.granola-editor .newThreadBox select,
+.granola-editor .newThreadBox button {
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: none;
+}
+
+.granola-editor .newThreadBox button {
+  background: #0a84ff;
+  color: white;
+  font-weight: 700;
+}
+
+.granola-editor .chatMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.granola-editor .chatView {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.granola-editor .chatMessage {
+  align-self: flex-start;
+  max-width: 70%;
+}
+
+.granola-editor .chatBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.granola-editor .recipientBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.granola-editor .recipientBar select {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 16px;
+}
+
+.granola-editor .chatComposer {
+  display: flex;
+  gap: 10px;
+}
+
+.granola-editor .chatComposer input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 16px;
+}
+
+.granola-editor .chatComposer button {
+  border-radius: 999px;
+  padding: 12px 24px;
+  background: #0a84ff;
+  color: white;
+  font-weight: 700;
+}
+
+
+
+
+.granola-editor .chatMessage {
+  align-self: flex-start;
+  max-width: 70%;
+}
+
+.granola-editor .chatMeta {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.granola-editor .chatBubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  color: black;
+  background: white;
+}
+
+.granola-editor .chatComposer {
+  display: flex;
+  gap: 10px;
+}
+
+.granola-editor .chatComposer input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 16px;
+}
+
+.granola-editor .chatComposer button {
+  border-radius: 999px;
+  padding: 12px 24px;
+  background: #0a84ff;
+  color: white;
+  font-weight: 700;
+}
+
+.granola-editor .app.bright .chatBubble {
+  background: beige;
+  color: black;
+}
+
+.granola-editor .app.dark .chatBubble {
+  background: #9ed8ff;
+  color: black;
+}
+
+.granola-editor .app.marine .chatBubble {
+  background: #116039;
+  color: white;
+}
+
+.granola-editor .app.marine .chatComposer button {
+  background: #ff9500;
+  color: black;
+}
+
+
+
+.granola-editor .app.marine {
+  background: radial-gradient(
+    circle at top,
+    #2222ad/*1d1760*/ 0%,
+    #080830/*0d0d4f*/ 60%
+  );
+  color: white;
+}
+
+.granola-editor .orangeMarineButton {
+    background: #f97400/*#396011*/;
+    color: white;
+}
+
+.granola-editor .app.marine .topBar {
+  background: #00ccc8 /* #116039 */;
+}
+
+.granola-editor .app.marine .codeCard {
+  background: #3f1ece;
+  color: white;
+}
+
+.granola-editor .app.marine .pill {
+  background: #370eed;
+}
+
+.granola-editor .app.marine .gradient {
+  background: linear-gradient(90deg, #116011, #116039);
+}
+
+.granola-editor .app.marine .settingsPage select {
+  background: #116011;
+  color: white;
+}
+
+.granola-editor .app.marine .returnButton,
+.granola-editor .app.marine .signOutButton {
+  background: #f97400/*#396011*/;
+  color: white;
+}
+
+.granola-editor .app.original {
+  background: #242424;
+}
+
+.granola-editor .app.bright {
+  background: white;
+  color: black;
+}
+
+.granola-editor .app.dark {
+  background: black;
+  color: white;
+}
+
+.granola-editor .app.bright .topBar {
+  background: #f3b6c7;
+}
+
+.granola-editor .app.dark .topBar {
+  background: #6b3fa0;
+}
+
+.granola-editor .app.bright .codeCard {
+  background: beige;
+}
+
+.granola-editor .app.dark .codeCard {
+  background: #9ed8ff;
+}
+
+.granola-editor .app.bright .pill,
+.granola-editor .app.dark .pill {
+  background: #0a84ff;
+}
+
+.granola-editor .settingsPage {
+  padding: 28px;
+}
+
+.granola-editor .settingRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+}
+
+.granola-editor .settingRow select {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.granola-editor .login-box button {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+}
+
+.granola-editor {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #242424;
+  color: white;
+}
+
+.granola-editor {
+  margin: 0;
+  min-height: 100vh;
+  background: #242424;
+}
+
+.granola-editor button {
+  font: inherit;
+  border: none;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.granola-editor button:focus {
+  outline: none;
+}
+
+.granola-editor {
+  min-height: 100vh;
+  background: #242424;
+}
+
+.granola-editor .topBar {
+  height: 60px;
+  background: #28d94f;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 18px;
+}
+
+.granola-editor .brand {
+  background: transparent;
+  color: black;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  padding: 0;
+}
+
+.granola-editor .fish {
+  display: inline-block;
+  font-size: 20px;
+  animation: fishTilt 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes fishTilt {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+.granola-editor .login-page {
+  min-height: 100vh;
+  background: #242424;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.granola-editor .login-box {
+  width: 380px;
+  background: #303030;
+  padding: 32px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.granola-editor .login-box h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  color: white;
+}
+
+.granola-editor .login-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+.granola-editor .login-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.granola-editor .login-actions button {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #28d94f;
+  color: black;
+  font-weight: 600;
+}
+
+.granola-editor .topTab {
+  background: transparent;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+}
+
+.granola-editor .topTab:hover {
+  color: #006cff;
+}
+
+.granola-editor .underline {
+  width: 50px;
+  height: 2px;
+  background: currentColor;
+}
+
+.granola-editor .gear {
+  background: transparent;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.granola-editor .spacer {
+	flex: 1;
+}
+
+.granola-editor .signOutButton {
+  background: white;
+  color: black;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+}
+
+.granola-editor .codePage {
+  min-height: calc(100vh - 60px);
+  padding: 0 12px;
+  position: relative;
+}
+
+.granola-editor .codeHeader {
+  padding-top: 335px;
+  display: flex;
+  align-items: center;
+}
+
+.granola-editor .codeHeader h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.granola-editor .headerButtons {
+  margin-left: auto;
+  display: flex;
+  gap: 44px;
+  padding-right: 20px;
+}
+
+.granola-editor .pill {
+  color: white;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-weight: 600;
+}
+
+.granola-editor .blue {
+  background: #0a84ff;
+}
+
+.granola-editor .gradient {
+  background: linear-gradient(90deg, #ff5a5f, #0a84ff);
+}
+
+.granola-editor .createPopover {
+  position: absolute;
+  top: 410px;
+  right: 90px;
+  background: #f7f7f7;
+  color: black;
+  border-radius: 14px;
+  padding: 18px;
+  width: 280px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.granola-editor .createPopover p {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.granola-editor .createPopover input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+.granola-editor .cardsRow {
+  display: flex;
+  gap: 42px;
+  padding-top: 58px;
+  padding-left: 18px;
+}
+
+.granola-editor .sharedProjectsSection {
+  margin-top: 42px;
+  padding-left: 18px;
+}
+
+.granola-editor .sharedProjectsSection h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.granola-editor .sharedCardsRow {
+  padding-top: 18px;
+}
+
+.granola-editor .sharedCodeCard {
+  background: #2c9cf4;
+  color: white;
+}
+
+.granola-editor .assignedCodeCard {
+  background: #54d19b;
+  color: #0f1b17;
+}
+
+.granola-editor .sharedBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.granola-editor .sharedCodeCard small,
+.granola-editor .assignedCodeCard small {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.granola-editor .assignedCodeCard small {
+  color: rgba(15, 27, 23, 0.72);
+}
+
+.granola-editor .assignedCodeCard .cardTitle {
+  top: 26px;
+  bottom: 26px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.granola-editor .assignmentReviewSection {
+  max-width: 760px;
+}
+
+.granola-editor .assignmentReviewList {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.granola-editor .assignmentReviewItem {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #33435b;
+  border-radius: 8px;
+  background: #202838;
+  color: #f4f7fb;
+}
+
+.granola-editor .assignmentReviewItem > div {
+  display: grid;
+  gap: 4px;
+}
+
+.granola-editor .assignmentReviewItem span {
+  color: #9eb0cc;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.granola-editor .assignmentReviewItem button {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #2c9cf4;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .assignmentReviewItem button:disabled {
+  opacity: 0.45;
+}
+
+
+
+.granola-editor .codeCard:hover {
+  transform: scale(1.1);
+}
+
+.granola-editor .ellipsis {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 36px;
+  height: 36px;
+
+  background: transparent;
+  color: white;
+  font-size: 18px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  padding: 5px;
+  z-index: 5;
+}
+
+.granola-editor .codeCard {
+  width: 100px;
+  height: 130px;
+  background: #ff9f0a;
+  border-radius: 10px;
+  color: black;
+  position: relative;
+  display: block;
+  padding: 0;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  user-select: none;
+}
+
+.granola-editor .cardTitle {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.granola-editor .popover {
+  position: absolute;
+  top: 28px;
+  left: 8px;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  padding: 10px;
+  width: 130px;
+  z-index: 100;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.granola-editor .popover button {
+  background: transparent;
+  color: black;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+}
+
+.granola-editor .divider {
+  height: 1px;
+  background: #ddd;
+  margin: 4px 0;
+}
+
+.granola-editor .shareSheetBackdrop {
+  position: fixed;
+  inset: 60px 0 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 10, 18, 0.62);
+}
+
+.granola-editor .shareSheet {
+  width: min(720px, calc(100vw - 48px));
+  max-height: calc(100vh - 108px);
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #33435b;
+  border-radius: 10px;
+  background: #202838;
+  color: #f4f7fb;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+.granola-editor .shareSheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.granola-editor .shareSheetHeader h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.granola-editor .shareSheetHeader span {
+  color: #9eb0cc;
+  font-weight: 800;
+}
+
+.granola-editor .shareSheetHeader button {
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: #2c9cf4;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .shareRecipientField {
+  display: grid;
+  gap: 8px;
+  font-weight: 900;
+}
+
+.granola-editor .shareRecipientGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid #3d4b64;
+  border-radius: 8px;
+  background: #151a22;
+}
+
+.granola-editor .shareRecipientCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #33435b;
+  border-radius: 8px;
+  background: #202838;
+  color: #e8f0ff;
+  font-weight: 800;
+}
+
+.granola-editor .shareRecipientCheckbox input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.granola-editor .shareRecipientCheckbox span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.granola-editor .shareModeToggle {
+  display: inline-grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 4px;
+  width: min(520px, 100%);
+  padding: 4px;
+  border: 1px solid #3d4b64;
+  border-radius: 999px;
+  background: #151a22;
+}
+
+.granola-editor .shareAccessSection {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #3d4b64;
+  border-radius: 8px;
+  background: #151a22;
+}
+
+.granola-editor .shareAccessSection h4 {
+  margin: 0;
+}
+
+.granola-editor .shareAccessRow {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #202838;
+}
+
+.granola-editor .shareAccessRow span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.granola-editor .shareAccessRow small {
+  color: #9eb0cc;
+  font-weight: 900;
+}
+
+.granola-editor .shareAccessRow button,
+.granola-editor .topSubmitButton {
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #54d19b;
+  color: #0f1b17;
+  font-weight: 900;
+}
+
+.granola-editor .shareModeToggle button {
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: transparent;
+  color: #9eb0cc;
+  font-weight: 900;
+}
+
+.granola-editor .shareModeToggle button.selected {
+  background: #2c9cf4;
+  color: white;
+}
+
+.granola-editor .shareSheetActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.granola-editor .shareSheetActions span {
+  color: #9ff5bd;
+  font-weight: 900;
+}
+
+.granola-editor .shareStatusText {
+  margin: 0;
+  color: #ffd4cc;
+  font-weight: 800;
+}
+
+.granola-editor .ide {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  grid-template-rows: 58px 1fr;
+  background: white;
+  color: #101010;
+}
+
+.granola-editor .emptyPage {
+  padding: 24px;
+}
+
+.granola-editor .vexIconButton {
+  width: 44px;
+  height: 38px;
+  border-radius: 6px;
+  background: #34a4ff;
+  color: #005aa8;
+  font-weight: 900;
+}
+
+.granola-editor .vexIconButton.active {
+  background: white;
+  color: #006fc8;
+}
+
+.granola-editor .vexEditorBody {
+  height: calc(100vh - 118px);
+  display: grid;
+  grid-template-columns: 88px 480px minmax(420px, 1fr) minmax(360px, 34vw);
+  overflow: hidden;
+  background: white;
+}
+
+.granola-editor .vexCategoryRail {
+  background: #f0f3f6;
+  border-right: 1px solid #e2e2e2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+}
+
+.granola-editor .codeTab {
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #2c9cf4;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.granola-editor .categoryButton {
+  min-height: 70px;
+  padding: 8px 6px;
+  background: transparent;
+  color: #151515;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.granola-editor .categoryButton.selected {
+  background: #e2e8ee;
+}
+
+.granola-editor .categoryDot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.16);
+}
+
+.granola-editor .categoryRailBottom {
+  margin-top: auto;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: #dcebf8;
+  color: #2c9cf4;
+  font-weight: 900;
+}
+
+.granola-editor .blockPalette {
+  padding: 18px 16px;
+  background: #fbfbfb;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+}
+
+.granola-editor .blockPalette h2 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.granola-editor .blockList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.granola-editor .emptyPaletteText {
+  margin: 0;
+  color: #666;
+  font-weight: 700;
+}
+
+.granola-editor .vexBlock {
+  min-height: 48px;
+  width: auto;
+  min-width: 190px;
+  max-width: 420px;
+  padding: 10px 18px 10px 22px;
+  border-radius: 7px;
+  background: var(--block-color);
+  color: #111;
+  border: 2px solid rgba(0, 0, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 900;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  user-select: none;
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    18px 0,
+    24px 8px,
+    54px 8px,
+    62px 0,
+    100% 0,
+    100% 100%,
+    62px 100%,
+    54px 92%,
+    24px 92%,
+    18px 100%,
+    0 100%
+  );
+}
+
+.granola-editor .paletteBlock {
+  cursor: grab;
+}
+
+.granola-editor .pendingPaletteBlock {
+  outline: 4px solid #8fd0ff;
+  outline-offset: 3px;
+}
+
+.granola-editor .paletteBlock:active,
+.granola-editor .editorBlock:active {
+  cursor: grabbing;
+}
+
+.granola-editor .workspaceShell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background: #fff;
+}
+
+.granola-editor .blockCanvas {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  padding: 56px;
+  background:
+    linear-gradient(#fff, #fff),
+    repeating-linear-gradient(0deg, transparent 0 39px, #f4f4f4 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, #f4f4f4 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  overflow: auto;
+}
+
+.granola-editor .stackWorkspaceTopbar {
+  min-height: 66px;
+  background: #151a22;
+  border-bottom: 1px solid #343d52;
+  display: flex;
+  align-items: center;
+  color: #dfe9ff;
+  font-weight: 900;
+}
+
+.granola-editor .stackAddCell {
+  flex: 0 0 78px;
+  min-height: 66px;
+  border-right: 1px solid #343d52;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.granola-editor .addStackButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #2399f2;
+  color: white;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.granola-editor .plusMenuPopup {
+  position: absolute;
+  left: 18px;
+  top: 56px;
+  z-index: 12;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.granola-editor .plusMenuPopup button {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f7fb;
+  text-align: left;
+  font-weight: 900;
+}
+
+.granola-editor .plusMenuPopup button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.granola-editor .stackHeaderTrack {
+  display: flex;
+}
+
+.granola-editor .stackHeaderCell {
+  flex: 0 0 var(--stack-width, 310px);
+  width: var(--stack-width, 310px);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  align-items: stretch;
+  border-right: 1px solid #343d52;
+  background: #161d2a;
+  position: relative;
+}
+
+.granola-editor .stackHeaderCell.active {
+  background: #202838;
+  box-shadow: inset 0 -3px 0 #2399f2;
+}
+
+.granola-editor .stackMenuButton {
+  color: #dfe9ff;
+  background: transparent;
+  border-left: 1px solid #343d52;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.granola-editor .stackMenuPopup {
+  position: absolute;
+  right: 8px;
+  top: 54px;
+  z-index: 10;
+  min-width: 138px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.granola-editor .stackMenuPopup button {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f7fb;
+  text-align: left;
+  font-weight: 900;
+}
+
+.granola-editor .stackMenuPopup button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.granola-editor .arrangeHeader {
+  position: relative;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 26px;
+  font-size: 24px;
+  color: #f4f7fb;
+}
+
+.granola-editor .arrangeMenuButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: transparent;
+  color: #dfe9ff;
+  border: 2px solid #2399f2;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.granola-editor .arrangeMenuPopup {
+  position: absolute;
+  right: 18px;
+  top: 56px;
+  z-index: 10;
+  min-width: 184px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.granola-editor .arrangeMenuPopup button {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f7fb;
+  text-align: left;
+  font-weight: 900;
+}
+
+.granola-editor .arrangeMenuPopup button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.granola-editor .stackArrangeCanvas {
+  display: grid;
+  grid-template-columns: minmax(280px, 45%) minmax(260px, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+.granola-editor .vexEditorBody.arrangeClosed .stackArrangeCanvas {
+  grid-template-columns: 1fr;
+}
+
+.granola-editor .vexEditorBody.arrangeClosed .freeArrangeSpace {
+  display: none;
+}
+
+.granola-editor .stackLaneScroller {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border-right: 1px solid #343d52;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.granola-editor .stackLaneTop,
+.granola-editor .stackLaneBottom {
+  min-width: max-content;
+  display: flex;
+}
+
+.granola-editor .stackLaneTop {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  min-height: 66px;
+  background: #151a22;
+  border-bottom: 1px solid #343d52;
+}
+
+.granola-editor .stackLaneBottom {
+  min-height: 100%;
+}
+
+.granola-editor .stackColumnTrack {
+  min-height: 100%;
+  display: flex;
+}
+
+.granola-editor .stackColumn {
+  flex: 0 0 var(--stack-width, 310px);
+  width: var(--stack-width, 310px);
+  min-width: 310px;
+  min-height: 100%;
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border-right: 1px solid #343d52;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.granola-editor .stackColumn.firstStackColumn {
+  flex-basis: calc(var(--stack-width, 310px) + 78px);
+  width: calc(var(--stack-width, 310px) + 78px);
+  min-width: 388px;
+}
+
+.granola-editor .stackColumn.active {
+  background: rgba(35, 153, 242, 0.08);
+}
+
+.granola-editor .stackNameInput {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #f4f7fb;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.granola-editor .emptyStackColumn {
+  min-height: 100px;
+  border: 2px dashed rgba(143, 208, 255, 0.35);
+  border-radius: 8px;
+  color: #9eb0cc;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.granola-editor .freeArrangeSpace {
+  min-width: 0;
+  min-height: 0;
+  padding: 28px;
+  overflow: auto;
+  color: #9eb0cc;
+  font-weight: 900;
+  background:
+    linear-gradient(rgba(24, 28, 39, 0.94), rgba(24, 28, 39, 0.94)),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 40px);
+}
+
+.granola-editor .dependencyPicker {
+  position: absolute;
+  right: 22px;
+  top: 88px;
+  z-index: 15;
+  width: min(360px, calc(100% - 44px));
+  max-height: min(520px, calc(100% - 118px));
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  color: #f4f7fb;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  overflow: auto;
+}
+
+.granola-editor .customBlockMaker {
+  position: absolute;
+  left: 22px;
+  top: 88px;
+  z-index: 18;
+  width: min(520px, calc(100% - 44px));
+  max-height: min(620px, calc(100% - 118px));
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  color: #f4f7fb;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  overflow: auto;
+}
+
+.granola-editor .customBlockMakerHeader,
+.granola-editor .customBlockMakerActions,
+.granola-editor .customBlockAddButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.granola-editor .customBlockMakerHeader {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.granola-editor .customBlockMakerHeader button,
+.granola-editor .customBlockMakerActions button,
+.granola-editor .customBlockAddButtons button,
+.granola-editor .customBlockItemRow button {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #2399f2;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .customBlockField {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.granola-editor .customBlockField input,
+.granola-editor .customBlockItemRow input,
+.granola-editor .customBlockItemRow select {
+  min-width: 0;
+  border-radius: 7px;
+  border: 1px solid #343d52;
+  background: #151a22;
+  color: white;
+  padding: 9px 10px;
+  font: inherit;
+}
+
+.granola-editor .customBlockPreview {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #151a22;
+  overflow-x: auto;
+}
+
+.granola-editor .customBlockItems {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.granola-editor .customBlockItemRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.granola-editor .customBlockAddButtons {
+  flex-wrap: wrap;
+}
+
+.granola-editor .customBlockMakerActions {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.granola-editor .dependencyPickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.granola-editor .dependencyPickerHeader button {
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: #2399f2;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .dependencyList {
+  display: grid;
+  gap: 8px;
+}
+
+.granola-editor .dependencyItem {
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #151a22;
+  color: #f4f7fb;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 1px solid #343d52;
+}
+
+.granola-editor .dependencyItem span {
+  font-weight: 900;
+}
+
+.granola-editor .dependencyItem small,
+.granola-editor .emptyDependencyText {
+  color: #9eb0cc;
+}
+
+.granola-editor .libraryErrorText {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #895045;
+  border-radius: 8px;
+  background: #321f1e;
+  color: #ffd4cc;
+  font-weight: 800;
+}
+
+.granola-editor .libraryExportPage {
+  position: fixed;
+  inset: 94px 28px 28px 28px;
+  z-index: 80;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #202838;
+  color: #f4f7fb;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  overflow: auto;
+}
+
+.granola-editor .libraryExportHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #343d52;
+}
+
+.granola-editor .libraryExportHeader > div {
+  display: grid;
+  gap: 4px;
+}
+
+.granola-editor .libraryExportHeader strong {
+  font-size: 24px;
+}
+
+.granola-editor .libraryExportHeader span {
+  color: #9eb0cc;
+  font-weight: 900;
+}
+
+.granola-editor .libraryExportHeader button,
+.granola-editor .libraryExportCreate button {
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: #2399f2;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .libraryExportSection {
+  margin-top: 18px;
+}
+
+.granola-editor .libraryExportSection h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.granola-editor .libraryExportCreate {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto;
+  gap: 10px;
+}
+
+.granola-editor .libraryExportCreate input {
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #3d4b64;
+  background: #151a22;
+  color: #f4f7fb;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 900;
+}
+
+.granola-editor .arrangeBlockStage {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.granola-editor .arrangeStackItem {
+  margin-bottom: 10px;
+}
+
+.granola-editor .makeVariableButton {
+  min-width: 240px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #f4f4f4;
+  color: #111;
+  border: 2px solid #cfcfcf;
+  font-weight: 900;
+}
+
+.granola-editor .starterBlock {
+  background: #ffd10a;
+  min-width: 130px;
+  margin-left: 8px;
+}
+
+.granola-editor .editorBlock {
+  cursor: grab;
+}
+
+.granola-editor .vexRightPanel {
+  background: #075895;
+  color: white;
+  display: grid;
+  grid-template-rows: 60px 1fr auto;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  border-left: 2px solid #0a69b0;
+}
+
+.granola-editor .rightPanelHeader {
+  height: 60px;
+  padding: 0 28px;
+  background: #086bbd;
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.granola-editor .codeViewer {
+  background: white;
+  color: #111;
+  overflow: auto;
+  padding: 0 0 24px;
+  font: 16px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.granola-editor .codeLine {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  min-height: 24px;
+}
+
+.granola-editor .lineNumber {
+  color: #1b75bb;
+  text-align: right;
+  padding-right: 16px;
+  user-select: none;
+}
+
+.granola-editor .codeLine code {
+  white-space: pre-wrap;
+}
+
+.granola-editor .languageTabs {
+  min-height: 84px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #086bbd;
+}
+
+.granola-editor .languageTabs button {
+  padding: 14px 18px;
+  border-radius: 3px;
+  background: white;
+  color: #086bbd;
+  border: 2px solid #1b1b1b;
+  font-weight: 900;
+}
+
+.granola-editor .languageTabs button.active {
+  background: #8fc7f5;
+}
+
+.granola-editor .languageTabs .textProjectButton {
+  margin-left: auto;
+}
+
+.granola-editor .devicesPanel {
+  grid-template-rows: 60px 1fr;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #075895;
+}
+
+.granola-editor .addDeviceCard {
+  min-height: 96px;
+  border-radius: 8px;
+  background: #f2f3fb;
+  color: #2097f2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 18px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.granola-editor .deviceIcon,
+.granola-editor .addCircle {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: #2c9cf4;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.granola-editor .addCircle {
+  border-radius: 999px;
+  font-size: 40px;
+}
+
+.granola-editor .deviceListView,
+.granola-editor .deviceModalCard {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.granola-editor .configuredDeviceCard,
+.granola-editor .deviceModalCard {
+  border-radius: 8px;
+  background: #f2f3fb;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.granola-editor .configuredDeviceCard {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  color: #2399f2;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.granola-editor .configuredDeviceCard > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.granola-editor .devicePortBadges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.granola-editor .devicePortBadges span {
+  min-width: 38px;
+  height: 46px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #2399f2;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.granola-editor .devicePortBadges small {
+  color: #617791;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.granola-editor .deviceModalCard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.granola-editor .deviceConfigHeader {
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #e9ebf5;
+  color: #2399f2;
+  font-size: 20px;
+  font-weight: 800;
+  min-width: 0;
+}
+
+.granola-editor .deviceConfigHeader input {
+  min-width: 0;
+  width: 100%;
+  border-radius: 8px;
+  border: 3px solid #2399f2;
+  background: white;
+  color: #111;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 800;
+}
+
+.granola-editor .deviceModalCard h3 {
+  margin: 22px 0 10px;
+  text-align: center;
+  color: #2399f2;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.granola-editor .deviceGrid {
+  padding: 20px 18px 10px;
+  color: #3f5360;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 12px;
+  min-width: 0;
+}
+
+.granola-editor .deviceChoice {
+  min-height: 112px;
+  min-width: 0;
+  background: transparent;
+  color: #5f7188;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  text-align: center;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.granola-editor .deviceChoice.selected {
+  background: rgba(44, 156, 244, 0.16);
+  outline: 3px solid #2c9cf4;
+  outline-offset: -3px;
+}
+
+.granola-editor .deviceGlyph {
+  width: 56px;
+  height: 56px;
+  border: 6px solid #8fc7f5;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #2399f2;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.granola-editor .portGrid {
+  padding: 14px 18px 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.granola-editor .portGrid button {
+  aspect-ratio: 1 / 0.9;
+  min-width: 0;
+  border-radius: 8px;
+  background: #2399f2;
+  color: white;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+}
+
+.granola-editor .portGrid button.selected {
+  background: #4dd6a1;
+}
+
+.granola-editor .portGrid button.used {
+  background: #8fc7f5;
+  color: white;
+}
+
+.granola-editor .portGrid button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.granola-editor .portHint {
+  margin: 0 0 4px;
+  text-align: center;
+  color: #b9d9ef;
+  font-weight: 700;
+}
+
+.granola-editor .devicePanelActions {
+  padding: 20px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #e9ebf5;
+  min-width: 0;
+}
+
+.granola-editor .devicePanelActions button {
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: transparent;
+  color: #0d72ce;
+  font-weight: 900;
+}
+
+.granola-editor .devicePanelActions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.granola-editor .devicePanelActions button:last-child {
+  min-width: 116px;
+  background: #2399f2;
+  color: white;
+}
+
+.granola-editor .motorSettingsCard {
+  background: white;
+}
+
+.granola-editor .motorConfigHeader {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.granola-editor .directionNameGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 14px 10px;
+}
+
+.granola-editor .directionNameGrid input {
+  min-width: 0;
+  border-radius: 8px;
+  border: 3px solid #e3e5ee;
+  background: white;
+  color: #2399f2;
+  padding: 7px 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.granola-editor .motorPortRows {
+  display: grid;
+  gap: 9px;
+  padding: 2px 14px 10px;
+}
+
+.granola-editor .motorPortRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.granola-editor .motorPortLabel {
+  color: #2399f2;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.granola-editor .compactPortGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+}
+
+.granola-editor .compactPortGrid button {
+  aspect-ratio: 1 / 0.78;
+  min-width: 0;
+  border-radius: 6px;
+  background: #2399f2;
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.granola-editor .compactPortGrid button.selected {
+  background: #4dd6a1;
+}
+
+.granola-editor .compactPortGrid button.used {
+  background: #8fc7f5;
+}
+
+.granola-editor .compactPortGrid button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.granola-editor .motorReverseRows {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #f0f1f5;
+}
+
+.granola-editor .motorReverseRow {
+  display: grid;
+  grid-template-columns: auto auto 52px auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #858585;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.granola-editor .portBadgeSmall {
+  min-width: 34px;
+  height: 40px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #2399f2;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.granola-editor .activeDirection {
+  color: #2399f2;
+}
+
+.granola-editor .reverseSwitch {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: #bebfc4;
+  padding: 3px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.granola-editor .reverseSwitch.on {
+  justify-content: flex-end;
+}
+
+.granola-editor .reverseSwitch span {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.granola-editor .motorDirectionPreview {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.granola-editor .motorGroupDirectionPreview {
+  display: none;
+}
+
+.granola-editor .motorDirectionPreviewRow {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.granola-editor .motorDirectionPreviewRow > div {
+  min-width: 0;
+  border-radius: 8px;
+  border: 3px solid #d2d4db;
+  background: #f5f6f8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: #2399f2;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.granola-editor .motorDirectionPreview span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.granola-editor .motorDirectionPreview strong {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #4b4b4b;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.granola-editor .devicesPanel .rightPanelHeader,
+.granola-editor .devicesPanel .deviceListView,
+.granola-editor .devicesPanel .deviceModalCard {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.granola-editor .brainPreview,
+.granola-editor .consoleBox {
+  margin: 18px;
+  padding: 18px;
+  border-radius: 8px;
+  background: white;
+  color: #222;
+}
+
+.granola-editor .brainScreen {
+  min-height: 220px;
+  border-radius: 16px;
+  background: #2f2f2f;
+  color: #9ff5bd;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.granola-editor .consoleBox h3 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.granola-editor .consoleScreen {
+  min-height: 260px;
+  background: #3d3f3f;
+  color: white;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.granola-editor .consoleActions {
+  display: flex;
+  gap: 12px;
+}
+
+.granola-editor .consoleActions button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #083b5d;
+  color: white;
+  font-weight: 900;
+}
+
+.granola-editor .ide {
+  background: #171923;
+  color: #f4f7fb;
+}
+
+.granola-editor .vexIconButton {
+  background: #2c9cf4;
+  color: #073b68;
+}
+
+.granola-editor .vexIconButton.active {
+  background: #eef7ff;
+  color: #075895;
+}
+
+.granola-editor .vexEditorBody {
+  background: #171923;
+}
+
+.granola-editor .vexCategoryRail {
+  background: #202635;
+  border-right: 1px solid #343d52;
+}
+
+.granola-editor .codeTab {
+  background: #273044;
+  color: #7cc7ff;
+}
+
+.granola-editor .categoryButton {
+  color: #e9eef8;
+}
+
+.granola-editor .categoryButton.selected {
+  background: #303a50;
+}
+
+.granola-editor .categoryRailBottom {
+  background: #273044;
+  color: #7cc7ff;
+}
+
+.granola-editor .blockPalette {
+  background: #20222d;
+  color: #f4f7fb;
+  border-right: 1px solid #373b4d;
+}
+
+.granola-editor .emptyPaletteText {
+  color: #aeb8cc;
+}
+
+.granola-editor .workspaceShell {
+  background: #171923;
+}
+
+.granola-editor .blockCanvas {
+  background:
+    linear-gradient(rgba(24, 28, 39, 0.96), rgba(24, 28, 39, 0.96)),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 40px);
+}
+
+.granola-editor .vexBlock {
+  color: #121212;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.28),
+    0 12px 26px rgba(0, 0, 0, 0.16);
+}
+
+.granola-editor .vexRightPanel {
+  background: #111722;
+  border-left: 1px solid #33435b;
+}
+
+.granola-editor .rightPanelHeader,
+.granola-editor .languageTabs {
+  background: #0d5fa8;
+}
+
+.granola-editor .codeViewer {
+  background: #111722;
+  color: #e8f0ff;
+}
+
+.granola-editor .lineNumber {
+  color: #79c6ff;
+}
+
+.granola-editor .codeLine code {
+  color: #dfe9ff;
+}
+
+.granola-editor .languageTabs button,
+.granola-editor .brainCard,
+.granola-editor .addDeviceCard,
+.granola-editor .deviceGrid,
+.granola-editor .portPicker,
+.granola-editor .brainPreview,
+.granola-editor .consoleBox {
+  background: #202838;
+  color: #f4f7fb;
+  border: 1px solid #33435b;
+}
+
+.granola-editor .languageTabs button {
+  color: #8fd0ff;
+}
+
+.granola-editor .languageTabs button.active {
+  background: #2c9cf4;
+  color: white;
+}
+
+.granola-editor .brainCard,
+.granola-editor .addDeviceCard {
+  color: #8fd0ff;
+}
+
+.granola-editor .deviceChoice {
+  color: #d9e6f8;
+}
+
+.granola-editor .portPicker {
+  color: #8fd0ff;
+}
+
+.granola-editor .consoleScreen {
+  background: #151a22;
+  border: 1px solid #343d52;
+}
+
+.granola-editor .editorPanelControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.granola-editor .topBar .vexIconButton {
+  width: 38px;
+  height: 36px;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.granola-editor .ide {
+  grid-template-rows: 1fr;
+}
+
+.granola-editor .vexEditorBody {
+  height: calc(100vh - 60px);
+  grid-template-columns: 86px minmax(260px, 360px) minmax(360px, 1fr) minmax(320px, 32vw);
+}
+
+.granola-editor .vexEditorBody.sidePanelClosed {
+  grid-template-columns: 86px minmax(260px, 360px) minmax(360px, 1fr);
+}
+
+.granola-editor .vexBlock {
+  clip-path: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
+  max-width: max-content;
+}
+
+.granola-editor .categoryRailBottom {
+  display: none;
+}
+
+.granola-editor .vexBlock {
+  align-items: center;
+  gap: 8px;
+}
+
+.granola-editor .blockContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.granola-editor .blockInput,
+.granola-editor .blockSelect {
+  min-width: 38px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid rgba(0, 0, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+
+.granola-editor .valueSocket {
+  min-width: 36px;
+  min-height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.granola-editor .valueSocket.filled {
+  min-width: auto;
+  min-height: auto;
+}
+
+.granola-editor .blockSelect {
+  border-radius: 5px;
+  gap: 8px;
+}
+
+.granola-editor .selectCaret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #111;
+}
+
+.granola-editor .blockArrow {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 14px solid #171923;
+  display: inline-block;
+  appearance: none;
+  padding: 0;
+  background: transparent;
+  border-right: 0;
+  cursor: pointer;
+}
+
+.granola-editor .blockArrow.open {
+  transform: rotate(180deg);
+}
+
+.granola-editor .booleanSocket {
+  width: 44px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.18);
+  clip-path: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%);
+  display: inline-block;
+}
+
+.granola-editor .shape-hat {
+  border-radius: 34px 34px 8px 8px;
+  min-width: 118px;
+  padding-top: 14px;
+}
+
+.granola-editor .shape-hat::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: -8px;
+  width: 78px;
+  height: 20px;
+  background: var(--block-color);
+  border-radius: 999px 999px 0 0;
+}
+
+.granola-editor .shape-reporter {
+  min-width: auto;
+  border-radius: 999px;
+  padding: 5px 8px;
+  min-height: 32px;
+}
+
+.granola-editor .shape-boolean {
+  min-width: 190px;
+  border-radius: 0;
+  clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%);
+  padding: 6px 22px;
+}
+
+.granola-editor .shape-pill {
+  min-width: auto;
+  border-radius: 999px;
+  background: var(--block-color);
+  padding: 7px 14px;
+  min-height: 34px;
+}
+
+.granola-editor .shape-reporter .blockContent,
+.granola-editor .shape-pill .blockContent {
+  gap: 5px;
+}
+
+.granola-editor .shape-reporter .blockInput {
+  width: 34px;
+  min-width: 34px;
+  min-height: 24px;
+  padding: 2px 8px;
+}
+
+.granola-editor .shape-reporter .blockSelect {
+  min-width: 42px;
+  min-height: 26px;
+  padding: 3px 8px;
+}
+
+.granola-editor .shape-c {
+  --c-spine: 34px;
+  --c-edge: rgba(0, 0, 0, 0.18);
+  min-width: 190px;
+  min-height: 112px;
+  align-items: flex-start;
+  padding: 0 0 0 0;
+  border: 0;
+  border-radius: 0;
+  flex-direction: column;
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  width: max-content;
+  max-width: none;
+}
+
+.granola-editor .shape-c .blockContent {
+  min-height: 48px;
+  min-width: 184px;
+  padding: 8px 16px;
+  border: 2px solid var(--c-edge);
+  border-bottom: 0;
+  border-radius: 8px 8px 7px 0;
+  background: var(--block-color);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
+  z-index: 2;
+}
+
+.granola-editor .shape-c .cSlot {
+  width: calc(100% - var(--c-spine));
+  min-width: 146px;
+  height: 34px;
+  margin-top: 0;
+  margin-left: var(--c-spine);
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  z-index: 2;
+}
+
+.granola-editor .selectedBlock {
+  outline: 5px solid #fff000;
+  outline-offset: 1px;
+}
+
+.granola-editor .nestedBlock {
+  margin: 0;
+}
+
+.granola-editor .emptySlotText {
+  display: none;
+}
+
+.granola-editor .booleanSocket {
+  min-width: 54px;
+  width: auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.granola-editor .booleanSocket.filled {
+  height: auto;
+  background: transparent;
+  clip-path: none;
+}
+
+.granola-editor .socketBlock {
+  transform: scale(0.86);
+  transform-origin: center;
+  margin: -4px -14px;
+}
+
+.granola-editor .valueSocketBlock {
+  transform: scale(0.9);
+  transform-origin: center;
+  margin: -3px -8px;
+}
+
+.granola-editor .blockInput {
+  width: 68px;
+  font: inherit;
+  font-weight: 900;
+  text-align: center;
+}
+
+.granola-editor .shape-stack .blockInput {
+  width: 108px;
+}
+
+.granola-editor .blockSelect {
+  font: inherit;
+  font-weight: 900;
+}
+
+.granola-editor .definitionArgument {
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid rgba(0, 0, 0, 0.16);
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.granola-editor .definitionArgument.boolean {
+  min-width: 54px;
+  border-radius: 0;
+  clip-path: polygon(18% 0, 82% 0, 100% 50%, 82% 100%, 18% 100%, 0 50%);
+}
+
+.granola-editor .shape-c .cSlot {
+  min-height: 42px;
+  height: auto;
+  padding: 7px 10px 7px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.granola-editor .elseLabel {
+  margin-left: 0;
+  min-width: 118px;
+  padding: 4px 16px 6px;
+  background: var(--block-color);
+  border-left: 2px solid var(--c-edge);
+  border-right: 2px solid var(--c-edge);
+  color: #111;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.granola-editor .elseIfBranch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.granola-editor .elseIfLabel {
+  min-height: 42px;
+  min-width: 210px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-top: 2px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0 7px 7px 0;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.granola-editor .elseIfLabel .booleanSocket {
+  min-width: 58px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.granola-editor .elseIfLabel .booleanSocket.filled {
+  height: auto;
+  background: transparent;
+}
+
+.granola-editor .ifElseControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 2px;
+}
+
+.granola-editor .branchControlButton {
+  width: 23px;
+  height: 23px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #111;
+  border: 2px solid rgba(0, 0, 0, 0.16);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.granola-editor .branchControlButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.granola-editor .ifElseBlock > .elseLabel:not(.elseIfLabel) {
+  min-height: 38px;
+  min-width: 118px;
+  display: inline-flex;
+  align-items: center;
+  border-top: 2px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0 7px 7px 0;
+}
+
+.granola-editor .shape-c .elseSlot {
+  margin-top: 0;
+}
+
+.granola-editor .shape-c .cSlot:empty {
+  padding-left: 0;
+}
+
+.granola-editor .shape-c::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 40px;
+  bottom: 22px;
+  width: var(--c-spine);
+  background: var(--block-color);
+  border-left: 2px solid var(--c-edge);
+  z-index: 1;
+}
+
+.granola-editor .shape-c::after {
+  content: "";
+  width: min(118px, 70%);
+  height: 28px;
+  margin-top: 0;
+  margin-left: 0;
+  background: var(--block-color);
+  border: 2px solid var(--c-edge);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
+  z-index: 2;
+}
+
+.granola-editor .stackItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.granola-editor .stackDropZone {
+  width: min(360px, 68vw);
+  height: 18px;
+  margin: -4px 0;
+  border-radius: 9px;
+}
+
+.granola-editor .stackDropZone:hover,
+.granola-editor .stackDropZone:focus {
+  background: rgba(143, 208, 255, 0.14);
+  outline: 2px solid rgba(143, 208, 255, 0.55);
+}
+
+.granola-editor .nestedStackItem .stackDropZone {
+  width: 260px;
+}
+
+.granola-editor .paletteBlock.shape-c {
+  --c-spine: 22px;
+  min-width: 150px;
+  min-height: 88px;
+}
+
+.granola-editor .paletteBlock.shape-c .blockContent {
+  min-height: 36px;
+  min-width: 132px;
+  padding: 5px 12px;
+}
+
+.granola-editor .paletteBlock.shape-c .cSlot {
+  min-width: 100px;
+  min-height: 26px;
+  padding: 4px 0;
+}
+
+.granola-editor .paletteBlock.shape-c::before {
+  top: 32px;
+  bottom: 19px;
+}
+
+.granola-editor .paletteBlock.shape-c::after {
+  width: 92px;
+  height: 24px;
+}
+
+.granola-editor .topReturnButton,
+.granola-editor .topDownloadButton {
+  background: white;
+  color: black;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .granola-editor .vexEditorBody {
+    grid-template-columns: 76px minmax(220px, 300px) minmax(320px, 1fr);
+  }
+
+  .granola-editor .vexRightPanel {
+    display: none;
+  }
+}

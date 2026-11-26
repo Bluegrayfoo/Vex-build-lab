@@ -1,0 +1,65 @@
+/* Seasonal chrome only: model materials, canvas, and semantic analysis colors stay intact. */
+html.halloween { --red:#c9561b; --cream:#191625; --ink:#f3e9df; --line:#4b3c55; background:#0c1021; }
+.halloween :is(.home,.account-page,.changelog-page,.classroom,.studio,.cl-directory) { background-color:#faf0dd; }
+.halloween :is(.work-header,.studio-header,.cl-header,.meeting-header,.chat-header,.whiteboard-header,.magic-header) {
+  background-color:#251b30; color:#fff5e7; border-bottom-color:#e78a37;
+  background-image:url('/decorations/bats.svg'); background-size:400px 80px;
+  animation:halloween-bats 12s ease-in-out infinite alternate;
+}
+.halloween :is(.work-header,.studio-header,.cl-header,.meeting-header,.chat-header,.whiteboard-header,.magic-header) .brand { color:#fff5e7; }
+.halloween .brand-mark { background:transparent url('/decorations/pumpkin.svg') center/contain no-repeat; color:transparent; clip-path:none; width:34px; height:34px; flex-shrink:0; animation:halloween-pumpkin 4s ease-in-out infinite; }
+.halloween :is(.studio-tab-sidebar,.parts-panel,.steps-panel) { background-color:#faf0dd; border-color:#dbcbb9; }
+.halloween .studio-tab-sidebar button.active,
+.halloween .studio-tab-sidebar a[aria-current] { background:#ab3b13; color:white; }
+.halloween .fusion-toolbar { background-color:#30253c; border-bottom-color:#e78a37; }
+.halloween :is(.cl-card,.cl-class-card,.account-card,.release-list>li) { border-color:#dbcbb9; }
+.halloween .nav { border-bottom-color:#d1b69a; }
+.halloween .hero-copy h1 em { color:#a63b11; }
+.halloween .hero-section { background-image:url('/decorations/bats.svg'); background-repeat:repeat-x; animation:halloween-bats 12s ease-in-out infinite alternate; }
+.halloween .cl-header-image { border-color:#e78a37; }
+.halloween .cl-header-title::after { content:'HALLOWEEN BUILD NIGHT'; display:block; color:#ffc68c; font:600 10px/1.6 var(--mono,monospace); letter-spacing:.12em; }
+@keyframes halloween-bats { from { background-position:0 0; } to { background-position:22px -5px; } }
+@keyframes halloween-pumpkin { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-3px) rotate(4deg); } }
+@media(prefers-reduced-motion:reduce) { .halloween .brand-mark,.halloween .hero-section,.halloween :is(.work-header,.studio-header,.cl-header,.meeting-header,.chat-header,.whiteboard-header,.magic-header) { animation:none; } }
+@media print { .halloween * { animation:none!important; } }
+
+/* Night edition: dark surfaces throughout, with neutral document content and true part colors. */
+.halloween body { color:#f3e9df; background:#0c1021 url('/decorations/night-forest.svg') center bottom/cover fixed no-repeat; }
+.halloween #root { padding-top:68px; min-height:100dvh; }
+.halloween :is(.home,.account-page,.changelog-page,.classroom,.studio,.cl-directory,.public-gallery,.gallery-view) { background:transparent; color:#f3e9df; }
+.halloween :is(.workspace,.meeting-room-page,.chat-page,.nb-editor) { height:calc(100dvh - 68px); min-height:0; }
+.halloween .account-page { min-height:calc(100dvh - 68px); }
+.halloween :is(.studio-inner,.cl-content,.cl-workspace,.workspace-settings,.store-studio,.nb-library,.gantt-page,.exomake-page) { color:#f3e9df; background-color:#171523e8; }
+.halloween :is(.account-card,.cl-card,.cl-class-card,.cl-assignment,.cl-notice,.project-card,.store-card,.exercise-card,.changelog-list article,.release-list>li,.release-current,.nb-inspector,.nb-filmstrip,.nb-toolbar,.nb-editor-header,.nb-library-heading,.nb-library-tools,.nb-notebook-grid>article,.gallery-card,.gallery-detail,.cl-replies,.cl-reply) { color:#f3e9df!important; background-color:#252033!important; border-color:#51405f!important; }
+.halloween :is(.studio-tab-sidebar,.parts-panel,.steps-panel,.chat-sidebar,.chat-main,.meeting-chat,.canvas-toolbar,.workspace-mode-toggle,.nb-stage,.nb-work-area) { background-color:#1b1728!important; color:#f3e9df!important; border-color:#51405f!important; }
+.halloween :is(.parts-grid>button,.build-step,.step-card,.add-step,.store-free-part,.cl-feature-card,.feature-section,.feature-inner,.stats,.footer) { background-color:#292039; color:#f3e9df; border-color:#665071; }
+.halloween :is(.parts-grid>button.selected,.studio-tab-sidebar button.active,.studio-tab-sidebar a.active) { background:#71351f!important; color:white!important; }
+.halloween :is(.parts-grid>button>span:last-child,.studio-tab-sidebar button,.studio-tab-sidebar a,.categories button,.canvas-status,.back,.nav a,.account-switch,.hero-copy>p,.cl-empty,.nb-muted,.nb-help,.workspace-settings p,.release-settings p,.store-hero p,.store-card small,.project-card p,.cl-header-title span) { color:#cec0d8; }
+.halloween :is(.brand,.account-card h1,.store-hero h2,.workspace-settings h1,.workspace-settings h2,.cl-heading h1,.cl-class-card h2,.changelog-inner h1,.gallery-heading h1,.nb-library h1) { color:#fff0df; }
+.halloween :is(.eyebrow,.cl-heading>span,.categories button.active,.hero-copy h1 em,.text-link,.classroom a) { color:#ffb574; }
+.halloween :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea,select,.dropdown-trigger,.dropdown-menu,.nb-dialog,.organization-dialog,.share-dialog) { background-color:#191524!important; color:#f5ebdf!important; border-color:#705c7e!important; }
+.halloween :is(input,textarea)::placeholder { color:#b4a4c2; opacity:1; }
+.halloween .dropdown-menu>button { color:#efdfef; }
+.halloween .dropdown-menu>button:hover { background:#49324f; color:white; }
+.halloween :is(button,a,input,textarea,select):focus-visible { outline:2px solid #ffc170; outline-offset:3px; }
+.halloween .store-free-part { border-left-color:#ffa755; background:#38283a; color:#ffe0b2; }
+.halloween :is(.cl-header,.work-header,.studio-header) { background-color:#171220; }
+.halloween .fusion-toolbar { background-color:#271d36; }
+.halloween :is(.panel-title,.cl-tabs,.nb-page-bar) { background:#211a2f; border-color:#51405f; color:#e9daee; }
+.halloween .parts-grid>button { border-color:#493950; }
+.halloween .parts-grid>button:hover { background:#3b2c48; }
+.halloween :is(.step-main,.rename-step,.delete-step,.select-step-parts,.work-note,.store-card strong,.gallery-card h2,.project-card h3) { color:#efdfef; }
+.halloween :is(.step-main,.select-step-parts) { background:transparent; }
+.halloween :is(.step-main small,.release-list small,.cl-class-card>span) { color:#c5b5d0; }
+.halloween-decorations { display:none; }
+.halloween .halloween-decorations { display:block; position:fixed; inset:0; z-index:1050; pointer-events:none; overflow:hidden; }
+.halloween-garland { position:absolute; top:0; width:100%; height:68px; filter:drop-shadow(0 3px 2px #0008); }
+.halloween-hanging-pumpkin { position:absolute; top:24px; width:30px; transform-origin:50% 0; animation:halloween-swing 5s ease-in-out infinite alternate; }
+.halloween-hanging-pumpkin>span { display:block; width:1px; height:12px; margin:auto; background:#b58b64; }
+.halloween-hanging-pumpkin img { display:block; width:30px; height:30px; filter:drop-shadow(0 0 5px #e0783438); }
+.halloween-web { position:absolute; top:68px; width:110px; height:110px; opacity:.5; }
+.web-left { left:0; }.web-right { right:0; transform:scaleX(-1); }
+@keyframes halloween-swing { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
+@media(max-width:700px) { .halloween-web { width:64px; height:64px; opacity:.3; } }
+@media(prefers-reduced-motion:reduce) { .halloween-hanging-pumpkin { animation:none; } }
+@media print { .halloween-decorations { display:none!important; }.halloween #root { padding-top:0; } }

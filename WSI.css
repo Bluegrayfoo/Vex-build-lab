@@ -1,0 +1,21 @@
+.wsi-settings{max-width:1000px;margin:auto;padding:28px;color:#24272b}
+.wsi-settings h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em}
+.wsi-settings p{line-height:1.6;max-width:80ch}
+.wsi-tag{display:inline-block;background:#d9eefa;color:#12517a;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.wsi-panel{background:#fff;border:1px solid #d8d8d3;border-radius:20px;padding:24px;margin:22px 0}
+.wsi-settings button,.wsi-panel a{display:inline-block;background:#bd3027;color:white;border:0;border-radius:999px;padding:12px 18px;font:inherit;text-decoration:none;cursor:pointer}
+.wsi-settings button:disabled{opacity:.5;cursor:wait}
+.wsi-file{display:grid;gap:12px;font-weight:700}.wsi-file input{max-width:100%}
+.wsi-preview{display:block;width:100%;max-height:55vh;object-fit:contain;background:#343b43;border-radius:16px}
+.wsi-adjustments{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
+.wsi-adjustments label{display:grid;gap:10px}.wsi-actions{display:flex;gap:12px;flex-wrap:wrap}
+.wsi-surroundings{position:fixed;inset:0;z-index:0;background-color:#343b43;background-size:100% 100%;background-position:center;pointer-events:none}
+.wsi-on #root{isolation:isolate}.wsi-on #root> :not(.wsi-surroundings){position:relative;z-index:1}
+.wsi-on body,.wsi-on #root{background:transparent}
+.wsi-on :is(.classroom,.studio,.workspace,.studio-shell,.studio-inner,.cl-workspace,.cl-content,.cl-directory,.cl-personal,.gallery-body,.work-layout){background:transparent!important}
+.wsi-on :is(.cl-header,.studio-header,.work-header,.cl-tabs,.studio-tab-sidebar){background:rgba(32,37,44,.78)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.3)}
+.wsi-on :is(.cl-card,.project-grid>article,.gallery-card,.wsi-panel,.cl-heading,.cl-content>section,.studio-project-area){background:rgba(249,247,241,.86)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff80;border-radius:20px}
+.wsi-on :is(button,.cl-tabs a,.studio-tab-sidebar a){border-radius:999px}
+.wsi-on .wsi-settings{background:rgba(249,247,241,.86);border-radius:24px}
+#root>.wsi-stop{position:fixed;z-index:10000;right:16px;bottom:16px;border:1px solid #ffffff70;border-radius:999px;background:#252b33ed;color:white;padding:12px 18px;box-shadow:0 4px 20px #0004;cursor:pointer}
+@media(prefers-reduced-transparency:reduce){.wsi-on :is(.cl-card,.wsi-panel,.gallery-card){background:#f9f7f1!important;backdrop-filter:none}}

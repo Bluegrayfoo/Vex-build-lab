@@ -1,0 +1,76 @@
+.classroom{min-height:100vh;background:#f5f3ec;color:#202327;font:15px/1.5 var(--sans,Manrope),sans-serif}.classroom *{box-sizing:border-box}.classroom a{color:#c63223}.cl-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4vw;background:#fff;border-bottom:1px solid #d7d5cf}.cl-header strong{letter-spacing:.08em}.cl-header strong span{color:#ef402d}.cl-directory{max-width:1180px;margin:auto;padding:48px 24px}.cl-heading>span{font-size:12px;letter-spacing:.14em;color:#c63223}.cl-heading h1,.cl-banner h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;margin:8px 0}.cl-directory-actions,.cl-class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:28px}.cl-card{display:block;background:white;border:1px solid #d7d5cf;border-radius:0;padding:22px;margin:0 0 18px;text-align:left;overflow-wrap:anywhere}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) h2{font-size:23px;margin:0 0 18px}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) h3{font-size:17px}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) p{margin:10px 0 18px}.cl-class-card{display:block;padding:30px;color:inherit!important;text-decoration:none;background:#fff;border:1px solid #d7d5cf;border-radius:0}.cl-class-card>span{font-size:11px;letter-spacing:.1em}.cl-class-card h2{margin:18px 0}.cl-banner{padding:30px 4vw;background:#f5f3ec;color:#fff}.cl-banner a{color:#45484c}.cl-tabs{display:flex;gap:8px;overflow-x:auto;background:#fff;padding:12px 4vw;border-bottom:1px solid #d7d5cf}.cl-tabs a{padding:10px 16px;white-space:nowrap;text-decoration:none;border-radius:0;color:#45484c}.cl-tabs a[aria-current]{background:#ef402d;color:#fff;font-weight:700}.cl-content{max-width:1140px;margin:auto;padding:30px 24px}.cl-content.cl-wide{max-width:none;padding:20px}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;margin-bottom:16px;letter-spacing:normal;text-transform:none}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) input:not([type=checkbox]),.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) textarea,.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) select{width:100%;min-width:0;padding:11px;border:1px solid #c9c8c4;border-radius:0;font:inherit;font-size:14px;line-height:1.4;color:#202327;background:white}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) textarea{resize:vertical}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) button{background:#c63223;border:1px solid #c63223;border-radius:0;color:white;font:inherit;font-weight:600;font-size:13px;line-height:1.4;padding:10px 16px;cursor:pointer}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) button:disabled{opacity:.5;cursor:default}.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) button.cl-quiet{background:transparent;color:#45484c;border-color:#d7d5cf}.cl-check{flex-direction:row!important;align-items:center}.cl-row,.cl-links{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.cl-links a{text-transform:capitalize}.cl-pre{white-space:pre-wrap}.cl-error{padding:14px;border:1px solid #e0b4b4;background:#fff0f0;color:#8c2929;border-radius:0}.cl-empty{padding:36px;color:#686b70;text-align:center}.cl-invite{display:block;font:700 26px monospace;letter-spacing:.12em;margin:20px 0}.cl-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:end}.cl-kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cl-assignment{width:100%;background:white!important;color:#202327!important;border-color:#d7d5cf!important;display:flex!important;justify-content:space-between;gap:20px}.cl-build-preview{position:relative;height:480px;background:#e8e6df;border-radius:0;overflow:hidden}.cl-notice{padding:12px 20px;background:#eeece5;border-radius:0}.cl-wide>.chat-page,.cl-wide>.whiteboard-page,.cl-wide>.meeting-start-page,.cl-wide>.meeting-room-page{min-height:75vh;height:auto}.cl-wide .chat-layout{height:72vh;min-height:450px}.cl-wide>.nb-library,.cl-wide>.nb-editor{width:100%;min-height:75vh}.classroom a:focus-visible,.classroom :is(.cl-directory,.cl-content:not(.cl-wide)) button:focus-visible{outline:3px solid #ef402d;outline-offset:3px}@media(max-width:720px){.cl-header{flex-wrap:wrap}.cl-header strong{order:-1;width:100%}.cl-kanban{grid-template-columns:1fr}.cl-content{padding:20px 12px}.cl-content.cl-wide{padding:8px}.cl-tabs{padding:8px}.cl-assignment{flex-direction:column}.cl-header>span{font-size:12px}}
+
+/* Classroom uses the same paper, charcoal, red, and typography as the studio. */
+.cl-header{min-height:78px;padding:16px 28px;justify-content:flex-start;gap:24px;background:#24272b;color:#f7f5ef;border-bottom:3px solid #ef402d}
+.cl-header>a{color:#f7f5ef;font:700 11px var(--mono);text-decoration:none;text-transform:uppercase}
+.cl-header>strong{font:700 12px var(--mono);letter-spacing:.12em}
+.cl-header>span:last-child{margin-left:auto;font:12px var(--mono)}
+.cl-header .brand{color:#fff;white-space:nowrap}
+.cl-banner{padding:20px 28px;color:#202327;border-bottom:1px solid #d7d5cf;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cl-banner h1{font-size:26px;margin:0;letter-spacing:-.04em}
+.cl-banner p{margin:0 0 0 auto;font:12px var(--mono);color:#686b70}
+.cl-banner a{font:11px var(--mono);text-transform:uppercase}
+.cl-tabs{padding:10px 28px;background:#eeece5;gap:4px}
+.cl-tabs a{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:12px 14px}
+.cl-heading>span,.cl-class-card>span{font-family:var(--mono)}
+.cl-content.cl-wide{padding:0}
+.cl-wide>.whiteboard-page,.cl-wide>.chat-page,.cl-wide>.meeting-start-page{background:#f5f3ec;min-height:0}
+.cl-wide>.chat-page{height:calc(100dvh - 225px);min-height:480px}
+.cl-wide .chat-layout{height:auto;min-height:0;flex:1}
+.cl-tool-status{padding:8px 24px;color:#686b70;font:11px var(--mono);border-bottom:1px solid #d7d5cf}
+.cl-tool-status:empty{display:none}
+.cl-call-actions{display:flex;justify-content:flex-end;gap:12px;padding:12px 24px;background:#24272b;color:#fff}
+.cl-call-actions button{padding:10px 16px}
+.cl-wide>.meeting-page{height:auto;min-height:65vh}
+.cl-wide>.nb-library{background:transparent;padding:24px}
+.cl-wide>.nb-editor{border:0}
+.cl-notice{margin:0;padding:12px 24px;border-bottom:1px solid #d7d5cf;font-size:12px}
+@media(max-width:720px){.cl-header{padding:14px;gap:14px}.cl-header>strong{order:0;width:auto}.cl-banner{padding:16px;gap:12px}.cl-banner p{margin:0;width:100%}.cl-tabs{padding:8px}.cl-content.cl-wide{padding:0}.cl-header .brand{font-size:14px}}
+/* One persistent class header and a compact navigation rail. */
+.classroom.cl-open{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.cl-open>.cl-header{flex:0 0 auto;min-height:108px;padding:12px 24px;flex-wrap:nowrap}
+.cl-header-image{width:108px;height:72px;object-fit:cover;flex:none;border:1px solid #555b62}
+.cl-header-title{min-width:0;flex:1}
+.cl-header-title>a{color:#d9d7d0;font:10px var(--mono);text-transform:uppercase;text-decoration:none}
+.cl-header-title h1{margin:3px 0;font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+.cl-header-title p{margin:4px 0 0;font:11px var(--mono);color:#d9d7d0}
+.cl-workspace{display:grid;grid-template-columns:84px minmax(0,1fr);flex:1;min-height:0}
+.cl-workspace>.cl-tabs{display:flex;flex-direction:column;gap:6px;padding:12px 6px;background:#eeece5;border:0;border-right:1px solid #d7d5cf;overflow:auto;min-height:0}
+.cl-workspace>.cl-tabs a{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;padding:9px 3px;font:700 9px var(--mono);letter-spacing:0;text-transform:none}
+.cl-tabs svg{width:23px;height:23px;flex:none}
+.cl-workspace>.cl-content{width:100%;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 auto}
+.cl-workspace>.cl-content.cl-wide{max-width:none}
+.cl-workspace .cl-wide>.chat-page{height:100%;min-height:0}
+.cl-workspace .cl-wide>.whiteboard-page{height:100%;min-height:0}
+.cl-workspace .cl-wide>.nb-editor{height:100%;min-height:560px}
+@media(max-width:720px){.cl-open>.cl-header{padding:10px 12px;gap:10px;min-height:88px}.cl-header-image{width:64px;height:52px}.cl-header-title h1{font-size:18px}.cl-open>.cl-header>span:last-child{display:none}.cl-open>.cl-header>a{font-size:9px;max-width:48px}.cl-workspace{grid-template-columns:64px minmax(0,1fr)}.cl-workspace>.cl-tabs{padding:8px 3px}.cl-workspace>.cl-tabs a{font-size:8px;min-height:58px}.cl-header-title p{font-size:9px}}
+
+.cl-replies{margin-top:20px;padding-top:16px;border-top:1px solid #d7d5cf}.cl-reply{padding:12px 0;border-bottom:1px solid #e5e2db}.cl-replies form{margin-top:18px}.cl-reply p{margin:8px 0;overflow-wrap:anywhere}
+.cl-workspace>.cl-directory{overflow:auto;width:100%;min-width:0;padding:32px 24px}
+.cl-logout{background:transparent;color:#fff;border:1px solid #65676a;padding:8px 12px;font:11px var(--mono)}
+.cl-content.cl-personal{max-width:none;padding:0}
+.studio.studio-embedded{min-height:0;height:auto;background:var(--cream)}
+.studio-embedded>.studio-header,.studio-embedded>.studio-shell>.studio-tab-sidebar{display:none}
+.studio-embedded>.studio-shell{display:block;min-height:0;border:0;height:auto;overflow:visible}
+.studio-embedded>.studio-shell>.studio-inner{max-width:none;padding:24px;height:auto;overflow:visible}
+.cl-class-grid .cl-class-card{display:flex;flex-direction:column;min-height:210px;background:#fff;border:1px solid #d8d5cc;border-top:4px solid #ef402d;border-radius:0;padding:26px;text-align:left;transition:background .15s}
+.cl-class-grid .cl-class-card:hover{background:#eeece5}
+.cl-class-grid .cl-class-card h2{font-size:26px;letter-spacing:-1px}
+.cl-class-grid .cl-class-card>span{color:#c63223}
+.cl-features{margin:26px 0}
+.cl-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.cl-feature-card{border:1px solid #d8d5cc;padding:26px;background:#fff;background-position:center;background-size:cover;overflow-wrap:anywhere}
+.cl-feature-card h3{font-size:25px;margin:0 0 14px}
+.cl-feature-card.has-image,.cl-feature-card.has-image a{color:white}
+.cl-feature-card .cl-links{margin-top:18px;justify-content:flex-start}
+.cl-card-image-preview{display:block;max-width:100%;height:120px;object-fit:cover;margin:12px 0}
+.cl-attachment{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;border:1px solid #d8d5cc;margin:12px 0;background:#f5f3ec}
+.cl-attachment>img,.cl-attachment>video{max-width:100%;max-height:440px;object-fit:contain;display:block}
+.cl-attachment>.cl-build-preview{width:100%}
+.cl-legacy-chat{margin-top:24px}.cl-legacy-chat>.chat-page{height:70vh;min-height:450px}.cl-legacy-chat .chat-layout{min-height:0}
+.cl-personal>.build-code-page{height:100%;min-height:540px}.cl-personal>.build-code-page>.build-code-header{display:none}
+.studio-embedded.studio-fullscreen-tab{height:100%}.studio-embedded.studio-fullscreen-tab>.studio-shell{height:100%}.studio-embedded.studio-fullscreen-tab>.studio-shell>.studio-inner{height:100%;min-height:0;overflow:auto}
+
+.cl-beta{font:700 9px var(--mono);padding:3px 5px;background:#ef402d;color:#fff;margin-left:6px}.cl-personal>.exomake-page>header{display:none}
+.cl-wide>.build-code-page{height:100%;min-height:540px}.cl-wide>.build-code-page>.build-code-header,.cl-wide>.exomake-page>header{display:none}.cl-wide>.planning-studio{margin:0;min-height:650px}.cl-saved-tasks{padding:20px}.cl-wide>.exomake-page{min-height:0}.cl-content>.studio-embedded+.exomake-page{min-height:0}
+.cl-notebook-scope{display:flex;gap:10px;padding:12px 24px}.cl-notebook-scope button{background:#fff;color:#202327;border:1px solid #d8d5cc;padding:9px 14px;font:12px var(--mono)}.cl-notebook-scope button[aria-pressed=true]{background:#ef402d;color:#fff;border-color:#ef402d}

@@ -1,0 +1,571 @@
+{
+  "format": "FGF",
+  "version": 1,
+  "generator": "VEX Build Lab",
+  "project": "Untitled Robot",
+  "units": "millimeters",
+  "grid": 10,
+  "parts": [
+    {
+      "id": "278f60a5-9446-4cca-8320-fec19737363d",
+      "part": "/models/catalog/beams-and-plates-2x-beams-folder-2to6-1.stl",
+      "category": "Structure",
+      "label": "2×6 Beam",
+      "color": "#ee4b2b",
+      "position": [
+        73.95129265046828,
+        69.51533292718554,
+        118.22163887549564
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "e972bb4b-da30-4ce0-8e98-59971141bba1",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        67.60892879308416,
+        73.45297527806659,
+        137.274638939517
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "7fceb86e-d169-42c1-9cc4-d2fc5cdf87de",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        80.30892777291115,
+        73.45297586789496,
+        137.26954851786493
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "41b9a25a-6b66-4ba9-8373-d9bb93eaa0d4",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        67.59365752802543,
+        73.45738993358043,
+        99.1746422557995
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "eabe7537-2bc6-44e8-b430-b591ddbf34fc",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        80.29365650785245,
+        73.45739052340862,
+        99.16955183414736
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "5270c450-ae40-4fe5-a8c1-efeabba9b6d1",
+      "part": "/models/catalog/supplied-smart-motor.stl",
+      "category": "Electronics",
+      "label": "Smart Motor",
+      "color": "#397b9b",
+      "position": [
+        74,
+        98.69390641510643,
+        115
+      ],
+      "rotation": [
+        90.01,
+        0,
+        89.98
+      ]
+    },
+    {
+      "id": "903f8d9b-baea-414f-8fd4-12e0383acfca",
+      "part": "/models/catalog/rotation-shaftset-7.stl",
+      "category": "Motion",
+      "label": "2x Pitch Motor Shaft",
+      "color": "#5574dd",
+      "position": [
+        73.95638307215451,
+        63.06386141864628,
+        130.92089040706682
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "249d7dd8-61a1-4026-ba5a-915ce17500fe",
+      "part": "/models/catalog/rotation-shaftset-7.stl",
+      "category": "Motion",
+      "label": "2x Pitch Motor Shaft",
+      "color": "#5574dd",
+      "position": [
+        73.94620222878218,
+        63.06680452232201,
+        105.52089261792175
+      ],
+      "rotation": [
+        0.01,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "66e2dfa2-c67d-4016-91e6-87377dbca03d",
+      "part": "/models/catalog/pins-and-standoffs-standoffset-4.stl",
+      "category": "Connectors",
+      "label": "1x Pitch Standoff",
+      "color": "#2f3339",
+      "position": [
+        80.28856608616628,
+        59.2190121708378,
+        86.46790296484087
+      ],
+      "rotation": [
+        90.01,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "02ddcd82-92f7-4ea9-be4d-74591f668203",
+      "part": "/models/catalog/pins-and-standoffs-standoffset-4.stl",
+      "category": "Connectors",
+      "label": "1x Pitch Standoff",
+      "color": "#2f3339",
+      "position": [
+        80.31401819459738,
+        59.21165441164861,
+        149.96789743770344
+      ],
+      "rotation": [
+        90.01,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "82bb3796-863b-434a-b7ea-4f388a2e41bf",
+      "part": "/models/catalog/rotation-shaft-accessoryset-1.stl",
+      "category": "Motion",
+      "label": "0.25x Pitch Shaft Spacer",
+      "color": "#5574dd",
+      "position": [
+        73.95638307215451,
+        64.46386140924814,
+        130.9210526253927
+      ],
+      "rotation": [
+        -179.99,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "06060940-d836-49f6-87ea-a23c28860078",
+      "part": "/models/catalog/rotation-shaft-accessoryset-1.stl",
+      "category": "Motion",
+      "label": "0.25x Pitch Shaft Spacer",
+      "color": "#5574dd",
+      "position": [
+        73.95638307215451,
+        60.463861436099904,
+        130.92058914446153
+      ],
+      "rotation": [
+        -179.99,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "67eab3cc-886f-483a-a916-511a50a8e06f",
+      "part": "/models/catalog/rotation-shaft-accessoryset-1.stl",
+      "category": "Motion",
+      "label": "0.25x Pitch Shaft Spacer",
+      "color": "#5574dd",
+      "position": [
+        73.94620222878218,
+        64.46680451292382,
+        105.5210548362477
+      ],
+      "rotation": [
+        -179.99,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "3b8f4657-54b7-4c64-8e3c-16fcf63c8f40",
+      "part": "/models/catalog/rotation-shaft-accessoryset-1.stl",
+      "category": "Motion",
+      "label": "0.25x Pitch Shaft Spacer",
+      "color": "#5574dd",
+      "position": [
+        73.94620222878218,
+        60.46680453977558,
+        105.52059135531655
+      ],
+      "rotation": [
+        -179.99,
+        89.98,
+        0
+      ]
+    },
+    {
+      "id": "89fca1c5-bac4-424a-a25d-4b1fc848e5e8",
+      "part": "/models/catalog/beams-and-plates-specialty-beamset-4.stl",
+      "category": "Structure",
+      "label": "60° Angle Beam",
+      "color": "#ee4b2b",
+      "position": [
+        40.9958252643292,
+        63.92707385355845,
+        143.75913925842212
+      ],
+      "rotation": [
+        -179.99,
+        -0.81,
+        0
+      ]
+    },
+    {
+      "id": "0e27d255-0137-48e0-bc62-0f82bd33629c",
+      "part": "/models/catalog/special-partset-v2-2.stl",
+      "category": "Specialty",
+      "label": "1×4 Crank Arm with 23 Tooth Gear",
+      "color": "#e19024",
+      "position": [
+        60.76160253037605,
+        57.57796856974977,
+        138.626165944303
+      ],
+      "rotation": [
+        -179.99,
+        -30.02,
+        0
+      ]
+    },
+    {
+      "id": "833ce6f9-914e-4a5e-97e1-db42467d1407",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        41.11507761305495,
+        60.751496332711525,
+        150.03771065714932
+      ],
+      "rotation": [
+        -179.99,
+        -30.02,
+        180
+      ]
+    },
+    {
+      "id": "082946e7-3943-4d14-a153-230f030dbfc6",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        51.96616999577118,
+        60.752226932836905,
+        143.7323800894489
+      ],
+      "rotation": [
+        -179.99,
+        -30.02,
+        180
+      ]
+    },
+    {
+      "id": "d7bb1f6a-7432-4117-a37d-1e9faf30b7c9",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        29.80709763296465,
+        60.75220428834871,
+        143.92780981763656
+      ],
+      "rotation": [
+        -179.99,
+        -30.02,
+        0
+      ]
+    },
+    {
+      "id": "acbdc786-9cec-4e92-b527-d9c707e3ef10",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        18.798945225074576,
+        60.75291389661772,
+        137.80364619628222
+      ],
+      "rotation": [
+        -179.99,
+        -30.02,
+        0
+      ]
+    },
+    {
+      "id": "31bce244-9832-4335-bb7b-6560e18269e1",
+      "part": "/models/catalog/beams-and-plates-1x-beams-folder-1x1to6-3.stl",
+      "category": "Structure",
+      "label": "1×4 Beam",
+      "color": "#ee4b2b",
+      "position": [
+        13.159876468180954,
+        56.81342742909948,
+        134.66600748945456
+      ],
+      "rotation": [
+        -179.99,
+        29.09,
+        0
+      ]
+    },
+    {
+      "id": "5fcadd79-48bb-4618-9553-d7eec6559ae7",
+      "part": "/models/catalog/connecters-v2-arranged-14.stl",
+      "category": "Connectors",
+      "label": "2x Wide 2x1 Connector",
+      "color": "#2f3339",
+      "position": [
+        2.061729024991772,
+        49.669642886595284,
+        128.49094911001313
+      ],
+      "rotation": [
+        -89.99,
+        0,
+        150.91
+      ]
+    },
+    {
+      "id": "d2aa54f9-c3c0-4e67-a88e-b1784f2c060f",
+      "part": "/models/catalog/special-partset-v2-2.stl",
+      "category": "Specialty",
+      "label": "1×4 Crank Arm with 23 Tooth Gear",
+      "color": "#e19024",
+      "position": [
+        60.675297153779,
+        57.58268216718882,
+        97.94619754259469
+      ],
+      "rotation": [
+        -179.99,
+        29.98,
+        0
+      ]
+    },
+    {
+      "id": "9912374c-18a6-4b7e-a10d-3d8eaa702dff",
+      "part": "/models/catalog/beams-and-plates-specialty-beamset-4.stl",
+      "category": "Structure",
+      "label": "60° Angle Beam",
+      "color": "#ee4b2b",
+      "position": [
+        40.66637986780185,
+        63.93298229083867,
+        92.76729174273584
+      ],
+      "rotation": [
+        0.01,
+        -0.64,
+        180
+      ]
+    },
+    {
+      "id": "fd044fc5-9dd5-4d51-84da-79169cc20424",
+      "part": "/models/catalog/beams-and-plates-1x-beams-folder-1x1to6-3.stl",
+      "category": "Structure",
+      "label": "1×4 Beam",
+      "color": "#ee4b2b",
+      "position": [
+        12.85236286626295,
+        56.817217037402244,
+        101.96038338719552
+      ],
+      "rotation": [
+        0.01,
+        29.29,
+        180
+      ]
+    },
+    {
+      "id": "8704429d-4106-4ee0-8d04-8e62e14ef43f",
+      "part": "/models/catalog/connecters-v2-arranged-14.stl",
+      "category": "Connectors",
+      "label": "2x Wide 2x1 Connector",
+      "color": "#2f3339",
+      "position": [
+        1.7758819507749113,
+        49.67199718172762,
+        108.17257172890743
+      ],
+      "rotation": [
+        -89.99,
+        0,
+        29.29
+      ]
+    },
+    {
+      "id": "451301c6-ae1e-4a09-9d7e-828272a1a688",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        51.85578827522575,
+        60.75811892951962,
+        92.8824205893652
+      ],
+      "rotation": [
+        -179.99,
+        29.98,
+        180
+      ]
+    },
+    {
+      "id": "35631f5f-33f3-4fc5-b8ad-352155199fbb",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        40.969665596323836,
+        60.75884249930523,
+        86.63776427405502
+      ],
+      "rotation": [
+        -179.99,
+        29.98,
+        180
+      ]
+    },
+    {
+      "id": "3237acd1-0ab1-4c24-b2a1-d181ae79353f",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        29.467084239494966,
+        60.7581468664072,
+        92.6413156336472
+      ],
+      "rotation": [
+        -179.99,
+        29.98,
+        0
+      ]
+    },
+    {
+      "id": "d2f893ba-6cab-4dfa-95ed-ce5f00d5e0a6",
+      "part": "/models/catalog/pins-and-standoffs-pinset-3.stl",
+      "category": "Connectors",
+      "label": "1x1 Connector Pin",
+      "color": "#2f3339",
+      "position": [
+        18.50745093120748,
+        60.75743455715299,
+        98.78878968731266
+      ],
+      "rotation": [
+        -179.99,
+        29.98,
+        0
+      ]
+    },
+    {
+      "id": "a61775ca-c2c7-488d-afbc-3bb047327c10",
+      "part": "/models/catalog/beams-and-plates-2x-beams-folder-2to6-1.stl",
+      "category": "Structure",
+      "label": "2×6 Beam",
+      "color": "#ee4b2b",
+      "position": [
+        73.95129265046835,
+        48.915333065472446,
+        118.21925194870067
+      ],
+      "rotation": [
+        -179.99,
+        -89.98,
+        0
+      ]
+    },
+    {
+      "id": "f93ab096-1e5f-47b6-826f-52302df00041",
+      "part": "/models/catalog/connecters-v2-arranged-8.stl",
+      "category": "Connectors",
+      "label": "2x2 L Box Connector",
+      "color": "#2f3339",
+      "position": [
+        77.21315675530478,
+        35.54804063482409,
+        99.16639399680513
+      ],
+      "rotation": [
+        90.01,
+        0,
+        -0.02
+      ]
+    },
+    {
+      "id": "05d2267c-8588-4f5b-b3af-85fe453474af",
+      "part": "/models/catalog/connecters-v2-arranged-8.stl",
+      "category": "Connectors",
+      "label": "2x2 L Box Connector",
+      "color": "#2f3339",
+      "position": [
+        77.22842802036355,
+        35.543625979310576,
+        137.26639068052265
+      ],
+      "rotation": [
+        -89.99,
+        -89.98,
+        0
+      ]
+    }
+  ]
+}

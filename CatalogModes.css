@@ -1,0 +1,5 @@
+.catalog-mode-switch { display:flex; gap:4px; padding:10px 12px 6px; overflow-x:auto; }
+.catalog-mode-switch button { flex:1 0 auto; min-width:0; border:1px solid #c9c7c0; background:#f8f7f2; color:#24272b; padding:9px 5px; cursor:pointer; font:700 10px var(--mono,monospace); }
+.catalog-mode-switch button[aria-pressed=true] { background:#ef402d; border-color:#ef402d; color:white; }
+.catalog-mode-switch button:focus-visible { outline:2px solid #24272b; outline-offset:2px; }
+.catalog-source { display:block; padding:0 12px 8px; font:10px var(--mono,monospace); color:#65676a; }

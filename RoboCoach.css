@@ -1,0 +1,8 @@
+.robocoach{position:absolute;right:18px;top:86px;width:min(360px,calc(100vw - 36px));max-height:min(520px,calc(100vh - 110px));display:flex;flex-direction:column;z-index:65;background:#faf9f4;color:#24272a;border:1px solid #77756e;box-shadow:0 8px 30px #0003;font-size:14px;text-align:left}
+.robocoach header,.robocoach footer{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;background:#24272a;color:white}
+.robocoach button{cursor:pointer;padding:7px 10px;border:1px solid #b6b3a9;background:#faf9f4;color:#24272a;font:inherit}.robocoach button:disabled{opacity:.5;cursor:default}
+.robocoach footer button:last-child{background:#f4432e;color:white;border-color:#f4432e}
+.robocoach-messages{overflow:auto;min-height:72px;max-height:230px;padding:0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.robocoach-messages p{line-height:1.4}
+.robocoach-editor{margin:8px 12px;min-height:66px;max-height:110px;overflow:auto;white-space:pre-wrap;border:1px solid #aaa;padding:8px;outline-offset:2px;background:white;color:#24272a}
+.robocoach-part{display:inline-block;background:#fee0d7;border:1px solid #c14530;border-radius:4px;padding:1px 4px;margin:1px;color:#662015;font-size:12px}
+.robocoach-picker{max-height:190px;overflow:auto;padding:8px;background:#eeece5}.robocoach-picker input{width:100%;box-sizing:border-box;padding:8px}.robocoach-picker button{display:block;width:100%;text-align:left;margin-top:4px}.robocoach-picker small{display:block;color:#666}
