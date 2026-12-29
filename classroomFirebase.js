@@ -1,4 +1,4 @@
-import {addDoc,arrayUnion,arrayRemove,collection,deleteDoc,doc,onSnapshot,query,serverTimestamp,setDoc,updateDoc,where} from 'firebase/firestore'
+import {addDoc,arrayUnion,arrayRemove,collection,deleteDoc,doc,onSnapshot,query,serverTimestamp,setDoc,updateDoc,where} from './moderatedFirestore'
 import {db,createOrganization} from './firebase'
 export const createClassroom=(name,user,username)=>createOrganization(name,user,username,{kind:'classroom',teacherUids:[]})
 export const watchClassItems=(id,type,receive,onError)=>onSnapshot(collection(db,'organizations',id,type),s=>receive(s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))),onError)

@@ -1,3 +1,5 @@
+import {partColliders} from './partCollision.js'
+import {physicalMaterial,measuredPartMass,gearProfile,pulleyRadius} from './partPhysics.js'
 import {Box3,Euler,Matrix4,Quaternion,Vector3} from 'three'
 import {isMotor,isWheel,isRotating,motorTargets} from './simulatorDevices.js'
 import {WORKSPACE_TO_METERS,measureWheel} from './simulatorGeometry.js'
@@ -5,7 +7,7 @@ import catalog from './partsCatalog.js'
 const names=new Map(catalog.map(p=>[p.model,p.name]))
 const name=p=>names.get(p.model)||p.name
 const key=(a,b)=>[a,b].sort().join('|')
-const toothCount=p=>Number(name(p).match(/(\d+)\s*Tooth/i)?.[1]||0)
+const toothCount=p=>Number(name(p).match(/(\d+)\s*(?:Tooth|T\b)/i)?.[1]||0)
 const vector=v=>new Vector3(v.x,v.y,v.z)
 const quat=q=>new Quaternion(q.x,q.y,q.z,q.w)
 const IDENTITY={x:0,y:0,z:0,w:1}
@@ -35,7 +37,7 @@ export function buildMechanism(model,shape,attachments,config,getPoints) {
   const delta=hole.position.clone().sub(male.position),along=delta.dot(male.axis)
   if(delta.clone().cross(male.axis).length()>.0012||along<male.min-.001||along>male.max+.001)continue
   ignored.add(key(male.id,hole.id))
-  if(male.kind==='pin'||(hole.kind==='shaftHole'&&!isMotor(byId.get(hole.id))))union(male.id,hole.id)
+  if((male.kind==='pin'&&!/idler|free.spinning/i.test(name(byId.get(male.id))+' '+name(byId.get(hole.id))))||(hole.kind==='shaftHole'&&!isMotor(byId.get(hole.id))&&!/idler|free.spinning/i.test(name(byId.get(hole.id)))))union(male.id,hole.id)
   else bearings.push({a:hole.id,b:male.id,pivot:hole.position,axis:male.axis.clone(),motorId:isMotor(byId.get(hole.id))?hole.id:null})
  }
  // Separate tire/hub catalog pieces seat on the same axle and rotate together.
@@ -71,9 +73,49 @@ export function buildMechanism(model,shape,attachments,config,getPoints) {
  const gears=model.rotating.filter(p=>/gear/i.test(name(p))&&toothCount(p)),couplings=[]
  const centerOf=p=>{const part=shapes.get(p.id),point=p.origin.clone().sub(shape.center);return point.addScaledVector(p.axis,part.position.clone().sub(point).dot(p.axis))}
  for(let i=0;i<gears.length;i++)for(let j=i+1;j<gears.length;j++){
-  const a=gears[i],b=gears[j],rA=toothCount(a)*.0127/24,rB=toothCount(b)*.0127/24,d=centerOf(b).sub(centerOf(a)),alignment=a.axis.dot(b.axis)
-  if(find(a.id)===find(b.id)||Math.abs(alignment)<.98||Math.abs(d.dot(a.axis))>.004||Math.abs(d.clone().projectOnPlane(a.axis).length()-(rA+rB))>.0015)continue
-  couplings.push({a:find(a.id),b:find(b.id),axisA:a.axis,axisB:b.axis,rA,rB,sign:Math.sign(alignment),kind:'gear',anchorA:centerOf(a),anchorB:centerOf(b),length:rA+rB});ignored.add(key(a.id,b.id))
+  const a=gears[i],b=gears[j],profileA=gearProfile({...a,name:name(a)}),profileB=gearProfile({...b,name:name(b)})
+  const rA=profileA?.radius,rB=profileB?.radius,d=centerOf(b).sub(centerOf(a)),alignment=a.axis.dot(b.axis)
+  if(!rA||!rB||profileA.pitch!==profileB.pitch||find(a.id)===find(b.id))continue
+  if(profileA.kind==='bevel'&&profileB.kind==='bevel'){
+   const da=d.dot(a.axis),db=d.dot(b.axis),normal=new Vector3().crossVectors(a.axis,b.axis)
+   if(Math.abs(alignment)>.05||Math.abs(d.dot(normal))>.0015||Math.abs(Math.abs(da)-rB)>.002||Math.abs(Math.abs(db)-rA)>.002)continue
+   const tangentA=new Vector3().crossVectors(a.axis,b.axis.clone().multiplyScalar(Math.sign(db))),tangentB=new Vector3().crossVectors(b.axis,a.axis.clone().multiplyScalar(-Math.sign(da)))
+   couplings.push({a:find(a.id),b:find(b.id),axisA:a.axis,axisB:b.axis,rA,rB,sign:-Math.sign(tangentA.dot(tangentB)),kind:'bevel',anchorA:centerOf(a),anchorB:centerOf(b),length:d.length()});ignored.add(key(a.id,b.id));continue
+  }
+  const internal=profileA.kind==='internal'||profileB.kind==='internal'
+  const distance=internal?Math.abs(rA-rB):rA+rB
+  if(Math.abs(alignment)<.98||Math.abs(d.dot(a.axis))>.004||Math.abs(d.clone().projectOnPlane(a.axis).length()-distance)>.0015)continue
+  if(profileA.kind==='bevel'||profileB.kind==='bevel')continue
+  couplings.push({a:find(a.id),b:find(b.id),axisA:a.axis,axisB:b.axis,rA,rB,sign:(internal?-1:1)*Math.sign(alignment),kind:'gear',anchorA:centerOf(a),anchorB:centerOf(b),length:distance});ignored.add(key(a.id,b.id))
+ }
+ // A worm advances one tooth per turn. Its pitch radius is measured from
+ // the model's outside radius minus the tooth addendum (one module).
+ const worms=model.rotating.filter(p=>/worm.*gear|gear.*worm/i.test(name(p)))
+ for(const worm of worms)for(const gear of gears){
+  const profile=gearProfile({...gear,name:name(gear)}),shapePart=shapes.get(worm.id)
+  if(!profile?.radius||profile.kind!=='spur'||find(worm.id)===find(gear.id)||Math.abs(worm.axis.dot(gear.axis))>.05)continue
+  const localAxis=worm.axis.clone().applyQuaternion(new Quaternion().setFromEuler(new Euler(...shapePart.rotation)).invert()),vertices=shapePart.geometry.attributes.position
+  const socket=centerOf(worm).sub(shapePart.position).applyQuaternion(new Quaternion().setFromEuler(new Euler(...shapePart.rotation)).invert()).divideScalar(shapePart.scale)
+  let outer=0,halfLength=0
+  for(let i=0;i<vertices.count;i++){const point=new Vector3().fromBufferAttribute(vertices,i).sub(socket).multiplyScalar(shapePart.scale);outer=Math.max(outer,point.clone().cross(localAxis).length());halfLength=Math.max(halfLength,Math.abs(point.dot(localAxis)))}
+  const module=.0254/profile.pitch,pitchRadius=outer-module,delta=centerOf(gear).sub(centerOf(worm)),normal=new Vector3().crossVectors(worm.axis,gear.axis)
+  if(pitchRadius<=0||Math.abs(Math.abs(delta.dot(normal))-(pitchRadius+profile.radius))>.0015||Math.abs(delta.dot(worm.axis))>halfLength||Math.abs(delta.dot(gear.axis))>outer)continue
+  couplings.push({a:find(worm.id),b:find(gear.id),axisA:worm.axis,axisB:gear.axis,rA:module/2,rB:profile.radius,sign:Math.sign(delta.dot(normal))*(/left.hand/i.test(name(worm))?-1:1),kind:'worm',anchorA:centerOf(worm),anchorB:centerOf(gear),length:pitchRadius+profile.radius,halfLength,outer});ignored.add(key(worm.id,gear.id))
+ }
+ for(const rack of model.parts.filter(p=>/rack.*gear|gear.*rack/i.test(name(p)))){
+  const part=shapes.get(rack.id),rotation=new Quaternion().setFromEuler(new Euler(...part.rotation)),size=part.geometry.boundingBox.getSize(new Vector3()).multiplyScalar(part.scale)
+  const longAxis=[size.x,size.y,size.z].indexOf(Math.max(size.x,size.y,size.z)),direction=new Vector3().setComponent(longAxis,1).applyQuaternion(rotation),center=part.geometry.boundingBox.getCenter(new Vector3()).multiplyScalar(part.scale).applyQuaternion(rotation).add(part.position)
+  for(const gear of gears){
+   const profile=gearProfile({...gear,name:name(gear)})
+   if(profile?.kind!=='spur'||!profile.radius||find(gear.id)===find(rack.id)||Math.abs(gear.axis.dot(direction))>.05)continue
+   const gearCenter=centerOf(gear),normal=new Vector3().crossVectors(gear.axis,direction).normalize()
+   if(gearCenter.clone().sub(center).dot(normal)<0)normal.negate()
+   let top=-Infinity,width=0;const vertices=part.geometry.attributes.position
+   for(let i=0;i<vertices.count;i++){const p=new Vector3().fromBufferAttribute(vertices,i).multiplyScalar(part.scale).applyQuaternion(rotation).add(part.position).sub(center);top=Math.max(top,p.dot(normal));width=Math.max(width,Math.abs(p.dot(gear.axis)))}
+   const pitch=center.clone().addScaledVector(normal,top-.0254/profile.pitch),separation=gearCenter.clone().sub(pitch),halfLength=size.getComponent(longAxis)/2
+   if(Math.abs(separation.dot(normal)-profile.radius)>.0015||Math.abs(separation.dot(direction))>halfLength||Math.abs(separation.dot(gear.axis))>width+.002)continue
+   couplings.push({a:find(gear.id),b:find(rack.id),axisA:gear.axis,normal,direction,rA:profile.radius,kind:'rack',anchorA:gearCenter,anchorB:pitch,halfLength,width});ignored.add(key(gear.id,rack.id))
+  }
  }
  const bands=[]
  for(const attachment of attachments){
@@ -84,6 +126,15 @@ export function buildMechanism(model,shape,attachments,config,getPoints) {
   const anchorB=new Vector3(...bb).multiplyScalar(.001).applyEuler(new Euler(...b.rotation)).add(b.position)
   const distance=anchorA.distanceTo(anchorB)
   if(attachment.type==='rubber')bands.push({id:attachment.id,a:find(a.id),b:find(b.id),anchorA,anchorB,rest:Math.max(.001,Number(settings.restLength)||Number(attachment.restLength)||distance*.7),stiffness:Math.max(.1,Math.min(1000,Number(settings.stiffness)||40)),damping:.3})
+  if(attachment.type==='rubber'){
+   const pa=byId.get(a.id),pb=byId.get(b.id),rA=pulleyRadius({...pa,name:name(pa)}),rB=pulleyRadius({...pb,name:name(pb)})
+   if(rA&&rB&&pa.axis&&pb.axis&&Math.abs(pa.axis.dot(pb.axis))>.98&&find(a.id)!==find(b.id)){
+    const band=bands.at(-1)
+    // A belt pulls on pulley centres; a band tied to a beam retains its off-axis anchors.
+    band.anchorA=centerOf(pa);band.anchorB=centerOf(pb)
+    couplings.push({a:find(a.id),b:find(b.id),axisA:pa.axis,axisB:pb.axis,rA,rB,sign:-Math.sign(pa.axis.dot(pb.axis)),kind:'belt',anchorA:band.anchorA,anchorB:band.anchorB,length:band.anchorA.distanceTo(band.anchorB),rest:band.rest,stiffness:band.stiffness})
+   }
+  }
   if(attachment.type==='chain'){
    const pa=byId.get(a.id),pb=byId.get(b.id),ta=toothCount(pa),tb=toothCount(pb)
    if(ta&&tb&&Math.abs(pa.axis.dot(pb.axis))>.98&&find(a.id)!==find(b.id))couplings.push({a:find(a.id),b:find(b.id),axisA:pa.axis,axisB:pb.axis,rA:ta*.00635/(2*Math.PI),rB:tb*.00635/(2*Math.PI),sign:-Math.sign(pa.axis.dot(pb.axis)),kind:'chain',anchorA,anchorB,length:distance})
@@ -114,28 +165,33 @@ export function createMechanism(world,R,plan,initial) {
  const ownerBodies=world.bodies
  let disposed=false
  const isAlive=()=>!disposed&&!!ownerBodies.raw&&world.bodies===ownerBodies
- const bodies=new Map(),colliderParts=new Map(),motors=new Map(),hingeJoints=new Map(),joints=[],wheelData=[],couplings=[],bands=[],angles=new Map(),status=[...plan.warnings]
+ const bodies=new Map(),colliderParts=new Map(),colliderBodies=new Map(),noContactBodies=new Set(),motors=new Map(),hingeJoints=new Map(),joints=[],wheelData=[],couplings=[],bands=[],angles=new Map(),status=[...plan.warnings]
  const groups=new Map(plan.groups.map(g=>[g.id,g]))
  const bodyPoint=(body,local)=>local.clone().applyQuaternion(quat(body.rotation())).add(vector(body.translation()))
  const localAnchor=(id,p)=>p.clone().sub(groups.get(id).center)
  const models=new Map(plan.model.parts.map(p=>[p.id,p]))
+ // Swept CCD can repeatedly halt interlocking constrained parts at their bearing.
+ // Their motion is resolved at the fixed physics step; loose parts retain CCD.
+ const jointBodies=new Set(plan.hinges.flatMap(h=>[h.a,h.b]))
  for(const group of plan.groups){
   const pos=group.center.clone().add(initial)
-  const body=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(pos.x,pos.y,pos.z).setCcdEnabled(true).setLinearDamping(.08).setAngularDamping(.15).setAdditionalSolverIterations(8))
+  const body=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(pos.x,pos.y,pos.z).setCcdEnabled(!jointBodies.has(group.id)).setLinearDamping(.08).setAngularDamping(.15).setAdditionalSolverIterations(8))
   bodies.set(group.id,body)
   for(const part of group.parts){
    const model=models.get(part.id),rotation=new Quaternion().setFromEuler(new Euler(...part.rotation)),position=part.position.clone().sub(group.center)
-   let desc
+   let descriptions
    if(isWheel(model)){
     const pivot=model.origin.clone().sub(plan.shape.center).sub(part.position).applyQuaternion(rotation.clone().invert()).divideScalar(part.scale)
     const wheel=measureWheel(part.geometry,model.localAxis,pivot,part.scale),center=wheel.center.clone().applyQuaternion(rotation).add(position)
     const q=new Quaternion().setFromUnitVectors(new Vector3(0,1,0),model.axis)
-    desc=R.ColliderDesc.roundCylinder(wheel.halfWidth-wheel.rounding,wheel.radius-wheel.rounding,wheel.rounding).setTranslation(center.x,center.y,center.z).setRotation(q).setFriction(.8)
+    descriptions=[R.ColliderDesc.roundCylinder(wheel.halfWidth-wheel.rounding,wheel.radius-wheel.rounding,wheel.rounding).setTranslation(center.x,center.y,center.z).setRotation(q).setFriction(.8)]
     wheelData.push({id:part.id,bodyId:group.id,center,axis:model.axis.clone(),radius:wheel.radius,restCenter:wheel.center.clone().applyQuaternion(rotation).add(part.position)})
-   }else desc=R.ColliderDesc.convexHull(part.hull)?.setTranslation(position.x,position.y,position.z).setRotation(rotation).setFriction(.35)
-   if(!desc)continue
-   const collider=world.createCollider(desc.setDensity(650).setRestitution(0).setFrictionCombineRule(R.CoefficientCombineRule.Min).setActiveHooks(R.ActiveHooks.FILTER_CONTACT_PAIRS),body)
-   colliderParts.set(collider.handle,part.id)
+   }else descriptions=partColliders(R,part,jointBodies.has(group.id)||group.parts.length>1).map(desc=>{const center=vector(desc.localCenter||{x:0,y:0,z:0}).applyQuaternion(rotation).add(position);return desc.setTranslation(center.x,center.y,center.z).setRotation(rotation).setFriction(physicalMaterial(model).friction)})
+   if(!descriptions.length){status.push(`${model.name}: collision shape could not be constructed.`);continue}
+   if(!part.collision&&!isWheel(model)&&!status.includes('Some parts use simplified convex collision geometry.'))status.push('Some parts use simplified convex collision geometry.')
+   const mass=measuredPartMass(model,part.geometry,part.scale)
+   const colliders=descriptions.map(desc=>world.createCollider((desc.setMass(mass*(desc.massFraction??1/descriptions.length))).setRestitution(0).setFrictionCombineRule(R.CoefficientCombineRule.Min).setActiveHooks(R.ActiveHooks.FILTER_CONTACT_PAIRS),body))
+   for(const collider of colliders){colliderParts.set(collider.handle,part.id);colliderBodies.set(collider.handle,group.id)}
   }
  }
  for(const hinge of plan.hinges){
@@ -147,7 +203,7 @@ export function createMechanism(world,R,plan,initial) {
   // their artificial hull contacts as well can stall the axle or tear the
   // numerical joint apart. Contacts with every other body remain enabled.
   const wheelBearing=[hinge.a,hinge.b].some(id=>groups.get(id).parts.some(part=>isWheel(models.get(part.id))))
-  if(wheelBearing){a.setAdditionalSolverIterations(24);b.setAdditionalSolverIterations(24)}
+  if(wheelBearing){noContactBodies.add(key(hinge.a,hinge.b));a.setAdditionalSolverIterations(24);b.setAdditionalSolverIterations(24)}
   joint.setContactsEnabled(!wheelBearing);joints.push(joint);hingeJoints.set(hinge.id,joint)
  }
  for(const motor of plan.model.motors){
@@ -183,7 +239,7 @@ export function createMechanism(world,R,plan,initial) {
  const motorWheels=new Map()
  for(const [id,motor]of motors){
   const reached=new Map([[motor.outputId,1]]),queue=[motor.outputId]
-  while(queue.length){const current=queue.shift();for(const c of couplings){let next,gain;if(c.a===current){next=c.b;gain=(c.kind==='chain'?1:-1)*c.rA/c.rB}else if(c.b===current){next=c.a;gain=(c.kind==='chain'?1:-1)*c.rB/c.rA}else continue;if(!reached.has(next)){reached.set(next,reached.get(current)*gain);queue.push(next)}}}
+  while(queue.length){const current=queue.shift();for(const c of couplings){if(c.kind==='rack')continue;let next,gain;if(c.a===current){next=c.b;gain=(-c.sign*(Math.abs(c.axisA.dot(c.axisB))>.5?Math.sign(c.axisA.dot(c.axisB)):1))*c.rA/c.rB}else if(c.b===current){next=c.a;gain=(-c.sign*(Math.abs(c.axisA.dot(c.axisB))>.5?Math.sign(c.axisA.dot(c.axisB)):1))*c.rB/c.rA}else continue;if(!reached.has(next)){reached.set(next,reached.get(current)*gain);queue.push(next)}}}
   motorWheels.set(id,wheelData.filter(w=>reached.has(w.bodyId)).map(w=>({...w,gain:reached.get(w.bodyId)*Math.sign(motor.axis.dot(w.axis)||1)})))
  }
  const root=bodies.get(plan.root)
@@ -191,8 +247,8 @@ export function createMechanism(world,R,plan,initial) {
  let added=true;while(added){added=false;for(const h of [...plan.hinges,...plan.couplings.filter(c=>c.kind==='chain')])if(connected.has(h.a)!==connected.has(h.b)){connected.add(h.a);connected.add(h.b);added=true}}
  const loose=plan.groups.filter(g=>!connected.has(g.id))
  if(loose.length)status.push(`${loose.length} assembly/assemblies are not fixed to the chassis; they can fall or move independently.`)
- return {bodies,get root(){return isAlive()?root:undefined},groups,motors,angles,bands,couplings,wheels:wheelData,motorWheels,status,
-  filter:(a,b)=>plan.ignored.has(key(colliderParts.get(a),colliderParts.get(b)))?0:R.SolverFlags.COMPUTE_IMPULSE,
+ return {bodies,colliderParts,get root(){return isAlive()?root:undefined},groups,motors,angles,bands,couplings,wheels:wheelData,motorWheels,status,
+  filter:(a,b)=>noContactBodies.has(key(colliderBodies.get(a),colliderBodies.get(b)))||plan.ignored.has(key(colliderParts.get(a),colliderParts.get(b)))?0:R.SolverFlags.COMPUTE_IMPULSE,
   point:bodyPoint,
   rootWheels:()=>isAlive()&&root?wheelData.filter(w=>connected.has(w.bodyId)).map(w=>({id:w.id,radius:w.radius,center:bodyPoint(bodies.get(w.bodyId),w.center).sub(vector(root.translation())).applyQuaternion(quat(root.rotation()).invert()),axis:w.axis})):[],
   step(commands,dt,stops=new Map(),torques=new Map()){
@@ -216,22 +272,38 @@ export function createMechanism(world,R,plan,initial) {
     // constraints. A free-rotor impulse alone misses the inertia of the robot
     // translated by a rolling wheel and incorrectly stalls against traction.
     motor.input.wakeUp();motor.output.wakeUp()
-    const damping=(stop==='BRAKE'?.04:.2)/(Math.PI*4)*(torques?.get(id)??1)
+    const torqueLimit=.2*(torques?.get(id)??1)
+    motor.joint.setMotorMaxForce?.(torqueLimit)
+    const damping=stop==='BRAKE'?.04:(typeof motor.joint.setMotorMaxForce==='function'?.1:torqueLimit/(Math.PI*4))
     const drive=drives.get(motor.joint)||{weighted:0,damping:0}
     drive.weighted+=Math.max(-Math.PI*4,Math.min(Math.PI*4,desired))*motor.sign*damping;drive.damping+=damping;drives.set(motor.joint,drive)
    }
-   for(const motor of motors.values())if(!motor.locked){const drive=drives.get(motor.joint);motor.joint.configureMotorVelocity(drive?drive.weighted/drive.damping:0,drive?.damping||0)}
+   for(const motor of motors.values())if(!motor.locked){const drive=drives.get(motor.joint);motor.joint.configureMotorVelocity(drive?drive.weighted/drive.damping:0,drive?.damping||.0001)}
    for(const c of couplings){
+    if(c.kind==='rack'){
+     const axis=c.axisA.clone().applyQuaternion(quat(c.bodyA.rotation())),normal=c.normal.clone().applyQuaternion(quat(c.bodyB.rotation())),direction=c.direction.clone().applyQuaternion(quat(c.bodyB.rotation()))
+     const center=bodyPoint(c.bodyA,c.localA),pitch=bodyPoint(c.bodyB,c.localB),separation=center.clone().sub(pitch)
+     if(Math.abs(axis.dot(normal))>.1||Math.abs(axis.dot(direction))>.1||Math.abs(separation.dot(normal)-c.rA)>.002||Math.abs(separation.dot(direction))>c.halfLength||Math.abs(separation.dot(axis))>c.width+.002)continue
+     const contactA=center.addScaledVector(normal,-c.rA),contactB=pitch.addScaledVector(direction,separation.dot(direction)),tangent=new Vector3().crossVectors(axis,normal).negate().normalize()
+     const speed=vector(c.bodyB.velocityAtPoint(contactB)).sub(vector(c.bodyA.velocityAtPoint(contactA))).dot(tangent)
+     const inverseAt=(body,point)=>{const inv=body.effectiveInvMass(),lever=point.clone().sub(vector(body.worldCom())).cross(tangent);return inv.x*tangent.x**2+inv.y*tangent.y**2+inv.z*tangent.z**2+inverseInertia(body,lever)}
+     const inverse=inverseAt(c.bodyA,contactA)+inverseAt(c.bodyB,contactB)
+     if(inverse>1e-9){const impulse=tangent.multiplyScalar(speed/inverse*.8);c.bodyA.applyImpulseAtPoint(impulse,contactA,true);c.bodyB.applyImpulseAtPoint(impulse.clone().negate(),contactB,true)}
+     continue
+    }
     if(c.kind==='chain'&&bodyPoint(c.bodyA,c.localA).distanceTo(bodyPoint(c.bodyB,c.localB))<c.length-.003)continue
     const a=c.axisA.clone().applyQuaternion(quat(c.bodyA.rotation())).normalize(),b=c.axisB.clone().applyQuaternion(quat(c.bodyB.rotation())).normalize()
     const separation=bodyPoint(c.bodyB,c.localB).sub(bodyPoint(c.bodyA,c.localA))
+    if(c.kind==='worm'&&(Math.abs(a.dot(b))>.1||Math.abs(Math.abs(separation.dot(new Vector3().crossVectors(a,b)))-c.length)>.002||Math.abs(separation.dot(a))>c.halfLength||Math.abs(separation.dot(b))>c.outer))continue
+    if(c.kind==='bevel'&&(Math.abs(a.dot(b))>.1||Math.abs(separation.length()-c.length)>.003))continue
     if(c.kind==='gear'&&(Math.abs(a.dot(b))<.95||Math.abs(separation.dot(a))>.006||Math.abs(separation.projectOnPlane(a).length()-c.length)>.002))continue
     const carrierVelocity=c.carrier?vector(c.carrier.angvel()):new Vector3()
     const error=c.rA*vector(c.bodyA.angvel()).sub(carrierVelocity).dot(a)+c.sign*c.rB*vector(c.bodyB.angvel()).sub(carrierVelocity).dot(b)
     const reaction=a.clone().multiplyScalar(c.rA).addScaledVector(b,c.sign*c.rB)
     const inv=c.rA*c.rA*inverseInertia(c.bodyA,a)+c.rB*c.rB*inverseInertia(c.bodyB,b)+(c.carrier?inverseInertia(c.carrier,reaction):0)
     if(inv<1e-9)continue
-    const impulse=Math.max(-20*dt,Math.min(20*dt,-error/inv*.8))
+    const forceLimit=c.kind==='belt'?Math.min(20,Math.max(0,(separation.length()-c.rest)*c.stiffness)*.8):Infinity
+    const impulse=Math.max(-forceLimit*dt,Math.min(forceLimit*dt,-error/inv*.8))
     c.bodyA.applyTorqueImpulse(a.multiplyScalar(c.rA*impulse),Math.abs(impulse)>1e-7)
     c.bodyB.applyTorqueImpulse(b.multiplyScalar(c.sign*c.rB*impulse),Math.abs(impulse)>1e-7)
     c.carrier?.applyTorqueImpulse(reaction.multiplyScalar(-impulse),Math.abs(impulse)>1e-7)
@@ -250,7 +322,7 @@ export function createMechanism(world,R,plan,initial) {
    // A missing raw set means the parent already released all of these bodies.
    if(isAlive())for(const body of bodies.values())if(body.isValid())world.removeRigidBody(body)
    disposed=true
-   bodies.clear();motors.clear();hingeJoints.clear();colliderParts.clear();motorWheels.clear();angles.clear()
+   bodies.clear();motors.clear();hingeJoints.clear();colliderParts.clear();colliderBodies.clear();noContactBodies.clear();motorWheels.clear();angles.clear()
    joints.length=0;bands.length=0;couplings.length=0
   }
  }
@@ -261,7 +333,8 @@ export function createMechanism(world,R,plan,initial) {
 // lifetime: Rapier must never step a FILTER_CONTACT_PAIRS collider without it.
 export function attachMechanism(world,R,plan,initial,filterContactPairHooks) {
  const mechanism=createMechanism(world,R,plan,initial)
- const hook={current:mechanism.filter}
+ // Other robots need their own filter to run for their internal contacts.
+ const hook={current:(a,b)=>mechanism.colliderParts.has(a)||mechanism.colliderParts.has(b)?mechanism.filter(a,b):null}
  filterContactPairHooks.add(hook)
  const dispose=mechanism.dispose
  mechanism.dispose=()=>{

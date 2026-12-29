@@ -52,7 +52,7 @@ export default function CodeStudio({username='guest',onBack,initialPrograms,onPr
   function run(){setError('');try{const previous=localRun.current;stop();const source=simulationSource(active);if(onRun)onRun(source);else localRun.current=startPython(source,new Map(),{virtual:true,inputs:previous?.inputs,sensorValues:previous?.sensorValues})}catch(e){setError(e.message)}}
   const allProjects=Object.fromEntries(projects.map(p=>[p.id,{...p,title:p.name,owner:username}]))
   return <main className={`code-studio-dark ${embedded?'code-studio-embedded':''}`}>
-    <header className="code-studio-bar">{onBack&&<button onClick={onBack}>← Back</button>}<strong>{embedded?'CODE & DEVICES':'CODE LAB'}</strong>
+    <header className="code-studio-bar">{onBack&&<button className="navigation-back-button" onClick={onBack}>← Back</button>}<strong>{embedded?'CODE & DEVICES':'CODE LAB'}</strong>
       <select aria-label="Program" value={active?.id||''} onChange={e=>{setActiveId(e.target.value);stop()}}><option value="" disabled>Select program</option>{projects.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select>
       <button onClick={()=>{const next={...newProgram(`Program ${projects.length+1}`),devices:connectedDevices||[]};commit([...projects,next]);setActiveId(next.id);setMode('blocks')}}>+ Program</button>
       <button onClick={()=>upload.current.click()}>Import</button><input hidden ref={upload} type="file" accept=".iqblocks,.iqpython,.py,.json" onChange={importProgram}/>

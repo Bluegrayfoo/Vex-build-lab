@@ -5,7 +5,7 @@ export default function ReleaseSettings(){
     <h2 id="release-settings-title">Updates</h2>
     <div className="viewcube-setting"><button type="button" className="viewcube-toggle" role="switch" aria-checked={status.enabled} aria-label="Automatic beta updates" disabled={!status.uid||!status.ready||status.saving} onClick={()=>setAutomaticBetaUpdates(!status.enabled).catch(()=>{})}><span aria-hidden="true"/></button><strong>Automatic beta updates</strong></div>
     <p>Get the newest beta releases automatically. Off by default. This preference is saved to your account and follows you across devices.</p>
-    <p>Finished, stable releases apply automatically even with beta updates off. Open editors and calls keep running; updates apply after you leave them or reopen Build Lab. Turning beta updates off returns you to the latest stable release.</p>
+    <p>Finished, stable releases apply automatically even with beta updates off. Build and Docs editors save before updating automatically after 30 seconds of inactivity. Calls, simulations and unsaved forms wait until you leave them. No manual refresh is needed on eligible pages. Turning beta updates off returns you to the latest stable release.</p>
     {!status.uid&&<p>Sign in to change your update preference.</p>}
     {status.saving&&<p role="status">Saving your preference…</p>}
     {status.error&&<p role="alert">{status.error}</p>}

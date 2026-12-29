@@ -8,7 +8,7 @@ export const MOTOR_LABELS = ['1','2','3','4','5','6','7','8','9','0','−','=']
 export const isMotor = item => /^Smart Motor$/i.test(partName(item))
 export const isBrain = item => /robot brain/i.test(partName(item))
 export const isWheel = item => /wheel|tire|tyre/i.test(partName(item)) && !/hub|sprocket/i.test(partName(item))
-export const isRotating = item => isWheel(item) || /shaft|gear|sprocket|hub/i.test(partName(item)) && !/collar|spacer/i.test(partName(item))
+export const isRotating = item => isWheel(item) || /shaft|gear|sprocket|hub|pulley|spool|cam|ratchet/i.test(partName(item)) && !/collar|spacer/i.test(partName(item))
 export function deviceKind(item) {
   if (isMotor(item)) return 'Motor'
   const name=partName(item)

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, startAfter, writeBatch } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, startAfter, writeBatch } from './moderatedFirestore'
 import { db } from './firebase'
 import { galleryBuild } from './galleryModel'
 import { renderGalleryPreview } from './galleryPreview'

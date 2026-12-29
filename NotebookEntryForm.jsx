@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { db, watchAuth } from './firebase'
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, serverTimestamp, setDoc } from './moderatedFirestore'
 import { TASKS, SUBSYSTEMS, entrySlides, entrySections, newNotebook, cleanedEntry, PAGE_SIZES } from './notebookModel'
 import { StaticSlide } from './NotebookPage'
-import { downloadNotebook, imageData, localKey, localNotebook } from './notebookStorage'
+import { downloadNotebook, imageData, localKey, localNotebook, saveCloudNotebook } from './notebookStorage'
 import './Notebook.css'
 
 const dateToday = () => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}` }
@@ -121,7 +121,11 @@ export default function NotebookForm() {
       date: entry.date, today: entry.observations, nextTime: entry.nextSteps,
       notebookId: deck.id, createdAt: serverTimestamp(),
     })
+    if (user) {
+      const revision = await saveCloudNotebook(user.uid, deck)
+      await localNotebook('put', localKey(user.uid, deck.id), { deck, revision, dirty: false })
+    }
     setResult(deck)
   }
-  return <main className="nb-public"><div className="nb-public-top"><a href="/">V / BUILD LAB</a><a href="/notebook">Open notebooks ↗</a></div>{user === undefined ? <p>Loading…</p> : result ? <section className="nb-entry nb-finished"><span className="nb-eyebrow">ENTRY READY</span><h1>{result.title}</h1><p>{result.slides.length} editable page(s), saved on this device. {user ? "Your responses are also saved to your account in Firebase." : "Sign in before submitting to store responses in your account; this entry is saved only on this device."}</p><p>Open the notebook editor to review the layout, insert 3D builds, and save to your account. If you sign in with another account, this draft is still available on this device.</p><div><a className="nb-primary" href={`/notebook?draft=${encodeURIComponent(result.id)}`}>Open in Notebook →</a><button onClick={() => downloadNotebook(result)}>Download notebook backup</button><button onClick={async () => { try { await localNotebook('delete', dailyDraftKey); setResult(null) } catch (e) { setError(e.message) } }}>Start another entry</button></div>{error && <p role="alert">{error}</p>}</section> : <DailyEntryForm onComplete={create} username={user?.displayName || ''} />}</main>
+  return <main className="nb-public"><div className="nb-public-top"><a href="/">V / BUILD LAB</a><a href="/notebook">Open notebooks ↗</a></div>{user === undefined ? <p>Loading…</p> : result ? <section className="nb-entry nb-finished"><span className="nb-eyebrow">ENTRY READY</span><h1>{result.title}</h1><p>{result.slides.length} editable page(s), saved on this device. {user ? "Your notebook and responses are saved automatically to your cloud account." : "Sign in before submitting to store responses in your account; this entry is saved only on this device."}</p><p>Open the notebook editor to review the layout and insert 3D builds. Edits save automatically. If you sign in with another account, this draft is still available on this device.</p><div><a className="nb-primary" href={`/notebook?draft=${encodeURIComponent(result.id)}`}>Open in Notebook →</a><button onClick={() => downloadNotebook(result)}>Download notebook backup</button><button onClick={async () => { try { await localNotebook('delete', dailyDraftKey); setResult(null) } catch (e) { setError(e.message) } }}>Start another entry</button></div>{error && <p role="alert">{error}</p>}</section> : <DailyEntryForm onComplete={create} username={user?.displayName || ''} />}</main>
 }

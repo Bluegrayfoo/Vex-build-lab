@@ -1,0 +1,26 @@
+.cl-compose-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.classroom .cl-compose-heading label{margin:0;font-weight:700}
+.cl-compose-tools,.cl-post-actions{display:flex;align-items:center;gap:8px}
+.classroom .cl-content :is(.cl-compose-tools,.cl-post-actions,.cl-replies) button.cl-icon-action{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:8px;border:1px solid #9b9e99;border-radius:50%;background:#f4f2eb;color:#252c29}
+.cl-icon-action svg,.cl-compose-attachments svg{width:22px;height:22px;flex:none}
+.classroom .cl-content :is(.cl-compose-tools,.cl-post-actions,.cl-replies) button.cl-icon-action:hover{background:#e4e8df}
+.classroom .cl-content :is(.cl-compose-tools,.cl-post-actions,.cl-replies) button.cl-icon-action:focus-visible{outline:3px solid #c13b2e;outline-offset:3px}
+.cl-compose-tools input[hidden]{display:none!important}
+.cl-post-composer>textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:100px}
+.cl-project-picker{display:grid;gap:8px;padding:16px;margin-bottom:12px;border:1px solid #a8b2a5;background:#f4f2eb;color:#252c29;max-height:260px;overflow:auto}
+.classroom .cl-project-picker button{text-align:left;background:white;color:#252c29;border-color:#b8c0b1}
+.cl-compose-attachments{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0}
+.cl-compose-attachments li{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#e6ebe2;color:#252c29;border:1px solid #a8b2a5;border-radius:6px;max-width:100%;box-sizing:border-box}
+.cl-compose-attachments li span{overflow-wrap:anywhere;min-width:0}
+.classroom .cl-content .cl-compose-attachments li button{background:transparent;color:inherit;border:0;padding:4px 8px;font-size:20px}
+.cl-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.cl-compose-footer small{line-height:1.5;color:#555e53}
+.cl-compose-footer>button{flex:none}
+.cl-post-actions{margin-top:14px}
+.christmas .classroom .cl-content :is(.cl-compose-tools,.cl-post-actions,.cl-replies) button.cl-icon-action{background:#285346;color:#fff5df;border-color:#7c9e8e}
+.christmas .classroom .cl-content :is(.cl-compose-tools,.cl-post-actions,.cl-replies) button.cl-icon-action:hover{background:#356b58}
+.christmas .cl-project-picker{background:#193d39;color:#f4f3e8;border-color:#638075}
+.christmas .classroom .cl-project-picker button{background:#285346;color:#fff5df;border-color:#7c9e8e}
+.christmas .cl-compose-attachments li{background:#285346;color:#fff5df;border-color:#7c9e8e}
+.christmas .cl-compose-footer small{color:#cbded4}
+@media(max-width:600px){.cl-compose-footer{align-items:flex-start;flex-direction:column}.cl-compose-footer>button{align-self:flex-end}}

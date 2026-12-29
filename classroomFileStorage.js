@@ -1,4 +1,4 @@
-import {collection,doc,getDocs,setDoc,writeBatch} from 'firebase/firestore'
+import {collection,doc,getDocs,setDoc,writeBatch} from './moderatedFirestore'
 import {db} from './firebase'
 import {newId} from './browserCompat'
 export const FILE_LIMIT=10*1024*1024

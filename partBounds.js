@@ -1,4 +1,4 @@
-import {Box3,Matrix4} from 'three'
+import {Box3,Euler,Matrix4,Vector3} from 'three'
 
 // Keep an oriented box as well as the world AABB. An angled beam's AABB
 // contains large empty wedges that must not be treated as solid cable blockers.
@@ -19,4 +19,10 @@ export function collectPartBounds(scene, ids = null) {
     result[id] = {min:box.min.toArray(),max:box.max.toArray(),localMin:local.min.toArray(),localMax:local.max.toArray(),matrix:group.matrixWorld.toArray()}
   })
   return result
+}
+
+// Selection frames stay in world axes; only their enclosing dimensions change.
+export function axisAlignedSelectionBox(localMin,localMax,rotation=[0,0,0],padding=.1){
+ const box=new Box3(new Vector3(...localMin),new Vector3(...localMax)).applyMatrix4(new Matrix4().makeRotationFromEuler(new Euler(...rotation,'XYZ'))).expandByScalar(padding)
+ return {center:box.getCenter(new Vector3()).toArray(),size:box.getSize(new Vector3()).toArray()}
 }

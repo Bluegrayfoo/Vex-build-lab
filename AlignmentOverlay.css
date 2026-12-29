@@ -7,3 +7,5 @@
 .canvas-wrap .snap-prompt.align-prompt small { display:block; margin-top:6px; line-height:1.5; }
 .align-prompt button { padding:8px 12px; border:1px solid #c9c7c0; background:#f8f7f2; color:#24272b; cursor:pointer; font:700 12px var(--mono,monospace); }
 .align-prompt button:last-child { background:#ef402d; color:white; border-color:#ef402d; }
+
+.hole-align-point{display:block;width:20px;height:20px;border:3px solid #f8f7f2;border-radius:50%;background:#ef402d;box-shadow:0 0 0 2px #3337;cursor:pointer;padding:0}.hole-align-point.fixed{background:#f3b23b}.hole-align-axes{display:flex;gap:5px;transform:translate(24px,-50%);padding:5px;background:#f8f7f2;border:1px solid #c9c7c0;box-shadow:0 3px 10px #0003}.hole-align-axes button{padding:8px 11px;background:#24272b;color:white;border:0;font:700 13px var(--mono,monospace);cursor:pointer}.hole-align-axes button:hover,.hole-align-axes button:focus-visible{background:#ef402d}

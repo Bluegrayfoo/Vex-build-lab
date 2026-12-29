@@ -8,6 +8,8 @@ export function parseAppRoute(pathname, search = '') {
   const path = (testerMode ? raw.slice('/testers'.length) : raw) || '/'
   const result = (page, studioTab = 'projects', chatChannel = '') => ({ page, studioTab, chatChannel })
   const params=new URLSearchParams(search),projectId=params.get('id')||''
+  if(path==='/signin'||path==='/login')return result('account')
+  if(path==='/docs')return result('docs','docs')
   if(path==='/classroom'||path==='/orgs'||(!testerMode&&path==='/')||path.startsWith('/classroom/'))return {...result('classroom','classroom'),classroomId:projectId,classroomTab:CLASSROOM_TABS.includes(path.split('/')[2])?path.split('/')[2]:'chat',meetingId:params.get('meeting')||'',galleryProjectId:params.get('project')||''}
   if(projectId&&['/build','/electronics','/analysis','/simulator','/code'].includes(path))return {...result('workspace'),projectId,projectMode:path.slice(1),ownerUid:params.get('owner')||'',classroomContext:params.get('class')||''}
   if(path==='/store/whistles')return {...result('studio','store'),whistleShop:true}

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, runTransaction, serverTimestamp, writeBatch } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, runTransaction, serverTimestamp, writeBatch } from './moderatedFirestore'
 import { db } from './firebase'
 import { newId } from './browserCompat'
 import { splitNotebook, validateNotebook } from './notebookModel'
@@ -33,8 +33,10 @@ export async function listNotebooks(uid, classroomId = '') {
     try { cloud = (await getDocs(collection(db, ...notebookCollectionPath(uid, classroomId)))).docs.map(s => ({ id: s.id, ...s.data() })) }
     catch (reason) { error = reason.message }
   }
-  const entries = new Map(cloud.map(item => [item.id, item]))
-  for (const row of local) entries.set(row.deck.id, { ...entries.get(row.deck.id), id: row.deck.id, title: row.deck.title, pages: row.deck.slides.length, local: true, updated: row.deck.updatedAt })
+  const deleted = new Set(cloud.filter(item => item.deletedAt).map(item => item.id))
+  for (const row of local) if (deleted.has(row.deck.id)) await localNotebook('delete', row.key)
+  const entries = new Map(cloud.filter(item => !deleted.has(item.id)).map(item => [item.id, item]))
+  for (const row of local.filter(row => !deleted.has(row.deck.id))) entries.set(row.deck.id, { ...entries.get(row.deck.id), id: row.deck.id, title: row.deck.title, pages: row.deck.slides.length, local: true, updated: row.deck.updatedAt })
   return { entries: [...entries.values()].sort((a, b) => (b.updated || 0) - (a.updated || 0)), error }
 }
 export async function loadNotebook(uid, id, classroomId = '') {
@@ -44,6 +46,7 @@ export async function loadNotebook(uid, id, classroomId = '') {
     const snapshot = await getDoc(doc(db, ...notebookCollectionPath(uid, classroomId), id))
     if (!snapshot.exists()) return local
     const meta = snapshot.data()
+    if (meta.deletedAt) { await localNotebook('delete', localKey(uid, id, classroomId)); return null }
     if (local?.revision === meta.revision) return local
     const chunks = await getDocs(collection(db, ...notebookCollectionPath(uid, classroomId), id, 'revisions', meta.revision, 'chunks'))
     const ordered = chunks.docs.map(s => s.data()).sort((a, b) => a.index - b.index)
@@ -64,10 +67,23 @@ export async function saveCloudNotebook(uid, deck, expectedRevision = null, clas
   }
   await runTransaction(db, async transaction => {
     const snapshot = await transaction.get(root)
-    if ((snapshot.data()?.revision || null) !== expectedRevision) throw new Error('This notebook changed on another device. Your edits are saved locally. Use “Save a copy” to preserve both versions.')
+    if (snapshot.data()?.deletedAt) throw Object.assign(new Error('This document was deleted. Save a copy to keep your edits.'), {code:'notebook/deleted'})
+    if ((snapshot.data()?.revision || null) !== expectedRevision) throw Object.assign(new Error('This notebook changed on another device. Your edits are saved locally. Use “Save a copy” to preserve both versions.'), {code:'notebook/conflict'})
     transaction.set(root, { title: deck.title, pages: deck.slides.length, format: deck.format, revision, chunks: chunks.length, updated: deck.updatedAt, updatedAt: serverTimestamp() })
   })
   return revision
+}
+// A tombstone prevents an old open tab or another device from resurrecting a deletion.
+export async function deleteNotebook(uid, id, classroomId = '') {
+  if (uid) await runTransaction(db, async transaction => {
+    const root = doc(db, ...notebookCollectionPath(uid, classroomId), id)
+    const snapshot = await transaction.get(root)
+    transaction.set(root, {
+      ...(snapshot.exists() ? snapshot.data() : {title: 'Deleted document', pages: 1, format: 'portrait', chunks: 1}),
+      revision: newId(), updated: Date.now(), updatedAt: serverTimestamp(), deletedAt: serverTimestamp(),
+    })
+  })
+  await localNotebook('delete', localKey(uid, id, classroomId))
 }
 export function downloadNotebook(deck) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(deck)], { type: 'application/json' }))

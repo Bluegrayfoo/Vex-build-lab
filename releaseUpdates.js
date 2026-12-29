@@ -1,5 +1,6 @@
+import {hasUpdateGuards,prepareUpdate} from './releaseSafety.js'
 import {useSyncExternalStore} from 'react'
-import {doc,onSnapshot,setDoc} from 'firebase/firestore'
+import {doc,onSnapshot,setDoc} from './moderatedFirestore'
 import {auth,db,watchAuth} from './firebase'
 import {betaKey,releaseUserKey,cachedAccount,eligibleRelease,pendingReleases,safeUpdatePage,validateReleases} from './releasePolicy'
 let state={uid:null,ready:false,enabled:false,saving:false,checking:false,error:'',manifest:window.__VEX_RELEASE__?.manifest||null,currentId:window.__VEX_RELEASE__?.id||null}
@@ -7,12 +8,20 @@ const listeners=new Set()
 const publish=patch=>{state={...state,...patch};for(const listener of listeners)listener()}
 const subscribe=fn=>{listeners.add(fn);return()=>listeners.delete(fn)}
 export const useReleaseUpdates=()=>useSyncExternalStore(subscribe,()=>state,()=>state)
-let started=false,reloading=false
-function applyWhenSafe(identityTransition=false){
-  if(!state.ready||state.saving||!state.currentId||!state.manifest||state.error||reloading||document.hidden)return
+let started=false,reloading=false,preparing=false,lastActivity=Date.now()
+async function applyWhenSafe(identityTransition=false){
+  if(!state.ready||state.saving||!state.currentId||!state.manifest||state.error||reloading||preparing||document.hidden)return
   const next=eligibleRelease(state.manifest,state.enabled)
   if(next.id===state.currentId)return
-  if(!identityTransition&&(!safeUpdatePage(location.pathname)||document.querySelector('input:focus,textarea:focus,[contenteditable="true"]:focus,[role="dialog"],dialog[open]')))return
+  if(document.querySelector('input:focus,textarea:focus,[contenteditable="true"]:focus,[role="dialog"],dialog[open]'))return
+  if(!safeUpdatePage(location.pathname)){
+    // Never replace a live call/VR/simulator session. Editors opt in through save guards.
+    if(/(?:^|\/)(call|@vr|simulator)(?:\/|$)/.test(location.pathname)||!hasUpdateGuards()||Date.now()-lastActivity<30000)return
+    const activity=lastActivity,route=location.href,uid=state.uid
+    preparing=true
+    try{if(!await prepareUpdate()||lastActivity!==activity||location.href!==route||state.uid!==uid||document.hidden)return}
+    catch{return}finally{preparing=false}
+  }
   if(next.channel==='beta'){
     let cached;try{cached=cachedAccount(localStorage)}catch{}
     if(cached?.uid!==state.uid||!cached.enabled){publish({error:'Your preference is saved to your account, but this browser cannot store the release choice. Allow site storage to activate beta versions.'});return}
@@ -58,9 +67,10 @@ export function startReleaseUpdates(){
     },error=>{if(token===generation)publish({ready:false,enabled:false,error:`Could not load your update preference: ${error.message}`})})
   })
   if(!state.currentId)return // Development builds have no deployed release to switch.
+  for(const event of ['pointerdown','pointermove','keydown','input','wheel'])window.addEventListener(event,()=>{lastActivity=Date.now()},{passive:true})
   window.addEventListener('focus',checkForUpdates)
   window.addEventListener('online',checkForUpdates)
-  setInterval(checkForUpdates,60000)
+  setInterval(checkForUpdates,30000)
   setInterval(applyWhenSafe,3000)
 }
 export function updateSummary(snapshot=state){

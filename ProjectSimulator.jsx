@@ -1,12 +1,13 @@
+import {PartCollisionLoader,partCollisionURL} from './partCollision.js'
 import WorkspaceModeToggle from './WorkspaceModeToggle'
 import { Suspense, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useLoader } from '@react-three/fiber'
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Html, Line, OrbitControls, useGLTF, useProgress } from '@react-three/drei'
 import { Physics, RigidBody, ConvexHullCollider, CuboidCollider, TrimeshCollider, useBeforePhysicsStep, useRapier } from '@react-three/rapier'
 import { Box3, Euler, FileLoader, Matrix4, Quaternion, Vector3 } from 'three'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import { connectionPoints, normalizePartGeometry } from './Builder3D'
-import { BEANBAG_CONTACT, driveRigidBody } from './simulatorPhysics'
+import { BEANBAG_CONTACT } from './simulatorPhysics'
 import { beanbagHull, robotPartHull, FIELD_BASE_Y, WORKSPACE_TO_METERS } from './simulatorGeometry'
 
 
@@ -19,7 +20,7 @@ import { assemblyBatches, boundedPhysicsDelta, SIMULATION_STEP } from './simulat
 import { fieldCollisionSurface } from './simulatorField'
 import { partAppearance } from './partAppearance'
 import SimulatorGame from './SimulatorGame.jsx'
-import {loadZone,loadArc,outsideBag} from './simulatorGameModel.js'
+import {loadDropTarget,loadArc,outsideBag} from './simulatorGameModel.js'
 import {useSimulatorMatch,MatchPanel} from './simulatorMatches'
 
 const FIELD_MODEL = '/models/simulator/level-up/field_display.glb'
@@ -51,18 +52,115 @@ function Field({ data, fieldType, highDetail=false }) {
   const surface = useMemo(() => fieldCollisionSurface(data), [data])
   return <><primitive object={copy} /><RigidBody type="fixed" colliders={false}><CuboidCollider args={surface.floorHalfSize} position={surface.floorPosition} friction={.85} restitution={.02}/><TrimeshCollider args={[surface.vertices, surface.indices]} friction={.85} restitution={.02} /></RigidBody></>
 }
-function Beanbag({ bag,network }) {
+function SceneCamera({ codingOpen }) {
+  const gl = useThree(state => state.gl)
+  const get = useThree(state => state.get)
+  useLayoutEffect(() => {
+    const stage = gl.domElement.closest('.simulator-stage')
+    if (!stage) return
+    function syncSize() {
+      const { width, height, top, left } = stage.getBoundingClientRect()
+      const { size, setSize } = get()
+      if (width && height && (size.width !== width || size.height !== height)) {
+        setSize(width,height,top,left)
+      }
+    }
+    syncSize()
+    // Updating the drawing buffer inside a resize notification can retrigger it.
+    let frame
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(syncSize)
+    })
+    observer.observe(stage)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [gl, get, codingOpen])
+  const camera = useThree(state => state.camera)
+  const { width, height } = useThree(state => state.size)
+  useLayoutEffect(() => {
+    if (!width || !height) return
+    // Keep the field of view on the shorter edge when the editor opens.
+    camera.aspect = width / height
+    camera.zoom = Math.min(1, camera.aspect)
+    camera.updateProjectionMatrix()
+  }, [camera, width, height])
+  return null
+}
+
+function Beanbags({ bags, network }) {
+  const layout = useMemo(() => ({
+    anchors: bags.filter(outsideBag).map(({id,position:[x,y,z]}) => ({id, point:new Vector3(x,y+.12,z)})),
+    positions: new Map(), projection: new Matrix4(), dirty: true
+  }), [bags])
+  // Run after OrbitControls and before Html projects its labels.
+  useFrame(({camera,size}) => {
+    camera.updateMatrixWorld()
+    const matrix = new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    if (!layout.dirty && layout.width===size.width && layout.height===size.height && layout.projection.equals(matrix)) return
+    layout.projection.copy(matrix)
+    layout.width=size.width
+    layout.height=size.height
+    layout.dirty=false
+    const placed=[]
+    for (const {id,point} of layout.anchors) {
+      if (!layout.positions.has(id)) continue
+      const p=point.clone().applyMatrix4(matrix)
+      const x=(1+p.x)*size.width/2, y=(1-p.y)*size.height/2
+      if (Math.abs(p.x)>1 || Math.abs(p.y)>1 || Math.abs(p.z)>1) {
+        layout.positions.set(id,[-100,-100])
+        continue
+      }
+      // Pick the closest free spot, preferring the space above the bag.
+      let best=null, distance=Infinity
+      for(let row=-4;row<=4;row++) for(let col=-4;col<=4;col++) {
+        const cost=row*row+col*col+(row > 0 ? .25 : 0)
+        if(cost>=distance) continue
+        const a=x+col*29, b=y+row*29
+        if(a<14 || b<14 || a>size.width-14 || b>size.height-14) continue
+        if(placed.some(([u,v])=>Math.abs(a-u)<28 && Math.abs(b-v)<28)) continue
+        best=[a,b]
+        distance=cost
+      }
+      if(best) placed.push(best)
+      layout.positions.set(id,best || [-100,-100])
+    }
+  },-.1)
+  return bags.map(bag=><Beanbag key={bag.id} bag={bag} network={network} layout={layout}/>)
+}
+
+function LoadButton({bag,layout,launch}) {
+  useLayoutEffect(()=>{
+    layout.positions.set(bag.id,[-100,-100])
+    layout.dirty=true
+    return ()=>{layout.positions.delete(bag.id);layout.dirty=true}
+  },[layout,bag.id])
+  return <Html center position={[bag.position[0],bag.position[1]+.12,bag.position[2]]}
+    calculatePosition={()=>layout.positions.get(bag.id) || [-100,-100]}>
+    <button className="sim-load-button" data-bag={bag.id} data-color={bag.color}
+      aria-label={'Load '+bag.color+' beanbag '+bag.id} title={'Load '+bag.color+' beanbag'}
+      onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();launch()}}>+</button>
+  </Html>
+}
+
+function Beanbag({ bag,network,layout }) {
   const body=useRef(),flight=useRef(null),used=useRef(false),[loaded,setLoaded]=useState(!outsideBag(bag)),[bodyType,setBodyType]=useState(outsideBag(bag)?'fixed':'dynamic')
   const {world,rapier}=useRapier()
   const launch=()=>{
     if(used.current||loaded||!body.current)return
     if(network?.guest){network.requestLoad=bag.id;return}
     if(network&&(!network.match||network.match.status!=='running'||Date.now()<network.match.startedAt||Date.now()>=network.match.endsAt))return
-    const target=loadZone(bag.color==='yellow'?(bag.position[2]<0?'blue':'red'):bag.color)
-    let blocked=false
-    world.forEachRigidBody(b=>{if(b.userData?.bagId&&b.handle!==body.current.handle){const p=b.translation();if(Math.abs(p.x-target[0])<.12&&Math.abs(p.z-target[2])<.12)blocked=true}})
-    if(blocked)return
+    const occupants=[]
+    world.forEachRigidBody(b=>{
+      if(!b.userData?.bagId||b.handle===body.current.handle||b.isFixed())return
+      const reserved=b.userData.loadTarget
+      occupants.push(reserved?{x:reserved[0],y:reserved[1],z:reserved[2]}:b.translation())
+    })
+    const target=loadDropTarget(bag.color==='yellow'?(bag.position[2]<0?'blue':'red'):bag.color,occupants)
     used.current=true;flight.current={from:bag.position,to:target,t:0}
+    body.current.userData.loadTarget=target
     body.current.setBodyType(rapier.RigidBodyType.KinematicPositionBased,true);setBodyType('kinematicPosition');setLoaded(true)
   }
   useFrame((_,dt)=>{
@@ -71,7 +169,7 @@ function Beanbag({ bag,network }) {
     if(!flight.current||network?.guest)return
     const f=flight.current;f.t=Math.min(1,f.t+Math.min(dt,.05)/.8)
     const p=loadArc(f.from,f.to,f.t);body.current?.setNextKinematicTranslation({x:p[0],y:p[1],z:p[2]})
-    if(f.t===1){body.current?.setTranslation({x:f.to[0],y:f.to[1],z:f.to[2]},true);body.current?.setBodyType(rapier.RigidBodyType.Dynamic,true);body.current?.setLinvel({x:0,y:-.1,z:0},true);flight.current=null;setBodyType('dynamic')}
+    if(f.t===1){body.current?.setTranslation({x:f.to[0],y:f.to[1],z:f.to[2]},true);body.current?.setBodyType(rapier.RigidBodyType.Dynamic,true);body.current?.setLinvel({x:0,y:-.1,z:0},true);flight.current=null;body.current.userData.loadTarget=null;setBodyType('dynamic')}
   })
   const { scene } = useGLTF(`/models/simulator/level-up/beanbag_${bag.color}.glb`)
   const { object, hull } = useMemo(() => {
@@ -82,13 +180,14 @@ function Beanbag({ bag,network }) {
     })
     return { object, hull: beanbagHull(scene) }
   }, [scene])
-  return <><RigidBody ref={body} userData={{bagId:bag.id,netId:'bag:'+bag.id}} type={bodyType} colliders={false} position={bag.position} rotation={bag.rotation} ccd linearDamping={BEANBAG_CONTACT.linearDamping} angularDamping={BEANBAG_CONTACT.angularDamping} canSleep additionalSolverIterations={4}>
+  return <><RigidBody ref={body} userData={{bagId:bag.id,netId:'bag:'+bag.id,loadTarget:flight.current?.to||null}} type={bodyType} colliders={false} position={bag.position} rotation={bag.rotation} ccd linearDamping={BEANBAG_CONTACT.linearDamping} angularDamping={BEANBAG_CONTACT.angularDamping} canSleep additionalSolverIterations={4}>
     <ConvexHullCollider args={[hull]} mass={BEANBAG_CONTACT.mass} friction={BEANBAG_CONTACT.friction} restitution={BEANBAG_CONTACT.restitution} frictionCombineRule={1} />
     <primitive object={object} scale={.001} />
-  </RigidBody>{outsideBag(bag)&&!loaded&&(!network?.snapshot?.loaded?.includes(bag.id))&&<Html position={[bag.position[0],bag.position[1]+.12,bag.position[2]]} center><button className="sim-load-button" data-bag={bag.id} aria-label={'Load '+bag.color+' beanbag '+bag.id} title="Load into matching zone (zone must be empty)" onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();launch()}}>Load</button></Html>}</>
+  </RigidBody>{outsideBag(bag)&&!loaded&&(!network?.snapshot?.loaded?.includes(bag.id))&&<LoadButton bag={bag} layout={layout} launch={launch}/>}</>
 }
 function useRobotShape(items) {
   const originals = useLoader(STLLoader, items.map(item => item.model))
+  const collisions = useLoader(PartCollisionLoader, items.map(item => partCollisionURL(item.model)))
   const shape = useMemo(() => {
     if (!items.length) return { parts: [], center: new Vector3(), halfSize: new Vector3(.15,.095,.18) }
     const bounds = new Box3(), geometries = new Map()
@@ -104,12 +203,12 @@ function useRobotShape(items) {
       const rotation = item.rotation || [0,0,0], scale = (item.scale ?? .025) * WORKSPACE_TO_METERS
       const matrix = new Matrix4().compose(position,new Quaternion().setFromEuler(new Euler(...rotation,'XYZ')),new Vector3(scale,scale,scale))
       bounds.union(geometry.boundingBox.clone().applyMatrix4(matrix))
-      return { id: item.id, model: item.model, name: item.name, geometry, hull: robotPartHull(geometry, scale), position, rotation, scale, color: item.color, opacity: item.opacity, category:item.category, material:item.material, colorOverride:item.colorOverride }
+      return { id: item.id, model: item.model, name: item.name, geometry, collision: collisions[index], hull: robotPartHull(geometry, scale), position, rotation, scale, color: item.color, opacity: item.opacity, category:item.category, material:item.material, colorOverride:item.colorOverride }
     })
     const center = bounds.getCenter(new Vector3())
     parts.forEach(part => part.position.sub(center))
     return { parts, center, halfSize: bounds.getSize(new Vector3()).multiplyScalar(.5) }
-  }, [items, originals])
+  }, [items, originals, collisions])
   useEffect(() => () => new Set(shape.parts.map(part => part.geometry)).forEach(geometry => geometry.dispose()), [shape])
   return shape
 }
@@ -152,7 +251,12 @@ function MovingAssembly({ assembly, engine }) {
 }
 function PhysicsClock({paused=false}) {
   const { step } = useRapier()
-  useFrame((_, delta) => {if(!paused)step(boundedPhysicsDelta(delta))}, -1)
+  const ready=useRef(false)
+  // Imperative robot bodies mount in layout; declarative field colliders mount
+  // in passive effects. Never let an early frame drop the robot through a field
+  // whose colliders have not been registered yet.
+  useEffect(()=>{ready.current=true;return()=>{ready.current=false}},[])
+  useFrame((_, delta) => {if(ready.current&&!paused)step(boundedPhysicsDelta(delta))}, -1)
   return null
 }
 function ElasticBand({ id, engine }) {
@@ -202,14 +306,13 @@ function Robot({ items, attachments, onPose, model, config, control,network,uid=
     const drive=(state.xrDrive?.forward||0)+(state.program?.drive?.drive||0)+(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)
     const turn=(state.xrDrive?.turn||0)+(state.program?.drive?.turn||0)+(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)-(keys.has('KeyD')||keys.has('ArrowRight')?1:0)
     const commands=new Map(state.program?.commands),stops=new Map(state.program?.stops),right=new Vector3().crossVectors(new Vector3(0,1,0),forward)
-    let powered=false
     model.motors.forEach((motor,i)=>{
       const wheels=e.motorWheels.get(motor.id)||[]
-      if(wheels.length){if(state.program?.driveStopped)stops.set(motor.id,state.program.driveStopped);powered=true;if(drive||turn){const wheel=wheels[0],rolling=new Vector3().crossVectors(wheel.axis,new Vector3(0,1,0)),side=Math.sign(wheel.restCenter.dot(right));commands.set(motor.id,Math.max(-1,Math.min(1,(drive+turn*side)*Math.sign(rolling.dot(forward)||1)/wheel.gain)));stops.delete(motor.id)}}
+      if(wheels.length){if(state.program?.driveStopped)stops.set(motor.id,state.program.driveStopped);if(drive||turn){const wheel=wheels[0],rolling=new Vector3().crossVectors(wheel.axis,new Vector3(0,1,0)),side=Math.sign(wheel.restCenter.dot(right));commands.set(motor.id,Math.max(-1,Math.min(1,(drive+turn*side)*Math.sign(rolling.dot(forward)||1)/wheel.gain)));stops.delete(motor.id)}}
       const manual=state.manualMotors?.get(motor.id)||motorKeyValue(keys,i,state.shift)
       if(manual){commands.set(motor.id,manual*(config.devices?.[motor.id]?.reversed?-1:1));stops.delete(motor.id)}
     })
-    if(!powered&&(drive||turn)){const wheels=e.rootWheels();if(wheels.length)driveRigidBody(e.root,world,rapier,shape.halfSize,drive,turn,forward,wheels)}
+    // Driving commands act through installed motors only; unpowered wheels cannot propel the chassis.
     if(state.program)state.program.driveStopped=null
     state.commands=commands;e.step(commands,dt,stops,state.program?.torques)
   })
@@ -260,15 +363,17 @@ function SharedField({network}){
 export const World = memo(function World({ fieldType, items, attachments, onPose, debug, shadows, onFrameRate, model, config, control,immersive=false,passthrough=false,paused=false,onScore,network,players=[],userId }) {
   const raw = useLoader(FileLoader,fieldType==='plain'?'/models/simulator/plain/colliders.json':COLLIDERS)
   const data = useMemo(()=>JSON.parse(raw),[raw])
-  return <><FrameRate onFrameRate={onFrameRate}/>{!passthrough&&<color attach="background" args={['#e9e6dc']} />}<ambientLight intensity={.9} /><directionalLight castShadow={shadows} position={[3,6,4]} intensity={1.6} shadow-mapSize={[1024,1024]} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} /><Physics gravity={[0,-9.81,0]} paused timeStep={SIMULATION_STEP} lengthUnit={.1} contactNaturalFrequency={120} numInternalPgsIterations={4} interpolate colliders={false} numSolverIterations={8} debug={debug}>
+  return <><FrameRate onFrameRate={onFrameRate}/>{!passthrough&&<color attach="background" args={['#e9e6dc']} />}<ambientLight intensity={.9} /><directionalLight castShadow={shadows} position={[3,6,4]} intensity={1.6} shadow-mapSize={[1024,1024]} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} /><Physics gravity={[0,-9.81,0]} paused timeStep={SIMULATION_STEP} lengthUnit={.1} contactNaturalFrequency={30} numInternalPgsIterations={4} interpolate colliders={false} numSolverIterations={16} debug={debug}>
     <PhysicsClock paused={paused||!!network?.guest}/><SharedField network={network}/>{!passthrough&&<Room />}<Field data={data} fieldType={fieldType} highDetail={config.resolution==='high'}/>
-    {fieldType==='level-up'&&data.beanbags.map(bag=><Beanbag key={bag.id} bag={bag} network={network}/>)}
+    {fieldType==='level-up'&&<Beanbags bags={data.beanbags} network={network}/>}
     {fieldType==='level-up'&&<SimulatorGame bags={data.beanbags} onScore={onScore} network={network} enabled={!network||network.match?.status==='running'}/>}
     {network?players.map((p,i)=><MatchRobot key={p.uid} player={p} index={i} userId={userId} control={control} network={network}/>):<Robot items={items} attachments={attachments} onPose={onPose} model={model} config={config} control={control}/>}
   </Physics>{!immersive&&<OrbitControls makeDefault target={[0,.15,0]} minDistance={.25} maxDistance={7} maxPolarAngle={Math.PI/2.02}/>}</>
 })
 function Loading() {
-  const {progress,loaded,total,item}=useProgress()
+  const [loading,setLoading]=useState(()=>useProgress.getState())
+  useEffect(()=>{const timer=setInterval(()=>setLoading(useProgress.getState()),150);return()=>clearInterval(timer)},[])
+  const {progress,loaded,total,item}=loading
   return <Html center><div className="simulator-loading"><b>Loading simulator assets</b><div className="simulator-loading-bar"><i style={{width:`${Math.round(progress)}%`}}/></div><span>{loaded} / {total||1} files · {Math.round(progress)}%</span><small>{item?.split('/').pop()}</small></div></Html>
 }
 export default function ProjectSimulator({project,user,organizations,organizationIds,username,onBack,onConfigChange,onProgramsChange,saveStatus,onModeChange}) {
@@ -296,7 +401,7 @@ export default function ProjectSimulator({project,user,organizations,organizatio
   useEffect(()=>{if(session.match){setFieldType('level-up');setPoints(0);session.network.score={total:0,events:[]};session.network.snapshot=null;session.network.loadRequests.clear()}},[session.match?.startedAt,session.id])
   const resetField=()=>{if(session.match)return;setPoints(0);stopProgram(control.current.program);control.current.keys.clear();control.current.commands.clear();control.current.manualMotors.clear();control.current.motorAngles.clear();control.current.outputAngles.clear();delete control.current.pythonHeading;setReset(n=>n+1);setPose(START)}
 
-  return <main className="simulator-page"><header className="simulator-header"><button className="back" onClick={onBack}>← <span>Project</span></button><Brand/><strong>SIMULATOR</strong><span>{project.name}</span><WorkspaceModeToggle mode="simulator" onChange={onModeChange||onBack}/><button className="header-square-button sim-code-toggle" aria-expanded={codingOpen} aria-controls="sim-coding-panel" onClick={()=>setCodingOpen(open=>!open)}><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="28" height="20" rx="4"/><path d="m12 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 10"/></svg>{codingOpen?'Scene view':'Code & Devices'}</button></header>
+  return <main className="simulator-page"><header className="simulator-header"><button className="back navigation-back-button" onClick={onBack}>← <span>Project</span></button><Brand/><strong>SIMULATOR</strong><span>{project.name}</span><WorkspaceModeToggle mode="simulator" onChange={onModeChange||onBack}/><button className="header-square-button sim-code-toggle" aria-expanded={codingOpen} aria-controls="sim-coding-panel" onClick={()=>setCodingOpen(open=>!open)}><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="28" height="20" rx="4"/><path d="m12 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 10"/></svg>{codingOpen?'Scene view':'Code & Devices'}</button></header>
     <section className={`simulator-shell sim-clean-shell ${codingOpen?'sim-coding-view':''}`}><aside className="simulator-panel sim-view-panel" aria-label="View options"><span className="eyebrow">VIEW</span><h1>Scene settings</h1>
       <label>Field<Dropdown disabled={Boolean(session.match)} label="Simulator field" value={fieldType} options={Object.entries(FIELDS).map(([value,label])=>({value,label}))} onChange={value=>{setFieldType(value);resetField()}}/></label>
       <label><input type="checkbox" checked={debug} onChange={e=>setDebug(e.target.checked)}/>Show colliders</label>
@@ -304,7 +409,7 @@ export default function ProjectSimulator({project,user,organizations,organizatio
       <label><input type="checkbox" checked={shadows} onChange={e=>setShadows(e.target.checked)}/>Detailed shadows</label>
       <p>Drag to orbit. Scroll or pinch to zoom.</p><small>{fps!==null?fps+' FPS':''}</small>
       <MatchPanel session={session} user={user} organizations={organizations} organizationIds={organizationIds} points={points}/>
-    </aside><section className="simulator-stage"><Canvas shadows={shadows} dpr={resolution} gl={{powerPreference:'high-performance',antialias:true}} camera={{position:[2.7,2.4,3.2],fov:52}}><Suspense fallback={<Loading/>}><World key={fieldType+'-'+reset+'-'+session.id+'-'+(session.match?.startedAt||0)} onScore={reportScore} network={session.network} players={session.players} userId={user?.uid} fieldType={fieldType} items={items} attachments={attachments} onPose={setPose} debug={debug} shadows={shadows} onFrameRate={reportFrameRate} model={model} config={config} control={control}/></Suspense></Canvas>
+    </aside><section className="simulator-stage"><Canvas shadows={shadows} dpr={resolution} gl={{powerPreference:'high-performance',antialias:true}} camera={{position:[2.7,2.4,3.2],fov:52}}><SceneCamera codingOpen={codingOpen}/><Suspense fallback={<Loading/>}><World key={fieldType+'-'+reset+'-'+session.id+'-'+(session.match?.startedAt||0)} onScore={reportScore} network={session.network} players={session.players} userId={user?.uid} fieldType={fieldType} items={items} attachments={attachments} onPose={setPose} debug={debug} shadows={shadows} onFrameRate={reportFrameRate} model={model} config={config} control={control}/></Suspense></Canvas>
       <div className="sim-scene-actions"><button disabled={Boolean(session.match)} onClick={resetField}>↺ Reset</button><span>X {pose.x.toFixed(2)} · Z {pose.z.toFixed(2)}</span></div>
 
     </section>

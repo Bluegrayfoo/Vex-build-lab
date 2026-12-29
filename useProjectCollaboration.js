@@ -1,6 +1,7 @@
+import {registerUpdateGuard} from './releaseSafety.js'
 import {writeAutosaveVersions} from './projectVersions.js'
 import {useCallback,useEffect,useRef,useState} from 'react'
-import {collection,deleteDoc,doc,onSnapshot,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
+import {collection,deleteDoc,doc,onSnapshot,runTransaction,serverTimestamp,setDoc} from './moderatedFirestore'
 import {db} from './firebase'
 import {newId} from './browserCompat'
 import {projectSaveData} from './projectSaveData'
@@ -65,6 +66,13 @@ export default function useProjectCollaboration({project,user,username,value,onR
   },[owner,project.id,user?.uid,username,disabled])
   useEffect(()=>{const state=engine.current;if(state){state.mode=mode;state.pointer=null;void state.presence()}},[mode])
   useEffect(()=>{engine.current?.capture()},[value])
+  useEffect(()=>registerUpdateGuard(`project:${owner}:${project.id}`,async()=>{
+    if(['simulator','code-running'].includes(currentMode.current))return false
+    if(disabled)return true
+    const state=engine.current;if(!state)return false
+    do{if(!await state.flush())return false}while(state.queue.length)
+    return !state.sending.length
+  }),[owner,project.id,disabled])
   const pointer=useCallback(point=>{
     const state=engine.current;if(!state)return
     state.pointer=point

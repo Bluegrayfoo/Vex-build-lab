@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, where } from 'firebase/firestore'
+import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, where } from './moderatedFirestore'
 import { db } from './firebase'
 import { TESTER_SETTINGS_PATH } from './testerAccess'
 

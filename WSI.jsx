@@ -1,5 +1,5 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react'
-import {doc,onSnapshot} from 'firebase/firestore'
+import {doc,onSnapshot} from './moderatedFirestore'
 import {watchAuth,loadAccount,checkAdmin,db} from './firebase'
 import {MAX_SCAN_BYTES,validateScan} from './wsiModel'
 import {scanStorage} from './wsiStorage'

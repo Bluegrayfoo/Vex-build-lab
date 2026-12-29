@@ -1,4 +1,4 @@
-import {collection,doc,getDoc,runTransaction,serverTimestamp} from 'firebase/firestore'
+import {collection,doc,getDoc,runTransaction,serverTimestamp} from './moderatedFirestore'
 import {db} from './firebase'
 import {projectSaveData} from './projectSaveData'
 

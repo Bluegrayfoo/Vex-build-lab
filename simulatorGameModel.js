@@ -1,5 +1,12 @@
 import goals from './generated/levelUpGoals.json' with {type:'json'}
 export const loadZone=color=>color==='blue'?[-.70,.11,-1.12]:[.70,.11,1.12]
+// Drop above bags already in the zone, including reserved landing positions
+// for other bags in flight. Gravity settles the new bag onto the stack.
+export function loadDropTarget(color,occupants=[]){
+ const target=loadZone(color)
+ for(const p of occupants)if(Math.abs(p.x-target[0])<.12&&Math.abs(p.z-target[2])<.12)target[1]=Math.max(target[1],p.y+.08)
+ return target
+}
 export const outsideBag=bag=>Math.abs(bag.position[2])>1.27
 export function loadArc(from,to,t){return from.map((v,i)=>v+(to[i]-v)*t+(i===1?Math.sin(Math.PI*t)*.48:0))}
 const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])

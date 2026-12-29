@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {db,markNotificationRead,watchAuth,watchNotifications,watchOrganizationMessages,watchOrganizations} from './firebase'
-import {doc,onSnapshot} from 'firebase/firestore'
+import {doc,onSnapshot} from './moderatedFirestore'
 import {watchClassItems} from './classroomFirebase'
 import {isVRPath,vrPath,updateVR} from './vrState'
 import {newMessages,notificationPath} from './notificationModel'

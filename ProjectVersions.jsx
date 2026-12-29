@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {collection,doc,limit,onSnapshot,orderBy,query} from 'firebase/firestore'
+import {collection,doc,limit,onSnapshot,orderBy,query} from './moderatedFirestore'
 import {db} from './firebase'
 import {saveProjectVersion,restoreProjectVersion} from './projectVersions.js'
 import './ProjectVersions.css'

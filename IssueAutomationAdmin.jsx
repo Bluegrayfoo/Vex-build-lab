@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {collection,doc,getDocs,onSnapshot,query,where,setDoc,updateDoc,serverTimestamp} from 'firebase/firestore'
+import {collection,doc,getDocs,onSnapshot,query,where,setDoc,updateDoc,serverTimestamp} from './moderatedFirestore'
 import {db,forwardIssueToCodex} from './firebase'
 export default function IssueAutomationAdmin({issues:allIssues=[],issueError=''}){
  const issues=allIssues.filter(issue=>issue.status!=='fixed')

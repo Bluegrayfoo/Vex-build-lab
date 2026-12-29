@@ -1590,3 +1590,33 @@ select{appearance:none;-webkit-appearance:none;border-radius:0;border:1px solid 
 .share-gallery-option{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;margin:24px 0 36px;border:1px solid var(--line);background:#fbfaf5}.share-gallery-option p{margin:8px 0 0}.share-gallery-option .primary{flex-shrink:0}@media(max-width:600px){.share-gallery-option{align-items:flex-start;flex-direction:column}}
 
 .store-free-part{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin:0 0 22px;border:1px solid #d8ac6b;border-left:5px solid #b85316;background:#fff1d6;color:#493015;line-height:1.5}.store-free-part strong{font:700 12px var(--mono);text-transform:uppercase}.store-free-part span{font-size:14px}
+
+/* Public homepage guide and real Basebot render. */
+.home .home-basebot{height:auto;min-width:0;margin:0;background:#e8e6df;border:1px solid var(--line);overflow:hidden;box-shadow:0 20px 55px #20232712}
+.home-basebot img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
+.home-basebot figcaption{display:flex;flex-direction:column;gap:7px;padding:20px 24px;background:#f4f2eb;border-top:1px solid var(--line);font-size:13px;color:#5f625f}.home-basebot figcaption b{font:700 12px var(--mono);letter-spacing:.12em;color:var(--ink)}
+.home-guide{padding-block:100px}.home-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:42px 0}.home-guide article{padding:28px;border:1px solid var(--line);background:#faf9f5}.home-guide h3{font-size:22px;margin:0 0 12px}.home-guide p{color:#5f625f;font-size:15px;line-height:1.75}.home-guide a{color:var(--red);font-weight:700;font-size:14px;text-decoration:none}.home-guide a:hover{text-decoration:underline}.home-guide details{padding:22px 0;border-bottom:1px solid var(--line)}.home-guide summary{font-weight:700;cursor:pointer}.home-guide details p{max-width:850px}.home :is(#how,#features,#documentation){scroll-margin-top:24px}
+@media(max-width:800px){.home-guide{padding-block:60px}.home-guide-grid{grid-template-columns:1fr}.home .home-basebot{height:auto}.home .hero-section{gap:36px}}
+
+.brand-logo{display:block;width:36px;height:36px;object-fit:contain;flex:none}.home .brand-logo{width:42px;height:42px}
+/* Homepage navigation shares one text baseline; Gallery keeps its visit badge. */
+.home .nav-links{align-items:center;gap:24px}
+.home .nav-links>a{display:inline-flex;align-items:center;justify-content:center;padding:12px 0;line-height:20px}
+.home .nav-links .gallery-tab{gap:0;padding:12px 0}
+.home .nav-links .gallery-new{right:-22px;top:-5px}
+
+/* Consistent, full-size navigation controls across signed-in pages. */
+button.navigation-back-button,
+a.gallery-back,
+a.gallery-back-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:10px 16px;border:1px solid currentColor;
+  border-radius:3px;background:var(--paper,#f4f2e9);color:#25282d;
+  font:600 12px var(--mono,monospace);text-decoration:none;white-space:nowrap;
+  cursor:pointer;flex-shrink:0;box-sizing:border-box;
+}
+button.navigation-back-button span {font:inherit;margin:0}
+.work-header button.navigation-back-button,
+.cl-header a.gallery-back {background:#34383f;color:#fff;border-color:#858a92}
+button.navigation-back-button:hover,a.gallery-back:hover,a.gallery-back-link:hover {filter:brightness(.92)}
+button.navigation-back-button:focus-visible,a.gallery-back:focus-visible,a.gallery-back-link:focus-visible {outline:3px solid var(--red,#f4432b);outline-offset:3px}

@@ -23,5 +23,5 @@ export function pendingReleases(data,currentId){
 }
 export function safeUpdatePage(path){
   // Keep editors, calls and forms running. The next safe page/open loads the update.
-  return !/(?:^|\/)(build|simulator|code|notebook|plan|board|whiteboard|chat|call|work|exercises|form|testers|@vr)(?:\/|$)/.test(path)
+  return !/(?:^|\/)(build|simulator|code|docs|notebook|plan|board|whiteboard|chat|call|work|exercises|form|testers|@vr)(?:\/|$)/.test(path)
 }

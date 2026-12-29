@@ -1,10 +1,12 @@
+import {completeAccess,verifyAccess} from './accessClient.js'
+import {createSessionGuard,requireVerifiedSession} from './sessionGuard.js'
 import { initializeApp } from 'firebase/app'
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore'
+import { createUserWithEmailAndPassword, getAuth, reload, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
+import { addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, getDocFromServer, getDocs, getFirestore, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from './moderatedFirestore'
 import { newId } from './browserCompat'
 import { projectSaveData } from './projectSaveData'
 import {issueQueueRequest} from './issueQueue'
-import { runTransaction } from 'firebase/firestore'
+import { runTransaction } from './moderatedFirestore'
 import { meetingInvitationPatch } from './meetingInvites'
 
 import { firebaseConfig } from './firebaseConfig'
@@ -16,33 +18,76 @@ export const USER_QUOTA_BYTES = 1024 ** 3
 const ADMIN_DOC_ID = 'UmCuhyWNA94CA1PhAtta'
 const accountEmail = (username) => `${username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '')}@users.gb-vex-build-lab.invalid`
 
-export const watchAuth = (callback) => onAuthStateChanged(auth, callback)
+let registrationPending = false
+const profileVerifiedAt=new Map()
+const accountDeleted = () => Object.assign(new Error('This account has been deleted or disabled. Please sign in with an active account.'), {code:'account/deleted'})
+async function verifyActiveAccount(user,waitForEnrollment=true) {
+  while(waitForEnrollment&&registrationPending)await new Promise(resolve=>setTimeout(resolve,50))
+  // These independent server checks need not wait on each other's round trips.
+  const identity=Promise.all([reload(user),user.getIdToken(true)])
+  if(Date.now()-(profileVerifiedAt.get(user.uid)||0)<300000){await identity;return}
+  const [,revoked,profile]=await Promise.all([identity,
+    getDocFromServer(doc(db,'deletedAccounts',user.uid)),
+    getDocFromServer(doc(db,'users',user.uid)),verifyAccess(db,user)])
+  if(!profile.exists()||profile.data().deletedAt||profile.data().disabled===true||revoked.exists())throw accountDeleted()
+  profileVerifiedAt.set(user.uid,Date.now())
+  return profile
+}
+const guardedSession=createSessionGuard({
+  subscribeAuth:callback=>onAuthStateChanged(auth,callback),verify:verifyActiveAccount,
+  observe:(user,notify)=>{
+    const changed=()=>{profileVerifiedAt.delete(user.uid);notify()}
+    const stops=[onSnapshot(doc(db,'users',user.uid),{includeMetadataChanges:true},s=>{if(!s.metadata.fromCache&&!s.metadata.hasPendingWrites&&(!s.exists()||s.data()?.disabled||s.data()?.deletedAt))changed()},changed),
+      onSnapshot(doc(db,'deletedAccounts',user.uid),s=>{if(!s.metadata.fromCache&&s.exists())changed()},changed),
+      onSnapshot(doc(db,'accessPolicy','current'),s=>{if(!s.metadata.fromCache)changed()},changed),
+      onSnapshot(doc(db,'accessGrants',user.uid),s=>{if(!s.metadata.fromCache&&!s.metadata.hasPendingWrites)changed()},changed)]
+    return()=>stops.forEach(stop=>stop())
+  },
+  logout:async user=>{profileVerifiedAt.delete(user.uid);if(auth.currentUser?.uid===user.uid)await signOut(auth)},
+  onRejected:error=>{const message=error.code==='access/required'?error.message:'Your account is no longer active. Please sign in again.';try{localStorage.removeItem('vex-release-user');sessionStorage.setItem('vex-session-message',message)}catch{};if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('vex-session-rejected',{detail:message}))}
+})
+export const watchAuth = callback => guardedSession.subscribe(callback)
+if(typeof window!=='undefined'){
+  window.addEventListener('focus',()=>void guardedSession.check())
+  window.addEventListener('online',()=>void guardedSession.check())
+  setInterval(()=>void guardedSession.check(),30000)
+}
 export const watchBuildLabSettings = (callback, onError) => onSnapshot(
   doc(db, 'blsettings', 'set'),
   snapshot => callback({ offline: Boolean(snapshot.data()?.offline) }),
   onError,
 )
-export const registerUser = async (username, password) => {
+export const registerUser = async (username, password, accessOptions) => {
   const clean = username.trim().toLowerCase()
   const displayUsername = username.trim()
   if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(clean)) throw new Error('Use 3–24 letters, numbers, dots, dashes, or underscores.')
+  registrationPending = true
+  let createdUser
+  try {
   const credential = await createUserWithEmailAndPassword(auth, accountEmail(clean), password)
+  createdUser=credential.user
   await setDoc(doc(db, 'users', credential.user.uid), { username: displayUsername, loginUsername: clean, usedBytes: 0, quotaBytes: USER_QUOTA_BYTES, createdAt: serverTimestamp() })
+  await completeAccess(db,credential.user,accessOptions)
+  await verifyActiveAccount(credential.user,false)
+  registrationPending=false
+  await requireVerifiedSession(guardedSession,credential.user)
   return credential.user
+  } catch(error){if(createdUser&&auth.currentUser?.uid===createdUser.uid)await signOut(auth);throw error} finally { registrationPending = false }
 }
-export const loginUser = async (username, password) => {
-  const typedUsername = username.trim()
-  const credential = await signInWithEmailAndPassword(auth, accountEmail(username), password)
-  const accountRef = doc(db, 'users', credential.user.uid)
-  const accountSnapshot = await getDoc(accountRef)
-  const organizationIds = Array.isArray(accountSnapshot.data()?.organizationIds) ? accountSnapshot.data().organizationIds : []
-  const displayUsername = accountSnapshot.data()?.username || typedUsername
-  const loginUsername = accountSnapshot.data()?.loginUsername || typedUsername.toLowerCase()
-  const batch = writeBatch(db)
-  batch.set(accountRef, { username: displayUsername, loginUsername }, { merge: true })
-  organizationIds.forEach(organizationId => batch.set(doc(db, 'organizations', organizationId, 'members', credential.user.uid), { uid: credential.user.uid, username: displayUsername }, { merge: true }))
-  await batch.commit()
-  return credential.user
+export const loginUser = async (username, password, accessOptions) => {
+  registrationPending=true
+  let signingInUser
+  try {
+    const credential = await signInWithEmailAndPassword(auth, username.includes('@') ? username.trim() : accountEmail(username), password)
+    signingInUser=credential.user
+    profileVerifiedAt.delete(credential.user.uid)
+    await completeAccess(db,credential.user,accessOptions)
+    await verifyActiveAccount(credential.user,false)
+    registrationPending=false
+    await requireVerifiedSession(guardedSession,credential.user)
+    return credential.user
+  }catch(error){if(signingInUser&&auth.currentUser?.uid===signingInUser.uid)await signOut(auth);throw error}
+  finally{registrationPending=false}
 }
 export const logoutUser = () => signOut(auth)
 export const loadProjects = async (uid) => (await getDocs(collection(db, 'users', uid, 'projects'))).docs.map(snapshot => ({ id: snapshot.id, ...snapshot.data() }))
@@ -121,11 +166,12 @@ export const loadAccount = async (uid) => {
   return snapshot.exists() ? snapshot.data() : null
 }
 export const ensureAccountIdentity = async (user, account) => {
+  if(!account||account.disabled||account.deletedAt)throw accountDeleted()
   const authUsername = user.email?.endsWith('@users.gb-vex-build-lab.invalid') ? user.email.split('@')[0] : ''
   const username = account?.username || authUsername
   const loginUsername = account?.loginUsername || username.trim().toLowerCase()
   if (!username && !loginUsername) return account
-  await setDoc(doc(db, 'users', user.uid), { username, loginUsername }, { merge: true })
+  if(account.username!==username||account.loginUsername!==loginUsername)await updateDoc(doc(db, 'users', user.uid), { username, loginUsername })
   return { ...account, username, loginUsername }
 }
 export const checkAdmin = async (user, account) => {
@@ -444,7 +490,7 @@ export const joinOrganization = async (user, username, organizationId, code) => 
   await batch.commit()
 }
 export const watchOrganizationMembers = (organizationId, callback, onError) => onSnapshot(collection(db, 'organizations', organizationId, 'members'), snapshot => callback(snapshot.docs.map(item => item.data()).sort((a, b) => a.username.localeCompare(b.username))), onError)
-export const setMemberPresence = (organizationId, user, username, status) => setDoc(doc(db, 'organizations', organizationId, 'members', user.uid), { uid: user.uid, username, presence: status, lastSeenAt: serverTimestamp() }, { merge: true })
+export const setMemberPresence = (organizationId, user, username, status) => updateDoc(doc(db, 'organizations', organizationId, 'members', user.uid), { username, presence: status, lastSeenAt: serverTimestamp() })
 export const watchOrganizationMessages = (organizationId, callback, onError) => onSnapshot(collection(db, 'organizations', organizationId, 'messages'), snapshot => callback(snapshot.docs.map(item => ({ id: item.id, ...item.data() })).sort((a, b) => (a.createdAt?.seconds ?? 0) - (b.createdAt?.seconds ?? 0))), onError)
 export const sendOrganizationMessage = (organizationId, message) => addDoc(collection(db, 'organizations', organizationId, 'messages'), { ...message, createdAt: serverTimestamp() })
 export const watchWhiteboardItems = (organizationId, callback, onError) => onSnapshot(collection(db, 'organizations', organizationId, 'whiteboard'), snapshot => callback(snapshot.docs.map(item => ({ id: item.id, ...item.data() })).sort((a, b) => (a.createdAtClient ?? 0) - (b.createdAtClient ?? 0))), onError)

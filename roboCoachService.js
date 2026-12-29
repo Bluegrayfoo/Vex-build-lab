@@ -1,4 +1,4 @@
-import {doc,getDoc,onSnapshot,runTransaction,serverTimestamp} from 'firebase/firestore'
+import {doc,getDoc,onSnapshot,runTransaction,serverTimestamp} from './moderatedFirestore'
 import {db} from './firebase'
 import {watchCoachRequest} from './roboCoachRequestWatch.js'
 export async function requestCoachPlan({user,tokens,assembly,signal,conversation=[]}){

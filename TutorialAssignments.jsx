@@ -1,5 +1,5 @@
 import {createContext,useContext,useEffect,useState} from 'react'
-import {collection,doc,getDocFromServer,getDocs,serverTimestamp,writeBatch,runTransaction} from 'firebase/firestore'
+import {collection,doc,getDocFromServer,getDocs,serverTimestamp,writeBatch,runTransaction} from './moderatedFirestore'
 import {db} from './firebase'
 import {tourSteps,TUTORIAL_VERSION} from './tutorialLessons'
 import {newId} from './browserCompat'

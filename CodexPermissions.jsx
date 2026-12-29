@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot, serverTimestamp, updateDoc } from 'firebase/firestore'
+import { doc, onSnapshot, serverTimestamp, updateDoc } from './moderatedFirestore'
 import { db } from './firebase'
 import { isAdminAdminIdentity, normalizeTesters } from './testerAccess'
 

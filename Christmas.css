@@ -1,0 +1,121 @@
+/* Christmas chrome preserves model colors and white document pages. */
+html.christmas {--red:#bd403d;--cream:#153a32;--ink:#f4f3e8;--line:#42645b;background:#0a1924}
+/* Night edition: dark surfaces throughout, with neutral document content and true part colors. */
+.christmas body { color:#f4f3e8; background:#0a1924 url('/decorations/winter-forest.svg') center bottom/cover fixed no-repeat; }
+.christmas #root { padding-top:68px; min-height:100dvh; }
+.christmas :is(.home,.account-page,.changelog-page,.classroom,.studio,.cl-directory,.public-gallery,.gallery-view) { background:transparent; color:#f4f3e8; }
+.christmas :is(.workspace,.meeting-room-page,.chat-page,.nb-editor) { height:calc(100dvh - 68px); min-height:0; }
+.christmas .account-page { min-height:calc(100dvh - 68px); }
+.christmas :is(.studio-inner,.cl-content,.cl-workspace,.workspace-settings,.store-studio,.nb-library,.gantt-page,.exomake-page) { color:#f4f3e8; background-color:#102d2de8; }
+.christmas :is(.account-card,.cl-card,.cl-class-card,.cl-assignment,.cl-notice,.project-card,.store-card,.exercise-card,.changelog-list article,.release-list>li,.release-current,.nb-inspector,.nb-filmstrip,.nb-toolbar,.nb-editor-header,.nb-library-heading,.nb-library-tools,.nb-notebook-grid>article,.gallery-card,.gallery-detail,.cl-replies,.cl-reply) { color:#f4f3e8!important; background-color:#193d39!important; border-color:#42645b!important; }
+.christmas :is(.studio-tab-sidebar,.parts-panel,.steps-panel,.chat-sidebar,.chat-main,.meeting-chat,.canvas-toolbar,.workspace-mode-toggle,.nb-stage,.nb-work-area) { background-color:#112e2c!important; color:#f4f3e8!important; border-color:#42645b!important; }
+.christmas :is(.parts-grid>button,.build-step,.step-card,.add-step,.store-free-part,.cl-feature-card,.feature-section,.feature-inner,.stats,.footer) { background-color:#20463e; color:#f4f3e8; border-color:#638075; }
+.christmas :is(.parts-grid>button.selected,.studio-tab-sidebar button.active,.studio-tab-sidebar a.active) { background:#963c3c!important; color:white!important; }
+.christmas :is(.parts-grid>button>span:last-child,.studio-tab-sidebar button,.studio-tab-sidebar a,.categories button,.canvas-status,.back,.nav a,.account-switch,.hero-copy>p,.cl-empty,.nb-muted,.nb-help,.workspace-settings p,.release-settings p,.store-hero p,.store-card small,.project-card p,.cl-header-title span) { color:#c2d8d0; }
+.christmas :is(.brand,.account-card h1,.store-hero h2,.workspace-settings h1,.workspace-settings h2,.cl-heading h1,.cl-class-card h2,.changelog-inner h1,.gallery-heading h1,.nb-library h1) { color:#fff2ce; }
+.christmas :is(.eyebrow,.cl-heading>span,.categories button.active,.hero-copy h1 em,.text-link,.classroom a) { color:#efd58e; }
+.christmas :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea,select,.dropdown-trigger,.dropdown-menu,.nb-dialog,.organization-dialog,.share-dialog) { background-color:#102c2b!important; color:#fff5df!important; border-color:#648879!important; }
+.christmas :is(input,textarea)::placeholder { color:#aabfb5; opacity:1; }
+.christmas .dropdown-menu>button { color:#edf3e9; }
+.christmas .dropdown-menu>button:hover { background:#345e51; color:white; }
+.christmas :is(button,a,input,textarea,select):focus-visible { outline:2px solid #f3d385; outline-offset:3px; }
+.christmas .store-free-part { border-left-color:#edc875; background:#294a3a; color:#fff0bc; }
+.christmas :is(.cl-header,.work-header,.studio-header) { background-color:#102b2a; }
+.christmas .fusion-toolbar { background-color:#23473e; }
+.christmas :is(.panel-title,.cl-tabs,.nb-page-bar) { background:#183a34; border-color:#42645b; color:#f1eee0; }
+.christmas .parts-grid>button { border-color:#4b7161; }
+.christmas .parts-grid>button:hover { background:#315a4e; }
+.christmas :is(.step-main,.rename-step,.delete-step,.select-step-parts,.work-note,.store-card strong,.gallery-card h2,.project-card h3) { color:#edf3e9; }
+.christmas :is(.step-main,.select-step-parts) { background:transparent; }
+.christmas :is(.step-main small,.release-list small,.cl-class-card>span) { color:#b4cbbd; }
+
+.christmas :is(.work-header,.studio-header,.cl-header,.meeting-header,.chat-header,.whiteboard-header,.magic-header){background:#102b2a;color:#fff5df;border-bottom-color:#d5b66e}
+.christmas :is(.work-header,.studio-header,.cl-header) .brand{color:#fff5df}
+.christmas .cl-header-title::after{content:'CHRISTMAS BUILD LAB';display:block;color:#edcc86;font:600 10px/1.6 var(--mono,monospace);letter-spacing:.12em}
+.christmas .cl-tabs{background:#14382f;color:#f4f3e8}
+.christmas .cl-tabs :is(a,button){color:#d7e8df}
+.christmas .cl-tabs .active{background:#a93635;color:white}
+.christmas .project-grid>article{background:#193d39;color:#fff5df;border-color:#42645b}
+.christmas .project-open{color:inherit}
+.christmas .project-open :is(span,small){color:#c2d8d0}
+.christmas :is(.docs-editing,.docs-editor,.nb-slide){color:#25282d}
+.christmas-decorations{display:none}
+.christmas .christmas-decorations{display:block;position:fixed;inset:0;z-index:1050;pointer-events:none;overflow:hidden}
+.christmas-garland{position:absolute;top:0;left:0;width:100%;height:68px;filter:drop-shadow(0 3px 3px #0006)}
+.christmas-light{animation:christmas-twinkle 3s ease-in-out infinite alternate}
+.christmas-ornament{transform-box:fill-box;transform-origin:top center;animation:christmas-sway 5s ease-in-out infinite alternate}
+.christmas-snow{position:absolute;top:-16px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;background:#fff;box-shadow:0 0 5px #e6f4ff99;opacity:0;animation:christmas-snowfall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes christmas-twinkle{from{opacity:.45}to{opacity:1}}
+@keyframes christmas-sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes christmas-snowfall{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.6}90%{opacity:.5}100%{transform:translate3d(32px,105vh,0);opacity:0}}
+@media(max-width:700px){.christmas-snow:nth-child(n+13){display:none}}
+@media(prefers-reduced-motion:reduce){.christmas-decorations *{animation:none!important}.christmas-snow{display:none}}
+@media print{.christmas-decorations{display:none!important}.christmas #root{padding-top:0}.christmas body{background:white;color:black}}
+
+/* Shared page chrome, including modules loaded after the initial app bundle. */
+.christmas :is(.docs-sky,.testers-shell,.testers-gate,.rate-form-page,.nb-entry,.nb-public,.code-studio-dark,.whiteboard-page,.meeting-start-page,.meeting-page,.chat-page,.changelog-page){background:#102d2de8!important;color:#f4f3e8}
+.christmas .docs-sky{background:#0a1924 url('/decorations/winter-forest.svg') center bottom/cover fixed!important}
+.christmas :is(.docs-heading,.docs-editor-heading,.docs-tools,.code-studio-bar,.code-studio-tools,.testers-topbar,.meeting-controls,.chat-header,.whiteboard-header,.cl-call-actions){background:#102b2a!important;color:#fff5df!important;border-color:#d5b66e!important}
+.christmas :is(.analysis-panel,.sim-view-panel,.sim-coding-panel,.sim-devices,.electronics-connections-panel,.electronics-connections-content,.testers-sidebar,.testers-panel,.testers-gate-card,.testers-composer,.docs-outline,.moderation-admin,.notebook-responses-admin,.issue-inbox,.changelog-admin,.nb-entry-form,.nb-entry-question,.meeting-invite-dialog,.robocoach,.robocoach-panel,.project-versions,.rate-question,.rate-cover,.rate-thanks){background:#193d39!important;color:#f4f3e8!important;border-color:#42645b!important}
+.christmas :is(.docs-card,.docs-library-actions,.nb-guest-drafts,.cl-invite,.cl-banner,.cl-pre,.testers-overview,.testers-chat-context,.code-physical-panel,.code-info,.code-studio-empty){background:#20463e!important;color:#f4f3e8!important;border-color:#638075!important}
+.christmas :is(.docs-card-open,.docs-card-delete,.docs-heading a,.docs-editor-heading button,.docs-tools button,.docs-library-actions button,.nb-library button,.nb-editor-header button,.nb-toolbar button,.testers-nav-label,.testers-profile,.testers-help,.testers-page-heading,.testers-panel-heading,.analysis-panel p,.sim-view-panel label,.code-studio-bar button,.cl-quiet){color:#f4f3e8!important}
+.christmas :is(.docs-tools button,.docs-editor-heading button,.docs-library-actions button,.nb-library button,.nb-editor-header button,.nb-toolbar button){background:#23473e;border-color:#638075}
+.christmas :is(.docs-welcome,.docs-empty,.docs-note,.docs-library h1,.rate-question h1,.rate-cover h1,.testers-main h1,.testers-main h2,.moderation-admin h2,.notebook-responses-admin h2){color:#fff2ce}
+.christmas :is(.docs-writing,.docs-editing,.code-python-pane,.sim-coding-view,.meeting-layout,.meeting-stage,.chat-layout,.whiteboard-layout){background:#112e2c!important;color:#f4f3e8}
+.christmas :is(.moderation-table,.notebook-responses-admin table,.issue-inbox article,.testers-user-message,.testers-codex-message){background:#20463e;color:#f4f3e8;border-color:#638075}
+.christmas :is(.moderation-table,.notebook-responses-admin table) :is(th,td){background:#193d39;color:#f4f3e8;border-color:#638075}
+.christmas .granola-editor :is(.topBar,.workspaceShell,.vexCategoryRail,.blockPalette,.vexRightPanel,.rightPanelHeader,.brainCard,.addDeviceCard,.consoleBox,.codeViewer){background-color:#15382f!important;color:#f4f3e8!important;border-color:#42645b!important}
+.christmas :is(.docs-editor,.code-studio-dark,.testers-shell,.rate-form-page,.nb-entry){min-height:calc(100dvh - 68px)}
+.christmas :is(.docs-editing,.code-studio-dark,.testers-shell){height:calc(100dvh - 68px)}
+/* Writing surfaces, drawings, code tokens and robot materials keep their own colors. */
+.christmas :is(.docs-paper,.nb-page){background:white!important;color:#25282d!important}
+.christmas .docs-paper :is(input,textarea){background:white!important;color:#25282d!important}
+@media print{.christmas :is(.docs-paper,.nb-page){box-shadow:none!important}.christmas :is(.docs-editing,.nb-editor){height:auto;min-height:0}}
+
+/* Keep the decoration strip inside the viewport budget, not above a full-height page. */
+.christmas #root{box-sizing:border-box}
+.christmas .classroom.cl-open{height:calc(100dvh - 68px);min-height:0}
+.christmas .studio-embedded{min-height:0}
+.christmas .workspace{box-sizing:border-box;height:calc(100dvh - 68px);min-height:0}
+.christmas .work-header{flex-shrink:0}
+/* Explicit foreground/background pairs for the open-project controls. */
+.christmas :is(.primary,.nav-cta){background:#a52d35;color:#fff}
+.christmas .workspace :is(.parts-count,.catalog-source,.project-name span){color:#cbded4}
+.christmas .workspace .panel-title{color:#fff4db;background:#183a34}
+.christmas .workspace .panel-title button{color:#fff4db}
+.christmas .workspace .part-card{background:#eeece6;border-color:#b9c5ba;color:#192d27}
+.christmas .workspace .part-card.selected{background:#fff8df;border:2px solid #d3a94d;color:#192d27}
+.christmas .workspace .part-select,.christmas .workspace .part-select>span{color:#192d27!important}
+.christmas .workspace .step-card{background:#20463e!important;color:#f5f4e9;border-color:#638075}
+.christmas .workspace .step-card.active{background:#315e4e!important;border-left-color:#f0cc79}
+.christmas .workspace :is(.step-main,.step-main strong,.rename-step,.delete-step,.select-step-parts,.add-step){color:#f5f4e9!important}
+.christmas .workspace .step-main>b{color:#f0cc79}
+.christmas .workspace .step-main small{color:#d0e1d6}
+.christmas .workspace .delete-step:disabled{color:#b0bfb7!important;opacity:.65}
+.christmas .workspace .canvas-status{background:#102b2aee;color:#fff5df;border-radius:3px;padding:4px 6px;box-sizing:border-box}
+.christmas .workspace .canvas-wrap .fusion-toolbar.canvas-toolbar{background:#23473e!important;border-bottom-color:#d5b66e!important}
+.christmas .workspace .canvas-wrap .fusion-command{color:#fff5df!important}
+.christmas .workspace .canvas-wrap .fusion-command.active{box-shadow:inset 0 -3px 0 #f0cc79!important}
+.christmas .workspace .workspace-mode-toggle button[aria-pressed=true]{background:#a52d35;color:#fff}
+
+/* Pair every secondary surface with its foreground, including lazy-loaded dialogs. */
+.christmas :is(.access-options,.brain-pairing,.brain-test,.access-admin,.access-code,.tutorial-dialog,.report-dialog,.organization-chat,.gallery-export,.version-restore-backdrop aside,.robocoach-picker,.global-notifications section,.global-notifications aside,.magic-mode,.magic-controls,.magic-guide,.nb-create,.nb-explore,.nb-model-controls,.nb-model-fallback,.nb-entry>header,.nb-evidence article,.docs-delete-dialog,.docs-link-status,.share-dialog,.organization-dialog,.nb-dialog){background:#193d39!important;color:#f4f3e8!important;border-color:#638075!important}
+.christmas :is(.access-options,.brain-pairing,.brain-test,.access-admin,.access-code,.tutorial-dialog,.report-dialog,.organization-dialog,.organization-chat,.gallery-export,.version-restore-backdrop aside,.robocoach-picker,.global-notifications section,.global-notifications aside,.magic-controls,.magic-guide,.nb-create,.nb-explore,.nb-model-controls,.nb-model-fallback,.nb-dialog) :is(p,label,legend,h2,h3,h4,output){color:#f4f3e8}
+.christmas :is(.access-options small,.brain-signin small,.access-admin small,.project-versions small,.project-versions p,.robocoach small,.magic-guide small,.nb-explore small,.nb-model-controls span,.nb-entry>header p){color:#cbded4!important}
+.christmas :is(.access-options,.access-admin,.tutorial-dialog,.report-dialog,.organization-dialog,.gallery-export,.version-restore-backdrop aside,.robocoach-picker,.global-notifications section,.global-notifications aside,.magic-controls,.nb-dialog,.nb-model-controls,.nb-inspector,.nb-entry>nav) button{background:#285346;color:#fff5df;border-color:#7c9e8e}
+.christmas :is(.access-options,.access-admin,.tutorial-dialog,.report-dialog,.organization-dialog,.gallery-export,.version-restore-backdrop aside,.robocoach-picker,.global-notifications section,.global-notifications aside,.magic-controls,.nb-dialog,.nb-model-controls,.nb-inspector,.nb-entry>nav) button:hover{background:#356b58;color:#fff}
+.christmas :is(.account-error,.access-options [role=alert],.access-admin [role=alert],.brain-signin [role=alert],.issue-error,.nb-error,.gallery-export [role=alert]){background:#47282a;color:#ffd4ca!important;border-color:#c98276}
+.christmas :is(.parts-search,.canvas-toolbar .angle-readout,.tutorial-steps p,.nb-entry>nav b){background:#20463e;color:#f4f3e8}
+.christmas .workspace :is(.workspace-tutorial,.new-tools-tutorial){background:#f8f7f2!important;color:#202733!important}
+.christmas .workspace :is(.workspace-tutorial,.new-tools-tutorial) :is(p,label,small,h2,h3){color:#202733}
+.christmas .workspace :is(.workspace-tutorial,.new-tools-tutorial) button{background:#285346;color:#fff5df}
+.christmas :is(.required-tutorial,.required-tutorial-loading,.repair-bench,.electronics-port-tip){background:#f8f7f2;color:#202733}
+.christmas .nb-dialog :is(small,.nb-muted,.nb-help){color:#cbded4!important}
+.christmas .nb-entry>nav button[aria-current=step]{background:#355c4e;color:#fff2ce;border-color:#efd58e}
+.christmas :is(.store-hero,.store-toolbar,.store-message,.store-buy-dialog,.store-product-dialog,.chat-messages,.chat-main>header,.chat-compose,.meeting-chat article,.build-code-projects,.build-code-palette,.build-code-output,.magic-caution){background:#193d39;color:#f4f3e8;border-color:#638075}
+.christmas :is(.chat-messages article,.chat-messages article.mine,.meeting-member-grid button){background:#285346;color:#fff5df;border-color:#7c9e8e}
+.christmas :is(.store-hero,.store-message,.store-buy-dialog,.store-product-dialog,.chat-messages article,.meeting-chat article,.build-code-output,.magic-caution) :is(p,label,small,h2,h3,strong){color:#f4f3e8}
+.christmas :is(.store-product-preview,.store-card img){background:#f8f7f2;color:#202733}
+.christmas :is(.store-card,.store-admin,.store-buy-dialog,.store-product-dialog) button.primary{background:#a52d35;color:#fff}
+.christmas .store-capacity.full{background:#47282a;color:#ffd4ca}
+.christmas :is(.meeting-controls .danger,.meeting-end){background:#a52d35;color:#fff}

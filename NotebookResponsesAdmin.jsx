@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { collectionGroup, doc, getDoc, onSnapshot } from 'firebase/firestore'
+import { collectionGroup, doc, getDoc, onSnapshot } from './moderatedFirestore'
 import { db } from './firebase'
 import './NotebookResponsesAdmin.css'
 

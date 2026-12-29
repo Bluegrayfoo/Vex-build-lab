@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {addDoc,collection,deleteDoc,doc,onSnapshot,serverTimestamp,updateDoc} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,onSnapshot,serverTimestamp,updateDoc} from './moderatedFirestore'
 import {db} from './firebase'
 import {resourceUrl} from './classroomModel'
 const empty={title:'',body:'',background:'',buttons:[]}

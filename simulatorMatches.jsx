@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {collection,doc,getDocs,onSnapshot,query,where,setDoc,updateDoc,writeBatch,serverTimestamp} from 'firebase/firestore'
+import {collection,doc,getDocs,onSnapshot,query,where,setDoc,updateDoc,writeBatch,serverTimestamp} from './moderatedFirestore'
 import {db,watchAuth,watchOrganizationMembers} from './firebase'
 import {startCallRingtone} from './callRingtone'
 import './SimulatorGame.css'

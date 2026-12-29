@@ -1,6 +1,7 @@
+import HoleAlignmentOverlay from './HoleAlignmentOverlay'
 import AlignmentOverlay from "./AlignmentOverlay"
-import {collectPartBounds} from './partBounds'
-import {useHalloweenTheme} from "./seasonalTheme"
+import {collectPartBounds,axisAlignedSelectionBox} from './partBounds'
+import {useSeasonalTheme} from "./seasonalTheme"
 import { rubberBandCurve } from './rubberBand'
 import { partAppearance } from './partAppearance'
 import ViewCube from './ViewCube'
@@ -19,6 +20,7 @@ import generatedSnapPoints from './generated/snapPoints.json'
 import officialSnapPoints from './generated/officialIqSnapPoints.json'
 import officialCadSnapPoints from './generated/officialCadSnapPoints.json'
 import connectorContacts from './generated/connectorContacts.json'
+import standoffConnectorHoles from './generated/standoffConnectorHoles.json'
 import partsCatalog from './partsCatalog'
 import MeasureTools from './MeasureTools'
 import { partRaycast } from './partInteraction'
@@ -78,7 +80,7 @@ const snapReferenceForAxis = (axis) => {
 
 const isPinPart = (item) => /connector pin|idler pin|capped connector pin/i.test(item.name)
 const isShaftConnector = (item) => /shaft/i.test(item.name) && !/shaft spacer|shaft collar/i.test(item.name)
-const isStandoff = (item) => /standoff/i.test(item.name)
+const isStandoff = (item) => /standoff/i.test(item.name) && !/connector/i.test(item.name)
 const isMaleConnector = (item) => isPinPart(item) || isShaftConnector(item) || isStandoff(item)
 const isCatalogConnector = (item) => /connecters-v2-arranged-\d+\.stl/.test(item.model ?? '')
 const hasBuiltInPins = (item) => isCatalogConnector(item) || /traction link|intake flap/i.test(item.name)
@@ -252,17 +254,6 @@ const malePointMm = (type, face, axis, depth = 5.28) => {
   }
 }
 const NAMED_MALE_POINTS = {
-  '90° Standoff Connector': [
-    malePointMm('pin', [5.26, 0, 0], [1, 0, 0]),
-    malePointMm('pin', [0, 2.37, 0], [0, 1, 0]),
-  ],
-  'End Standoff Connector': [
-    malePointMm('pin', [0, 0, 2.62], [0, 0, 1]),
-  ],
-  'Mini Standoff Connector': [
-    malePointMm('pin', [-0.91, 0, 0], [-1, 0, 0]),
-    malePointMm('pin', [0.91, 0, 0], [1, 0, 0]),
-  ],
   '0.5x Pitch Standoff Extender': [
     malePointMm('pin', [0, 0, -0.52], [0, 0, -1]),
     malePointMm('pin', [0, 0, 0.52], [0, 0, 1]),
@@ -671,7 +662,10 @@ export const connectionPoints = (item, pins) => {
       point.depth ?? PLATE_STEP,
       point.up ? new Vector3(...point.up) : null,
     ))
-  const cad = officialCadSnapPoints[item.model]
+  // Legacy standoff accessory meshes are receivers, not split-pin bodies.
+  // These bore axes are registered from matching CAD and checked against the
+  // normalized STL; the End connector's cross-hole is measured directly.
+  const cad = standoffConnectorHoles[item.model] ?? officialCadSnapPoints[item.model]
   if (cad?.length) {
     const points = cad.filter(point => pins ? isMaleSnapType(point.type) : !isMaleSnapType(point.type)).map(point => {
     const local = new Vector3(...point.position).multiplyScalar(item.scale)
@@ -1202,22 +1196,42 @@ function VerticalHandle({ position, itemPosition, onMove, onCommit, onDragChange
   )
 }
 
-function SelectionFrame({ item, angle, draggingAxis, onRotate, onCommit, onDragChange, onMove, onMoveCommit }) {
+function useLocalSelectionBounds(item,geometryRef){
+  const [bounds,setBounds]=useState(null)
+  useEffect(()=>{
+    let frame,attempts=0
+    const measure=()=>{
+      const root=geometryRef?.current
+      root?.updateWorldMatrix(true,true)
+      const next=root&&collectPartBounds(root,new Set([item.id]))[item.id]
+      if(next)setBounds(next)
+      else if(++attempts<120)frame=requestAnimationFrame(measure)
+    }
+    measure();return()=>cancelAnimationFrame(frame)
+  },[geometryRef,item.id,item.model,item.scale])
+  const fallback=visualDimensions(item).map(v=>v*item.scale)
+  return axisAlignedSelectionBox(bounds?.localMin||fallback.map(v=>-v/2),bounds?.localMax||fallback.map(v=>v/2),item.rotation)
+}
+
+function SelectionFrame({ geometryRef, item, angle, draggingAxis, onRotate, onCommit, onDragChange, onMove, onMoveCommit }) {
   const pivot = useRef()
+  const frame = useLocalSelectionBounds(item,geometryRef)
   const size = visualDimensions(item).map(value => Math.max(.35, value * item.scale + .2))
-  const corners = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * size[0] / 2, y * size[1] / 2, z * size[2] / 2])))
+  const corners = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * frame.size[0] / 2, y * frame.size[1] / 2, z * frame.size[2] / 2])))
   const offset = .38
   const guideRadius = Math.max(...size) * .62 + .32
   return (
     <group ref={pivot}>
-      <group rotation={item.rotation}>
-        <mesh><boxGeometry args={size} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /><Edges color="#21c5ee" lineWidth={2.4} /></mesh>
+      <group position={frame.center}>
+        <mesh raycast={()=>null}><boxGeometry args={frame.size} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /><Edges color="#21c5ee" lineWidth={2.4} /></mesh>
         {corners.map((position, index) => <mesh key={index} position={position}><boxGeometry args={[.13, .13, .13]} /><meshBasicMaterial color="#ffffff" /><Edges color="#26343a" lineWidth={1.8} /></mesh>)}
+      </group>
+      <VerticalHandle position={[frame.center[0], frame.center[1] + frame.size[1] / 2 + .75, frame.center[2]]} itemPosition={item.position} onMove={onMove} onCommit={onMoveCommit} onDragChange={(active) => onDragChange(active, -1, 0)} />
+      <group rotation={item.rotation}>
         {/* Axis anchors, matching Tinkercad: left end, centered above, right end. */}
         <ArcHandle axis={0} position={[-size[0] / 2 - offset, 0, 0]} rotation={[0, Math.PI / 2, 0]} itemRotation={item.rotation} pivotRef={pivot} onRotate={onRotate} onCommit={onCommit} onDragChange={onDragChange} />
         <ArcHandle axis={2} position={[0, size[1] / 2 + offset, 0]} rotation={[0, 0, 0]} itemRotation={item.rotation} pivotRef={pivot} onRotate={onRotate} onCommit={onCommit} onDragChange={onDragChange} />
         <ArcHandle axis={1} position={[size[0] / 2 + offset, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} itemRotation={item.rotation} pivotRef={pivot} onRotate={onRotate} onCommit={onCommit} onDragChange={onDragChange} />
-        <VerticalHandle position={[0, size[1] / 2 + .75, 0]} itemPosition={item.position} onMove={onMove} onCommit={onMoveCommit} onDragChange={(active) => onDragChange(active, -1, 0)} />
       </group>
       {Number.isInteger(draggingAxis) && draggingAxis >= 0 && <group rotation={item.rotation}><RotationGuide axis={draggingAxis} radius={guideRadius} /></group>}
       {Number.isInteger(draggingAxis) && draggingAxis >= 0 && <Html center position={[0, guideRadius + .28, 0]} style={{ pointerEvents: 'none' }}>
@@ -1227,9 +1241,9 @@ function SelectionFrame({ item, angle, draggingAxis, onRotate, onCommit, onDragC
   )
 }
 
-function SelectionOutline({ item }) {
-  const size = visualDimensions(item).map(value => Math.max(.35, value * item.scale + .2))
-  return <group rotation={item.rotation}><mesh><boxGeometry args={size} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /><Edges color="#21c5ee" lineWidth={2.4} /></mesh></group>
+function SelectionOutline({ item, geometryRef }) {
+  const frame=useLocalSelectionBounds(item,geometryRef)
+  return <group position={frame.center}><mesh raycast={()=>null}><boxGeometry args={frame.size}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/><Edges color="#21c5ee" lineWidth={2.4}/></mesh></group>
 }
 
 function RotateAxisPicker({ item, onPick }) {
@@ -1273,11 +1287,28 @@ function RotateAxisPicker({ item, onPick }) {
   )
 }
 
-function MirrorCornerPicker({ item, onPick }) {
+function MirrorCornerPicker({ item, onPick, geometryRef }) {
+  const [measuredBounds, setMeasuredBounds] = useState(null)
+  useEffect(() => {
+    // Only geometryPartId meshes contribute; selection padding is not geometry.
+    let frame, attempts = 0
+    const measure = () => {
+      const root = geometryRef.current
+      root?.updateWorldMatrix(true, true)
+      const bounds = root && collectPartBounds(root, new Set([item.id]))[item.id]
+      if (bounds) setMeasuredBounds(bounds)
+      else if (++attempts < 120) frame = requestAnimationFrame(measure)
+    }
+    measure()
+    return () => cancelAnimationFrame(frame)
+  }, [geometryRef, item.id, item.model, item.scale])
   const [hoveredCorner, setHoveredCorner] = useState(null)
   const [armedCorner, setArmedCorner] = useState(null)
-  const size = visualDimensions(item).map(value => Math.max(.35, value * item.scale + .2))
-  const corners = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * size[0] / 2, y * size[1] / 2, z * size[2] / 2])))
+  const fallback = visualDimensions(item).map(value => value * item.scale)
+  const frame = axisAlignedSelectionBox(measuredBounds?.localMin || fallback.map(v => -v / 2), measuredBounds?.localMax || fallback.map(v => v / 2), item.rotation, 0)
+  const size = frame.size
+  const boxCenter = frame.center
+  const corners = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [boxCenter[0] + x * size[0] / 2, boxCenter[1] + y * size[1] / 2, boxCenter[2] + z * size[2] / 2])))
   const axisLength = Math.max(.42, Math.max(...size) * .24)
   const axes = [
     { label: 'X', color: '#ff3232', localAxis: [1, 0, 0], rotation: [0, 0, -Math.PI / 2] },
@@ -1286,14 +1317,14 @@ function MirrorCornerPicker({ item, onPick }) {
   ]
   const itemQuaternion = new Quaternion().setFromEuler(new Euler(...item.rotation, 'XYZ'))
   const choose = (corner, axis) => {
-    const origin = new Vector3(...corner).applyQuaternion(itemQuaternion).add(new Vector3(...item.position))
+    const origin = new Vector3(...corner).add(new Vector3(...item.position))
     const normal = new Vector3(...axis.localAxis).applyQuaternion(itemQuaternion).normalize()
-    onPick?.({ origin: origin.toArray(), axis: normal.toArray(), label: `${axis.label} at corner` })
+    onPick?.({ origin: origin.toArray(), axis: normal.toArray(), localAxis: axis.localAxis, label: `${axis.label} at corner` })
   }
   const activeCorner = armedCorner ?? hoveredCorner
   return (
-    <group rotation={item.rotation}>
-      <mesh><boxGeometry args={size} /><meshBasicMaterial transparent opacity={0} /><Edges color="#21c5ee" lineWidth={2.4} /></mesh>
+    <group>
+      <mesh position={boxCenter} raycast={() => null}><boxGeometry args={size} /><meshBasicMaterial transparent opacity={0} /><Edges color="#21c5ee" lineWidth={2.4} /></mesh>
       {corners.map((corner, index) => <group key={index} position={corner}>
         <mesh
           onPointerOver={event => { event.stopPropagation(); setHoveredCorner(index) }}
@@ -1308,13 +1339,14 @@ function MirrorCornerPicker({ item, onPick }) {
           <meshBasicMaterial color={activeCorner === index ? '#ffd400' : '#ffffff'} transparent opacity={activeCorner === index ? .96 : .82} depthTest={false} />
           <Edges color="#26343a" lineWidth={1.8} />
         </mesh>
-        {activeCorner === index && axes.map(axis => <group
+        {armedCorner === index && <group rotation={item.rotation}>{axes.map(axis => <group
           key={axis.label}
           position={axis.localAxis.map(value => value * axisLength)}
           rotation={axis.rotation}
           onPointerDown={event => {
             event.stopPropagation()
             event.nativeEvent.stopImmediatePropagation?.()
+            if (armedCorner !== index) return
             choose(corner, axis)
             setArmedCorner(null)
           }}
@@ -1331,7 +1363,7 @@ function MirrorCornerPicker({ item, onPick }) {
             <cylinderGeometry args={[.13, .13, .58, 12]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />
           </mesh>
-        </group>)}
+        </group>)}</group>}
       </group>)}
     </group>
   )
@@ -1342,7 +1374,7 @@ function PlacedPart({ alignActive, onAlignReference, electronicsMode, item, sele
   const [draggingAxis, setDraggingAxis] = useState(null)
   const [angle, setAngle] = useState('0°')
   const [draftRotation, setDraftRotation] = useState(() => normalizeRotation(item.rotation))
-  const moveDrag = useRef(null)
+  const moveDrag = useRef(null), geometryRef = useRef(null)
   useEffect(() => { if (draggingAxis === null) setDraftRotation(normalizeRotation(item.rotation)) }, [draggingAxis, item.rotation])
   const rotateFromHandle = (next, axis, dragAngle) => {
     setAngle(`${Math.round(dragAngle * 180 / Math.PI)}°`)
@@ -1430,11 +1462,11 @@ function PlacedPart({ alignActive, onAlignReference, electronicsMode, item, sele
   }, [])
   const model = (
     <group position={item.position} userData={{selectablePartId:item.id}} onClick={event=>{if(alignActive&&selected&&event.delta<7){event.stopPropagation();onAlignReference(item.id)}}} onPointerDown={beginMove} onPointerMove={event => { if (manualSnapActive && !event.buttons) onHoleHover(event.ray, false, camera, gl.domElement.clientHeight, item.id) }}>
-      {selected && !locked && !primary && !manualSnapActive && <SelectionOutline item={item} />}
+      {selected && !locked && !primary && !manualSnapActive && <SelectionOutline geometryRef={geometryRef} item={item} />}
       {primary && rotatePickActive && <RotateAxisPicker item={{ ...item, rotation: draftRotation }} onPick={onRotateAxisPick} />}
-      {mirrorPickActive && !item.ghost && <MirrorCornerPicker item={{ ...item, rotation: draftRotation }} onPick={onMirrorAxisPick} />}
-      {primary && !pickingActive && !locked && !manualSnapActive && !alignActive && !rotatePickActive && !mirrorPickActive && <SelectionFrame item={{ ...item, rotation: draftRotation }} angle={angle} draggingAxis={draggingAxis} onRotate={rotateFromHandle} onCommit={commitRotation} onDragChange={changeDrag} onMove={movePart} onMoveCommit={movePart} />}
-      <group rotation={draftRotation} userData={{ geometryPartId: item.id }}><PartModel model={item.model} name={item.name} category={item.category} material={item.material} colorOverride={item.colorOverride} color={item.ghost ? '#21c5ee' : electronicsMode && !isElectronicPart({name: geometryNames.get(item.model) ?? item.name}) ? '#92969b' : item.color} scale={item.scale} opacity={item.ghost ? .45 : 1} interactive={!item.ghost} detectHoles={manualSnapActive} /></group>
+      {mirrorPickActive && !item.ghost && <MirrorCornerPicker geometryRef={geometryRef} item={{ ...item, rotation: draftRotation }} onPick={onMirrorAxisPick} />}
+      {primary && !pickingActive && !locked && !manualSnapActive && !alignActive && !rotatePickActive && !mirrorPickActive && <SelectionFrame geometryRef={geometryRef} item={{ ...item, rotation: draftRotation }} angle={angle} draggingAxis={draggingAxis} onRotate={rotateFromHandle} onCommit={commitRotation} onDragChange={changeDrag} onMove={movePart} onMoveCommit={movePart} />}
+      <group ref={geometryRef} rotation={draftRotation} userData={{ geometryPartId: item.id }}><PartModel model={item.model} name={item.name} category={item.category} material={item.material} colorOverride={item.colorOverride} color={item.ghost ? '#21c5ee' : electronicsMode && !isElectronicPart({name: geometryNames.get(item.model) ?? item.name}) ? '#92969b' : item.color} scale={item.scale} opacity={item.ghost ? .45 : 1} interactive={!item.ghost} detectHoles={manualSnapActive} /></group>
     </group>
   )
   return model
@@ -1579,8 +1611,8 @@ function FocusController({ selected, focusSignal, controls }) {
   return null
 }
 
-export default function Builder3D({ alignActive=false, alignReference=null, onAlign, onAlignReference, attachmentPickActive = false, electronicsMode = false, sceneOverlay, inspectionMode, onRectangleSelect, onTransformGesture, viewRef, items, groups = [], attachments = [], selectedIds, primaryId, onSelect, onPlace, onTransform, onMove, focusSignal, activePart, manualSnapActive = false, levelPickActive = false, levelConnection = null, onLevelPicked, constraintPickActive = false, constraintPickAxis = null, constraintPickTypes = [], constraintPickOnlyItemIds = null, constraintPickExcludeItemIds = [], onConstraintPick, rotatePickActive = false, rotatePickAngle = 0, onRotateAxisPick, mirrorPickActive = false, onMirrorAxisPick, onManualSnapComplete, onLevelCandidate, locked = false }) {
-  const halloween=useHalloweenTheme()
+export default function Builder3D({ alignHoleAnchors=[], onHoleAlign, alignActive=false, alignReference=null, onAlign, onAlignReference, attachmentPickActive = false, electronicsMode = false, sceneOverlay, inspectionMode, onRectangleSelect, onTransformGesture, viewRef, items, groups = [], attachments = [], selectedIds, primaryId, onSelect, onPlace, onTransform, onMove, focusSignal, activePart, manualSnapActive = false, levelPickActive = false, levelConnection = null, onLevelPicked, constraintPickActive = false, constraintPickAxis = null, constraintPickTypes = [], constraintPickOnlyItemIds = null, constraintPickExcludeItemIds = [], onConstraintPick, rotatePickActive = false, rotatePickAngle = 0, onRotateAxisPick, mirrorPickActive = false, onMirrorAxisPick, onManualSnapComplete, onLevelCandidate, locked = false }) {
+  const halloween=useSeasonalTheme()
   const xrActive=useVR().active
   const viewCube = useViewCube()
   const automaticSelection = !alignActive && !attachmentPickActive && viewCube && Boolean(onRectangleSelect) && !inspectionMode && !activePart && !manualSnapActive && !levelPickActive && !constraintPickActive && !rotatePickActive && !mirrorPickActive && !locked
@@ -1915,7 +1947,8 @@ export default function Builder3D({ alignActive=false, alignReference=null, onAl
       <MeasureTools items={items} getSnaps={connectionPoints} key={inspectionMode ?? 'inactive'} mode={inspectionMode || (automaticSelection ? 'drag-select' : null)} automatic={automaticSelection} viewCube={viewCube} onSelect={onSelect} onSelection={onRectangleSelect} />
       <ambientLight intensity={1.25} />
       {sceneOverlay}
-      {alignActive && <AlignmentOverlay items={items} groups={groups} selectedIds={selectedIds} referenceId={alignReference} onAlign={onAlign}/>}
+      {alignActive && alignHoleAnchors.length>0 && <HoleAlignmentOverlay items={items} groups={groups} anchors={alignHoleAnchors} referenceId={alignReference} onReference={onAlignReference} onAlign={onHoleAlign}/>}
+      {alignActive && !alignHoleAnchors.length && <AlignmentOverlay items={items} groups={groups} selectedIds={selectedIds} referenceId={alignReference} onAlign={onAlign}/>}
       <PlacementController active={Boolean(activePart)} onPreview={(point) => setPreviewPosition(placementAt(point))} onPlace={(point) => onPlace(placementAt(point))} />
       <AttachmentPickController active={attachmentPickActive} items={items} onSelect={onSelect} />
       <LevelPickController active={manualSnapActive} onProbe={findHolesOnRay} />
