@@ -14,3 +14,16 @@ export function restoreWrites(root,path,documents){
  quarantineWrites(root,path,documents)
  return documents.map(d=>({update:{name:d.name,fields:d.fields},currentDocument:{exists:false}}))
 }
+
+export function reviewStatus(raw,prior,fingerprint){
+ if(raw.quarantined===true)return 'quarantined'
+ if(raw.deletedAt)return 'unavailable'
+ return prior?.fingerprint===fingerprint && prior.status!=='quarantined' ? prior.status : 'pending'
+}
+
+export function releaseFlag(root,item,source) {
+ if(item.status!=='quarantined'||!item.flaggedInPlace||source?.name!==root+'/'+item.path||
+    !source.updateTime||source.fields?.quarantined?.booleanValue!==true)throw Error('Quarantine changed. Refresh the queue.')
+ return {update:{name:source.name,fields:{quarantined:{booleanValue:false}}},
+   updateMask:{fieldPaths:['quarantined']},currentDocument:{updateTime:source.updateTime}}
+}

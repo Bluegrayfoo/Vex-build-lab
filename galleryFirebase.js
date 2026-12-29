@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, startAfter, writeBatch } from './moderatedFirestore'
+import { collection, doc, getDoc, visiblePage, onSnapshot, limit, orderBy, query, serverTimestamp, writeBatch } from './moderatedFirestore'
 import { db } from './firebase'
 import { galleryBuild } from './galleryModel'
 import { renderGalleryPreview } from './galleryPreview'
@@ -16,14 +16,32 @@ export async function publishGallery({ user, username, project, title, descripti
   await batch.commit()
   return id
 }
+export function watchGallery(count, receive, fail) {
+  let unsubscribe
+  function listen(max) {
+    unsubscribe=onSnapshot(query(collection(db,'gallery'),orderBy('updatedAt','desc'),limit(max)), snapshot=>{
+      const hidden=snapshot.quarantinedIds.size
+      if(snapshot.size+hidden===max && snapshot.size<count+1) {
+        unsubscribe()
+        listen(count+1+hidden)
+        return
+      }
+      receive(snapshot.docs.slice(0,count).map(item=>({id:item.id,...item.data()})),snapshot.size>count)
+    },fail)
+  }
+  listen(count+1)
+  return ()=>unsubscribe()
+}
+
 export async function galleryPage(cursor) {
-  const snapshot = await getDocs(query(collection(db, 'gallery'), orderBy('updatedAt','desc'), ...(cursor ? [startAfter(cursor)] : []), limit(24)))
-  return { entries: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })), cursor: snapshot.docs.at(-1), more: snapshot.size === 24 }
+  const docs = await visiblePage(query(collection(db, 'gallery'), orderBy('updatedAt','desc')), 24, cursor)
+  return { entries: docs.map(doc => ({ id: doc.id, ...doc.data() })), cursor: docs.at(-1), more: docs.length === 24 }
 }
 export async function galleryProject(id) {
   const metadata = await getDoc(doc(db, 'gallery', id))
   if (!metadata.exists()) throw new Error('This project is no longer in the gallery.')
   const snapshot = await getDoc(doc(db, 'gallery', id, 'snapshots', 'build'))
+  if (!snapshot.exists()) throw new Error('This project is no longer in the gallery.')
   return { id, ...metadata.data(), data: galleryBuild(JSON.parse(snapshot.data().build)) }
 }
 export async function removeGallery(id) {

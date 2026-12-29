@@ -28,27 +28,33 @@ export const localKey = (uid, id, classroomId = '') => `notebook:${uid || 'guest
 export const notebookCollectionPath = (uid, classroomId = '') => classroomId ? ['organizations', classroomId, 'notebooks'] : ['users', uid, 'notebooks']
 export async function listNotebooks(uid, classroomId = '') {
   const local = (await localNotebook('list')).filter(row => row.key.startsWith(localKey(uid, '', classroomId)) && (classroomId || !row.key.startsWith(`notebook:${uid || 'guest'}:classroom:`)))
-  let cloud = [], error = ''
+  let cloud = [], error = '', hidden = new Set()
   if (uid) {
-    try { cloud = (await getDocs(collection(db, ...notebookCollectionPath(uid, classroomId)))).docs.map(s => ({ id: s.id, ...s.data() })) }
+    try {
+      const snapshot = await getDocs(collection(db, ...notebookCollectionPath(uid, classroomId)))
+      hidden = snapshot.quarantinedIds
+      cloud = snapshot.docs.map(s => ({ id: s.id, ...s.data() }))
+    }
     catch (reason) { error = reason.message }
   }
   const deleted = new Set(cloud.filter(item => item.deletedAt).map(item => item.id))
   for (const row of local) if (deleted.has(row.deck.id)) await localNotebook('delete', row.key)
   const entries = new Map(cloud.filter(item => !deleted.has(item.id)).map(item => [item.id, item]))
-  for (const row of local.filter(row => !deleted.has(row.deck.id))) entries.set(row.deck.id, { ...entries.get(row.deck.id), id: row.deck.id, title: row.deck.title, pages: row.deck.slides.length, local: true, updated: row.deck.updatedAt })
+  for (const row of local.filter(row => !hidden.has(row.deck.id) && !deleted.has(row.deck.id))) entries.set(row.deck.id, { ...entries.get(row.deck.id), id: row.deck.id, title: row.deck.title, pages: row.deck.slides.length, local: true, updated: row.deck.updatedAt })
   return { entries: [...entries.values()].sort((a, b) => (b.updated || 0) - (a.updated || 0)), error }
 }
 export async function loadNotebook(uid, id, classroomId = '') {
   const local = await localNotebook('get', localKey(uid, id, classroomId))
-  if (local?.dirty || !uid) return local
+  if (!uid) return local
   try {
     const snapshot = await getDoc(doc(db, ...notebookCollectionPath(uid, classroomId), id))
-    if (!snapshot.exists()) return local
+    if (snapshot.quarantined) return null
+    if (local?.dirty || !snapshot.exists()) return local
     const meta = snapshot.data()
     if (meta.deletedAt) { await localNotebook('delete', localKey(uid, id, classroomId)); return null }
     if (local?.revision === meta.revision) return local
     const chunks = await getDocs(collection(db, ...notebookCollectionPath(uid, classroomId), id, 'revisions', meta.revision, 'chunks'))
+    if (chunks.quarantinedIds.size) return null
     const ordered = chunks.docs.map(s => s.data()).sort((a, b) => a.index - b.index)
     if (ordered.length !== meta.chunks || ordered.some((chunk, index) => chunk.index !== index)) throw new Error('This cloud notebook is incomplete. Your local copy is preserved.')
     const deck = validateNotebook(JSON.parse(ordered.map(c => c.text).join('')))

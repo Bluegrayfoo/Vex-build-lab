@@ -70,7 +70,7 @@ import { reverseReceiverMount, connectionContact, ghostRadius, connectionPair, f
 import ProjectSimulator from './ProjectSimulator'
 import parts from './partsCatalog'
 import storeParts from './storeInventory'
-import { acceptExercise, addChangelogEntry, checkAdmin, createExercise, createMeeting, createOrganization, createStoreHold, deleteWhiteboardItem, endMeeting, ensureAccountIdentity, joinOrganization, loadAccount, loadProject, loadProjects, loadSharedProjects, loginUser, logoutUser, markIssueFixed, markMeetingActive, markNotificationRead, parseIssueFlags, registerUser, rejectExercise, removeProject, renameProject, requestStorePurchase, resetStorePrice, saveProject, sendMeetingMessage, sendMeetingSignal, sendOrganizationMessage, setMemberPresence, setStoreHoldPrice, shareProjectWithMember, storePriceKey, submitExercise, submitIssue, submitRateFormResponse, updateMeetingParticipant, upsertWhiteboardItem, USER_QUOTA_BYTES, verifyOrganizationCode, watchAssignedExercises, watchAuth, watchBuildLabSettings, watchChangelog, watchCreatedExercises, watchIssues, watchMeetingMessages, watchMeetingSignals, watchNotifications, watchOrganizationMeetings, watchOrganizationMembers, watchOrganizationMessages, watchOrganizations, watchSharedProjects, watchStoreHolds, watchStorePrices, watchWhiteboardItems } from './firebase'
+import { watchProjectVisibility, acceptExercise, addChangelogEntry, checkAdmin, createExercise, createMeeting, createOrganization, createStoreHold, deleteWhiteboardItem, endMeeting, ensureAccountIdentity, joinOrganization, loadAccount, loadProject, loadProjects, loadSharedProjects, loginUser, logoutUser, markIssueFixed, markMeetingActive, markNotificationRead, parseIssueFlags, registerUser, rejectExercise, removeProject, renameProject, requestStorePurchase, resetStorePrice, saveProject, sendMeetingMessage, sendMeetingSignal, sendOrganizationMessage, setMemberPresence, setStoreHoldPrice, shareProjectWithMember, storePriceKey, submitExercise, submitIssue, submitRateFormResponse, updateMeetingParticipant, upsertWhiteboardItem, USER_QUOTA_BYTES, verifyOrganizationCode, watchAssignedExercises, watchAuth, watchBuildLabSettings, watchChangelog, watchCreatedExercises, watchIssues, watchMeetingMessages, watchMeetingSignals, watchNotifications, watchOrganizationMeetings, watchOrganizationMembers, watchOrganizationMessages, watchOrganizations, watchSharedProjects, watchStoreHolds, watchStorePrices, watchWhiteboardItems } from './firebase'
 import { copyText, newId } from './browserCompat'
 import { TestersHome, TestersLogin, TestersShell, navigateTesters } from './TestersPage'
 import { watchTesterSettings } from './testersFirebase'
@@ -3654,6 +3654,11 @@ function MainApp() {
       onError:error=>{if(token===generation){setProjectRouteError(error.message);setAdminReady(true)}}
     });stopLoad=load.cancel
   }); return()=>{generation++;stopLoad();unsubscribe()} }, [])
+  useEffect(() => {
+    if (!user || projectsLoading) return
+    return watchProjectVisibility(user.uid, items=>setProjects(current=>[...items,...current.filter(item=>item.shared)]),
+      error=>setProjectRouteError(error.message))
+  },[user,projectsLoading])
   useEffect(() => user ? watchSharedProjects(user.uid, shared => setProjects(current => [...current.filter(item => !item.shared), ...shared])) : undefined, [user])
   useEffect(() => user ? watchNotifications(user.uid, setNotifications, () => setNotifications([])) : undefined, [user])
   useEffect(() => user ? watchStoreHolds(user, isAdmin, items => { setStoreHolds(items); setStoreError('') }, reason => setStoreError(reason.message.includes('permission') ? 'Store permission was denied. Deploy the current Firestore rules, then refresh.' : reason.message)) : undefined, [user, isAdmin])

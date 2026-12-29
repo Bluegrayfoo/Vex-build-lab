@@ -2,9 +2,9 @@ import {importGalleryProject} from './galleryImport.js'
 import {newId} from './browserCompat'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { watchAuth, logoutUser, db, checkAdmin, loadProjects, saveProject } from './firebase'
-import { galleryPage, galleryProject, publishGallery, removeGallery } from './galleryFirebase'
+import { watchGallery, galleryProject, publishGallery, removeGallery } from './galleryFirebase'
 import { galleryFGF } from './galleryModel'
-import { doc, getDoc } from './moderatedFirestore'
+import { doc, getDoc, onSnapshot } from './moderatedFirestore'
 import { BuildLabHeader, StudioSidebar } from './BuildLabNavigation'
 export { GalleryTab } from './BuildLabNavigation'
 import { renderGalleryPreview } from './galleryPreview'
@@ -38,18 +38,30 @@ export default function Gallery({ embedded = false, classroomId = '', projectId,
   const id = projectId ?? new URLSearchParams(window.location.search).get('id')
   const backPath = galleryPath(classroomId)
   const follow = event => { if(navigate&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0){event.preventDefault();navigate(event.currentTarget.getAttribute('href'))} }
-  const [entries,setEntries]=useState([]),[cursor,setCursor]=useState(null),[more,setMore]=useState(false),[project,setProject]=useState(null),[user,setUser]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(''),[view,setView]=useState(true)
+  const [entries,setEntries]=useState([]),[pageSize,setPageSize]=useState(24),[more,setMore]=useState(false),[project,setProject]=useState(null),[user,setUser]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(''),[view,setView]=useState(true)
   const [importing,setImporting]=useState(false),importLock=useRef(false),importTarget=useRef(null)
   const [account,setAccount]=useState(null),[admin,setAdmin]=useState(false)
   useEffect(()=>watchAuth(setUser),[])
   useEffect(()=>{let live=true;if(user)getDoc(doc(db,'users',user.uid)).then(async snapshot=>{const profile=snapshot.data();const isAdmin=await checkAdmin(user,profile);if(live){setAccount(profile);setAdmin(isAdmin)}}).catch(()=>{});return()=>{live=false}},[user])
-  useEffect(()=>{try{localStorage.setItem('vex-gallery-visited','yes')}catch{/* Optional preference. */}let active=true
+  useEffect(()=>{
+    try{localStorage.setItem('vex-gallery-visited','yes')}catch{/* Optional preference. */}
     setBusy(true);setProject(null);setError('')
-    const load=id?galleryProject(id):galleryPage()
-    load.then(result=>{if(!active)return;if(id)setProject(result);else{setEntries(result.entries);setCursor(result.cursor);setMore(result.more)}}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setBusy(false)})
-    return()=>{active=false}
-  },[id])
-  const loadMore=async()=>{setBusy(true);setError('');try{const next=await galleryPage(cursor);setEntries(old=>[...old,...next.entries]);setCursor(next.cursor);setMore(next.more)}catch(e){setError(e.message)}finally{setBusy(false)}}
+    const fail=error=>{setProject(null);setEntries([]);setError(error.message);setBusy(false)}
+    if(!id)return watchGallery(pageSize,(rows,hasMore)=>{
+      setEntries(rows);setMore(hasMore);setBusy(false)
+    },fail)
+    let generation=0
+    const stop=onSnapshot(doc(db,'gallery',id),snapshot=>{
+      const token=++generation
+      if(!snapshot.exists()){fail(new Error('This project is no longer in the gallery.'));return}
+      galleryProject(id).then(value=>{
+        if(token!==generation)return
+        setProject(value);setError('');setBusy(false)
+      }).catch(error=>{if(token===generation)fail(error)})
+    },error=>{generation++;fail(error)})
+    return()=>{generation++;stop()}
+  },[id,pageSize])
+  const loadMore=()=>setPageSize(size=>size+24)
   const download=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(galleryFGF(project.title,project.data),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${project.title.replace(/[^a-z0-9_-]/gi,'-')}.fgf`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   const importBuild=async()=>{
     if(importLock.current)return

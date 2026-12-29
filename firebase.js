@@ -90,6 +90,16 @@ export const loginUser = async (username, password, accessOptions) => {
   finally{registrationPending=false}
 }
 export const logoutUser = () => signOut(auth)
+// Listen for visibility changes without replacing an editor on each autosave.
+export function watchProjectVisibility(uid, onChange, onError) {
+  let previous
+  return onSnapshot(collection(db,'users',uid,'projects'), snapshot=>{
+    const hidden=snapshot.quarantinedIds
+    if (previous && hidden.size===previous.size && [...hidden].every(id=>previous.has(id))) return
+    previous=hidden
+    onChange(snapshot.docs.map(item=>({id:item.id,...item.data()})))
+  },onError)
+}
 export const loadProjects = async (uid) => (await getDocs(collection(db, 'users', uid, 'projects'))).docs.map(snapshot => ({ id: snapshot.id, ...snapshot.data() }))
 export const loadProject = async (uid, projectId) => {
   const snapshot = await getDoc(doc(db, 'users', uid, 'projects', projectId))
